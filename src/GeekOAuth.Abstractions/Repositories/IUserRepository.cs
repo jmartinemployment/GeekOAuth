@@ -48,7 +48,11 @@ public interface IUserRepository
 
     Task<IEnumerable<string>> GetRecoveryCodesAsync(string userId);
     Task ReplaceRecoveryCodesAsync(string userId, IEnumerable<string> codes);
-    Task<bool> RedeemRecoveryCodeAsync(string userId, string code);
+    /// <summary>
+    /// Replaces the stored recovery codes only if they still equal <paramref name="expected"/>, so two concurrent
+    /// redemptions of the same code cannot both succeed. Returns false when the stored codes changed in between.
+    /// </summary>
+    Task<bool> TryReplaceRecoveryCodesAsync(string userId, IReadOnlyList<string> expected, IReadOnlyList<string> replacement);
     Task<int> CountRecoveryCodesAsync(string userId);
 
     Task<string?> GetTokenAsync(string userId, string loginProvider, string name);

@@ -1,0 +1,27 @@
+@page
+@model GeekOAuth.Pages.Account.TwoFactorSettingsModel
+@{
+    ViewData["Title"] = "Two-factor authentication";
+}
+
+<div class="auth-card">
+    <h1 class="auth-title">Two-factor authentication</h1>
+
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="auth-success" role="status">@Model.StatusMessage</div>
+    }
+
+    @if (Model.TwoFactorEnabled)
+    {
+        <p class="auth-hint">Two-factor authentication is on. You have @Model.RecoveryCodesLeft unused recovery @(Model.RecoveryCodesLeft == 1 ? "code" : "codes").</p>
+        <a class="auth-button" href="/Account/DisableAuthenticator">Turn off two-factor authentication</a>
+    }
+    else
+    {
+        <p class="auth-hint">Two-factor authentication is off. Turn it on to require a code from your authenticator app at sign-in.</p>
+        <a class="auth-button" href="/Account/EnableAuthenticator">Set up authenticator</a>
+    }
+
+    <p class="auth-footer"><a href="/Account/Login">Back</a></p>
+</div>

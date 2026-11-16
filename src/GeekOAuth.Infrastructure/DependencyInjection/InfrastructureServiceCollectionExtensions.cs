@@ -2,7 +2,9 @@ using Dapper;
 using GeekOAuth.Abstractions.Data;
 using GeekOAuth.Abstractions.Models;
 using GeekOAuth.Abstractions.Repositories;
+using GeekOAuth.Abstractions.Security;
 using GeekOAuth.Infrastructure.Repositories;
+using GeekOAuth.Infrastructure.Security;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
@@ -20,6 +22,7 @@ public static class InfrastructureServiceCollectionExtensions
     {
         services.AddSingleton(dataSource);
         services.AddSingleton<IDbConnectionFactory>(_ => new NpgsqlConnectionFactory(dataSource));
+        services.AddSingleton<ITwoFactorSecretProtector, TwoFactorSecretProtector>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IUserStore<ApplicationUser>, DapperUserStore>();
         services.AddScoped<IRoleStore<IdentityRole>, NoOpRoleStore>();

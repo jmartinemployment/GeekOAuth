@@ -1,3 +1,4 @@
+using GeekOAuth.Abstractions.Security;
 using GeekOAuth.Application.DependencyInjection;
 using GeekOAuth.Infrastructure.DependencyInjection;
 using GeekOAuth.Server.Data;
@@ -103,6 +104,10 @@ try
         .AddNpgSql(DatabaseConnection.NormalizeConnectionString(connectionString), name: "postgres");
 
     var app = builder.Build();
+
+    // Resolve at boot so a missing or malformed TWO_FACTOR_ENCRYPTION_KEY stops the host here,
+    // not on the first user who touches two-factor.
+    _ = app.Services.GetRequiredService<ITwoFactorSecretProtector>();
 
     using (var scope = app.Services.CreateScope())
     {

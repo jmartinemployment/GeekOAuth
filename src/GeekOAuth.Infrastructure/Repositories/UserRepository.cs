@@ -331,12 +331,16 @@ public class UserRepository(IDbConnectionFactory connectionFactory) : IUserRepos
             new { UserId = userId, Value = value });
     }
 
-    public async Task<bool> RedeemRecoveryCodeAsync(string userId, string code)
+    public async Task<bool> TryReplaceRecoveryCodesAsync(string userId, IReadOnlyList<string> expected, IReadOnlyList<string> replacement)
     {
-        var codes = (await GetRecoveryCodesAsync(userId)).ToList();
-        if (!codes.Remove(code)) return false;
-        await ReplaceRecoveryCodesAsync(userId, codes);
-        return true;
+        using var db = Connect();
+        var updated = await db.ExecuteAsync(@"
+            UPDATE asp_net_user_tokens
+            SET value = @Replacement
+            WHERE user_id = @UserId AND login_provider = '[AspNetUserStore]' AND name = 'RecoveryCodes'
+              AND value = @Expected",
+            new { UserId = userId, Expected = string.Join(';', expected), Replacement = string.Join(';', replacement) });
+        return updated == 1;
     }
 
     public async Task<int> CountRecoveryCodesAsync(string userId)

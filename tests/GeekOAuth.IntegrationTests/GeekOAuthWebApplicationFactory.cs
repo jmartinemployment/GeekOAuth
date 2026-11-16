@@ -67,6 +67,7 @@ public sealed class GeekOAuthWebApplicationFactory : WebApplicationFactory<Progr
         builder.UseSetting("CLIENT_SECRET_GEEKAPI", "integration-test-geekapi-secret-32chars!");
         builder.UseSetting("CLIENT_SECRET_GEEKWEBSITE", "integration-test-website-secret-32chars!");
         builder.UseSetting("DATA_PROTECTION_PURPOSE", "GeekOAuth-IntegrationTests");
+        builder.UseSetting("TWO_FACTOR_ENCRYPTION_KEY", Convert.ToBase64String(new byte[32].Select((_, i) => (byte)(i + 1)).ToArray()));
     }
 
     protected override void ConfigureClient(HttpClient client)

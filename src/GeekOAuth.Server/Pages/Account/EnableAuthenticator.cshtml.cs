@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Text;
 using System.Text.Encodings.Web;
 using GeekOAuth.Abstractions.Models;
+using GeekOAuth.Server.Infrastructure;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -16,6 +17,7 @@ public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager) 
 {
     public string SharedKey { get; private set; } = string.Empty;
     public string AuthenticatorUri { get; private set; } = string.Empty;
+    public string QrCodeDataUri { get; private set; } = string.Empty;
     public string[] RecoveryCodes { get; private set; } = [];
     public bool CodesGenerated { get; private set; }
 
@@ -27,6 +29,10 @@ public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager) 
         var user = await userManager.GetUserAsync(User);
         if (user is null) return RedirectToPage("Login");
 
+        // Once 2FA is on the secret is never shown again and the recovery codes are never regenerated here;
+        // doing either takes disabling 2FA first, which asks for the password and a code.
+        if (user.TwoFactorEnabled) return RedirectToPage("TwoFactorSettings");
+
         await LoadSharedKeyAndQrCodeUriAsync(user);
         return Page();
     }
@@ -35,6 +41,7 @@ public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager) 
     {
         var user = await userManager.GetUserAsync(User);
         if (user is null) return RedirectToPage("Login");
+        if (user.TwoFactorEnabled) return RedirectToPage("TwoFactorSettings");
 
         if (!ModelState.IsValid)
         {
@@ -72,6 +79,7 @@ public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager) 
 
         SharedKey = FormatKey(unformattedKey!);
         AuthenticatorUri = GenerateQrCodeUri(user.Email!, unformattedKey!);
+        QrCodeDataUri = QrCodeImage.ToSvgDataUri(AuthenticatorUri);
     }
 
     private static string FormatKey(string unformattedKey)

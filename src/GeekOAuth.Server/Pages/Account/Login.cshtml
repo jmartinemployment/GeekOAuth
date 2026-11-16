@@ -39,4 +39,8 @@
         <button type="submit" class="auth-button">Sign in</button>
     </form>
     <p class="auth-footer"><a href="/Account/ForgotPassword">Forgot password?</a> · <a href="/Account/Register">Create account</a></p>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p class="auth-footer"><a href="/Account/TwoFactorSettings">Two-factor authentication</a></p>
+    }
 </div>

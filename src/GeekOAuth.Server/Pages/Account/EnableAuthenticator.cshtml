@@ -20,8 +20,10 @@
     }
     else
     {
-        <p class="auth-hint">Scan this URI in your authenticator app, or enter the key manually.</p>
-        <p class="auth-mono">@Model.AuthenticatorUri</p>
+        <p class="auth-hint">Scan the code with your authenticator app, or enter the key below by hand.</p>
+        <div class="auth-qr">
+            <img src="@Model.QrCodeDataUri" alt="QR code for your authenticator app" width="192" height="192" />
+        </div>
         <p class="auth-mono">Key: @Model.SharedKey</p>
 
         @if (!string.IsNullOrEmpty(Model.ErrorMessage))

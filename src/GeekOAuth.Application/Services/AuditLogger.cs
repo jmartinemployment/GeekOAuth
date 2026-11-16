@@ -19,6 +19,9 @@ public sealed class AuditLogger : IAuditLogger
     public void TwoFactorFailure(string userId, string ip) =>
         Logger.Warning("TwoFactorFailure {@Event}", new { UserId = userId, IP = ip, Timestamp = DateTimeOffset.UtcNow });
 
+    public void TwoFactorDisabled(string userId, string ip) =>
+        Logger.Warning("TwoFactorDisabled {@Event}", new { UserId = userId, IP = ip, Timestamp = DateTimeOffset.UtcNow });
+
     public void TokenIssued(string grantType, string clientId, string? userId, IEnumerable<string> scopes) =>
         Logger.Information("TokenIssued {@Event}", new { GrantType = grantType, ClientId = clientId, UserId = userId, Scopes = scopes, Timestamp = DateTimeOffset.UtcNow });
 

@@ -1,11 +1,12 @@
 using System.Security.Claims;
 using GeekOAuth.Abstractions.Models;
 using GeekOAuth.Abstractions.Repositories;
+using GeekOAuth.Abstractions.Security;
 using Microsoft.AspNetCore.Identity;
 
 namespace GeekOAuth.Infrastructure.Repositories;
 
-public class DapperUserStore(IUserRepository repo) :
+public class DapperUserStore(IUserRepository repo, ITwoFactorSecretProtector protector) :
     IUserStore<ApplicationUser>,
     IUserPasswordStore<ApplicationUser>,
     IUserSecurityStampStore<ApplicationUser>,
@@ -210,18 +211,48 @@ public class DapperUserStore(IUserRepository repo) :
     // ── IUserAuthenticatorKeyStore ────────────────────────────────────────────
 
     public async Task SetAuthenticatorKeyAsync(ApplicationUser user, string key, CancellationToken ct) =>
-        await repo.SetAuthenticatorKeyAsync(user.Id, key);
+        await repo.SetAuthenticatorKeyAsync(user.Id, protector.ProtectKey(user.Id, key));
 
-    public async Task<string?> GetAuthenticatorKeyAsync(ApplicationUser user, CancellationToken ct) =>
-        await repo.GetAuthenticatorKeyAsync(user.Id);
+    public async Task<string?> GetAuthenticatorKeyAsync(ApplicationUser user, CancellationToken ct)
+    {
+        var stored = await repo.GetAuthenticatorKeyAsync(user.Id);
+        if (string.IsNullOrEmpty(stored)) return stored;
+
+        // A value that fails to decrypt (tampered, another user's, wrong key) throws; it is never read as plaintext.
+        if (protector.IsProtectedKey(stored)) return protector.UnprotectKey(user.Id, stored);
+
+        // A row written before encryption existed carries no prefix: encrypt it in place on first read.
+        await repo.SetAuthenticatorKeyAsync(user.Id, protector.ProtectKey(user.Id, stored));
+        return stored;
+    }
 
     // ── IUserTwoFactorRecoveryCodeStore ───────────────────────────────────────
 
     public async Task ReplaceCodesAsync(ApplicationUser user, IEnumerable<string> recoveryCodes, CancellationToken ct) =>
-        await repo.ReplaceRecoveryCodesAsync(user.Id, recoveryCodes);
+        await repo.ReplaceRecoveryCodesAsync(user.Id, recoveryCodes.Select(protector.HashRecoveryCode).ToList());
 
-    public async Task<bool> RedeemCodeAsync(ApplicationUser user, string code, CancellationToken ct) =>
-        await repo.RedeemRecoveryCodeAsync(user.Id, code);
+    public async Task<bool> RedeemCodeAsync(ApplicationUser user, string code, CancellationToken ct)
+    {
+        // Compare-and-set, retried: a concurrent redemption changes the stored value, and the loser re-reads
+        // and finds the code already gone, so a recovery code can only ever be spent once.
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            var stored = (await repo.GetRecoveryCodesAsync(user.Id)).ToList();
+            var matched = stored.FindIndex(entry => protector.MatchesRecoveryCode(entry, code));
+            if (matched < 0) return false;
+
+            // Any legacy plaintext entries still in the list are hashed as they are rewritten.
+            var remaining = stored
+                .Where((_, index) => index != matched)
+                .Select(entry => protector.IsHashedRecoveryCode(entry) ? entry : protector.HashRecoveryCode(entry))
+                .ToList();
+
+            if (await repo.TryReplaceRecoveryCodesAsync(user.Id, stored, remaining)) return true;
+        }
+
+        // Still contended after three tries: the code was not spent, and this attempt counts as a failed one.
+        return false;
+    }
 
     public async Task<int> CountCodesAsync(ApplicationUser user, CancellationToken ct) =>
         await repo.CountRecoveryCodesAsync(user.Id);

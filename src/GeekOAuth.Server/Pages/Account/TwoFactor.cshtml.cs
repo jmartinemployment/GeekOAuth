@@ -37,17 +37,13 @@ public class TwoFactorModel(
         if (user is null) return RedirectToPage("Login");
 
         var ip = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
-        var spaceless = Input.Code.Replace(" ", string.Empty);
-        var digits = spaceless.Replace("-", string.Empty);
+        // The input's shape picks the path (see TwoFactorCode); a failed attempt never falls through to the other.
+        var code = TwoFactorCode.Parse(Input.Code);
 
-        // The two kinds of code never overlap: an authenticator code is exactly six digits, and a
-        // recovery code is longer. The input's shape picks the path; a failed attempt never falls through to the other.
-        var isAuthenticatorCode = digits.Length == 6 && digits.All(char.IsAsciiDigit);
-
-        var result = isAuthenticatorCode
+        var result = code.IsAuthenticatorCode
             ? await signInManager.TwoFactorAuthenticatorSignInAsync(
-                digits, isPersistent: RememberMe, rememberClient: Input.RememberDevice)
-            : await signInManager.TwoFactorRecoveryCodeSignInAsync(spaceless);
+                code.Digits, isPersistent: RememberMe, rememberClient: Input.RememberDevice)
+            : await signInManager.TwoFactorRecoveryCodeSignInAsync(code.Spaceless);
 
         if (result.Succeeded)
         {

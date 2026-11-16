@@ -1,0 +1,30 @@
+@page
+@model GeekOAuth.Pages.Account.DisableAuthenticatorModel
+@{
+    ViewData["Title"] = "Turn off two-factor authentication";
+}
+
+<div class="auth-card">
+    <h1 class="auth-title">Turn off two-factor authentication</h1>
+    <p class="auth-hint" id="disable-hint">Confirm with your password and a code from your authenticator app, or one of your recovery codes.</p>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="auth-error" role="alert">@Model.ErrorMessage</div>
+    }
+
+    <form method="post">
+        <div class="auth-field">
+            <label asp-for="Input.Password">Password</label>
+            <input asp-for="Input.Password" type="password" autocomplete="current-password" aria-describedby="disable-hint password-validation" autofocus />
+            <span asp-validation-for="Input.Password" id="password-validation" class="auth-validation"></span>
+        </div>
+        <div class="auth-field">
+            <label asp-for="Input.Code">Authenticator or recovery code</label>
+            <input asp-for="Input.Code" type="text" autocomplete="one-time-code" aria-describedby="code-validation" />
+            <span asp-validation-for="Input.Code" id="code-validation" class="auth-validation"></span>
+        </div>
+        <button type="submit" class="auth-button">Turn off</button>
+    </form>
+    <p class="auth-footer"><a href="/Account/TwoFactorSettings">Cancel</a></p>
+</div>
