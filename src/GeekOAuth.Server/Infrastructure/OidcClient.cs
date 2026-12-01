@@ -1,0 +1,61 @@
+using OpenIddict.Abstractions;
+using static OpenIddict.Abstractions.OpenIddictConstants;
+
+namespace GeekOAuth.Server.Infrastructure;
+
+/// <summary>One application that signs people in with an authorization code and PKCE.</summary>
+/// <param name="Origins">
+/// Every host the application is served from. OpenIddict matches a redirect URI exactly, with no prefix patterns, unlike the CSP
+/// host allowlist in SecurityHeadersMiddleware: a host that is missing here fails sign-in with ID2043. Vercel hosts are the stable
+/// project aliases, never per-deployment URLs, which carry a build hash and change with every push.
+/// </param>
+internal sealed record OidcClient(string ClientId, string DisplayName, params string[] Origins)
+{
+    private static readonly string[] SignInPermissions =
+    [
+        Permissions.Endpoints.Authorization,
+        Permissions.Endpoints.Token,
+        Permissions.Endpoints.EndSession,
+        Permissions.GrantTypes.AuthorizationCode,
+        Permissions.GrantTypes.RefreshToken,
+        Permissions.ResponseTypes.Code,
+        Permissions.Prefixes.Scope + Scopes.OpenId,
+        Permissions.Scopes.Profile,
+        Permissions.Scopes.Email,
+        Permissions.Prefixes.Scope + Scopes.OfflineAccess,
+    ];
+
+    public string CallbackPath { get; init; } = "/auth/callback";
+
+    public string SignedOutPath { get; init; } = "/";
+
+    /// <summary>What this application may ask for beyond signing in. Granted to an application that already exists as well as to a new one.</summary>
+    public IReadOnlyList<string> OwnScopes { get; init; } = [];
+
+    /// <summary>True for an application that is created once and, when it exists, left exactly as it is.</summary>
+    public bool OnlyCreated { get; init; }
+
+    /// <summary>
+    /// Addresses are replaced and own scopes added on every start, so a change in the list reaches an environment where the
+    /// application already exists, not only a fresh one.
+    /// </summary>
+    public void Reconcile(OpenIddictApplicationDescriptor descriptor)
+    {
+        descriptor.RedirectUris.Clear();
+        descriptor.RedirectUris.UnionWith(Origins.Select(origin => new Uri(origin + CallbackPath)));
+        descriptor.PostLogoutRedirectUris.Clear();
+        descriptor.PostLogoutRedirectUris.UnionWith(Origins.Select(origin => new Uri(origin + SignedOutPath)));
+        descriptor.Permissions.UnionWith(OwnScopes.Select(scope => Permissions.Prefixes.Scope + scope));
+    }
+
+    /// <summary>Everything about the application that the list decides, its type aside.</summary>
+    public void Describe(OpenIddictApplicationDescriptor descriptor)
+    {
+        descriptor.ClientId = ClientId;
+        descriptor.DisplayName = DisplayName;
+        descriptor.ConsentType = ConsentTypes.Implicit;
+        descriptor.Permissions.UnionWith(SignInPermissions);
+        descriptor.Requirements.Add(Requirements.Features.ProofKeyForCodeExchange);
+        Reconcile(descriptor);
+    }
+}
