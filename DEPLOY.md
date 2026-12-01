@@ -5,27 +5,9 @@ Public URL: **https://auth.geekatyourspot.com**
 
 ## One-time setup
 
-### 0. GitHub Actions workflows (local only until pushed)
+### 1. GitHub secret (for CI)
 
-Workflow files live in `.github/workflows/` but require the `workflow` OAuth scope to push.
-From your machine:
-
-```bash
-gh auth refresh -h github.com -s workflow
-git add .github/workflows/
-git commit -m "ci: add GitHub Actions build and Railway deploy workflows"
-git push origin main
-```
-
-Add repo secret `RAILWAY_TOKEN` before the deploy workflow can run.
-
-### 1. GitHub secrets (for CI deploy workflow)
-
-In the GitHub repo → Settings → Secrets → Actions, add:
-
-| Secret | How to get it |
-|--------|----------------|
-| `RAILWAY_TOKEN` | Railway → Account Settings → Tokens → Create token |
+In the GitHub repo → Settings → Secrets → Actions, add `SONAR_TOKEN`. A push to `main` without it fails CI.
 
 ### 2. Signing certificate (required in Production)
 
@@ -50,7 +32,11 @@ OpenIddict + DataProtection tables are created automatically on app startup via 
 
 ### From GitHub (recommended)
 
-Push to `main` → **Deploy Railway** workflow runs (or trigger manually under Actions).
+Push to `main`. Railway's own GitHub connection builds and deploys that commit (service GeekOAuth → Settings → Source). There is no
+deploy workflow: all 55 runs of the one that existed failed, the last because Railway refused its token, while Railway deployed the same commits by itself.
+
+**Railway does not wait for CI** while **Wait for CI** is off in those settings, so a commit whose tests or SonarCloud quality gate fail is
+deployed all the same. Run the tests before pushing.
 
 ### From CLI
 
@@ -96,7 +82,7 @@ Expected issuer: `https://auth.geekatyourspot.com`
 
 ## CI / GitHub Actions
 
-Workflows live in `.github/workflows/` (CI on every push/PR; Railway deploy on `main`).
+The CI workflow lives in `.github/workflows/` and runs on every push and pull request. It deploys nothing.
 
 **One-time:** GitHub token must include `workflow` scope to push workflow files:
 
@@ -105,6 +91,4 @@ gh auth refresh -h github.com -s workflow,repo
 ./scripts/push-workflows.sh
 ```
 
-Set repo secret **`RAILWAY_TOKEN`** for deploy workflow: `gh secret set RAILWAY_TOKEN --repo jmartinemployment/GeekOAuth`
-
-CI runs `dotnet build` + full test suite (Docker + PKCE E2E on `ubuntu-latest`).
+CI runs `dotnet build`, the full test suite (Docker + PKCE E2E on `ubuntu-latest`) and SonarCloud, whose quality gate it waits for.

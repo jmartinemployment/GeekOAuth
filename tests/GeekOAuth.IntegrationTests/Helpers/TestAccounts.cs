@@ -1,0 +1,121 @@
+using System.Security.Claims;
+using GeekOAuth.Abstractions.Models;
+using GeekOAuth.Abstractions.Services;
+using GeekOAuth.Application.Services;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+
+namespace GeekOAuth.IntegrationTests.Helpers;
+
+/// <summary>The real UserManager and account service over users held in memory, with the emails they send recorded.</summary>
+internal sealed class TestAccounts
+{
+    public const string Password = "IntegrationTest!1AaBb";
+
+    private readonly ServiceProvider _services;
+
+    public TestAccounts(string? smtpHost = null)
+    {
+        var (email, emails) = CallRecorder.For<IAuthEmailService>();
+        emails.Answering("get_IsDeliveryAvailable", smtpHost is not null);
+        Emails = emails;
+        (var audit, Audit) = CallRecorder.For<IAuditLogger>();
+
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddDataProtection();
+        services.AddHttpContextAccessor();
+        services.AddAuthentication();
+        services.AddSingleton(email);
+        services.AddSingleton(audit);
+        services.AddSingleton(TwoFactor);
+        services.AddSingleton<IConfiguration>(new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["SMTP_HOST"] = smtpHost,
+            ["ISSUER_URL"] = "https://auth.test.local/",
+        }).Build());
+        services.AddSingleton<IUserStore<ApplicationUser>, InMemoryUsers>();
+        services.AddIdentityCore<ApplicationUser>().AddDefaultTokenProviders().AddSignInManager<ScriptedSignInManager>();
+        _services = services.BuildServiceProvider();
+    }
+
+    public CallRecorder Emails { get; }
+
+    public CallRecorder Audit { get; }
+
+    public UserManager<ApplicationUser> Users => _services.GetRequiredService<UserManager<ApplicationUser>>();
+
+    public TwoFactorStep TwoFactor { get; } = new();
+
+    public IUserAccountService Service => Create<UserAccountService>();
+
+    public T Create<T>() => ActivatorUtilities.CreateInstance<T>(_services);
+
+    public async Task<ApplicationUser> AddUserAsync(string email = "person@test.local")
+    {
+        var user = new ApplicationUser { UserName = email, Email = email };
+        var result = await Users.CreateAsync(user, Password);
+        Assert.True(result.Succeeded, string.Join("; ", result.Errors.Select(e => e.Description)));
+        return user;
+    }
+
+    /// <summary>The page as the browser's request would find it: signed in as <paramref name="user"/> when one is given.</summary>
+    public T Page<T>(ApplicationUser? user = null) where T : PageModel
+    {
+        var page = Create<T>();
+        var context = new DefaultHttpContext { RequestServices = _services };
+        if (user is not null)
+            context.User = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, user.Id)], "test"));
+        page.PageContext = new PageContext
+        {
+            HttpContext = context,
+            RouteData = new RouteData(),
+            ActionDescriptor = new CompiledPageActionDescriptor(),
+        };
+        return page;
+    }
+}
+
+/// <summary>Who is waiting at the two-factor step, what the step will answer, and what it was asked.</summary>
+internal sealed class TwoFactorStep
+{
+    public ApplicationUser? Waiting { get; set; }
+
+    public SignInResult Answer { get; set; } = SignInResult.Failed;
+
+    public List<string> Asked { get; } = [];
+}
+
+/// <summary>Sign-in with the two-factor step answered by <see cref="TwoFactorStep"/>.</summary>
+internal sealed class ScriptedSignInManager(
+    UserManager<ApplicationUser> users,
+    IHttpContextAccessor context,
+    IUserClaimsPrincipalFactory<ApplicationUser> claims,
+    IOptions<IdentityOptions> options,
+    ILogger<SignInManager<ApplicationUser>> logger,
+    IAuthenticationSchemeProvider schemes,
+    IUserConfirmation<ApplicationUser> confirmation,
+    TwoFactorStep step)
+    : SignInManager<ApplicationUser>(users, context, claims, options, logger, schemes, confirmation)
+{
+    public override Task<ApplicationUser?> GetTwoFactorAuthenticationUserAsync() => Task.FromResult(step.Waiting);
+
+    public override Task<SignInResult> TwoFactorAuthenticatorSignInAsync(string code, bool isPersistent, bool rememberClient)
+    {
+        step.Asked.Add($"authenticator {code} keep={isPersistent} remember={rememberClient}");
+        return Task.FromResult(step.Answer);
+    }
+
+    public override Task<SignInResult> TwoFactorRecoveryCodeSignInAsync(string recoveryCode)
+    {
+        step.Asked.Add($"recovery {recoveryCode}");
+        return Task.FromResult(step.Answer);
+    }
+}
