@@ -1,5 +1,6 @@
 using System.Text;
 using OpenIddict.Abstractions;
+using static OpenIddict.Abstractions.OpenIddictConstants;
 
 namespace GeekOAuth.IntegrationTests.Helpers;
 
@@ -12,7 +13,8 @@ internal static class ClientSummary
         foreach (var client in clients.OrderBy(c => c.ClientId, StringComparer.Ordinal))
         {
             text.Append(client.ClientId).Append(" | ").Append(client.DisplayName).Append(" | ").Append(client.ClientType)
-                .Append(" | ").Append(client.ConsentType).Append(" | ").AppendJoin(' ', client.Requirements.Order(StringComparer.Ordinal)).Append('\n');
+                .Append(" | ").Append(client.ConsentType).Append(" | ").AppendJoin(' ', client.Requirements.Order(StringComparer.Ordinal))
+                .Append(client.ApplicationType == ApplicationTypes.Native ? " | native" : "").Append('\n');
             foreach (var uri in client.RedirectUris.Select(u => u.OriginalString).Order(StringComparer.Ordinal))
                 text.Append("  back ").Append(uri).Append('\n');
             foreach (var uri in client.PostLogoutRedirectUris.Select(u => u.OriginalString).Order(StringComparer.Ordinal))

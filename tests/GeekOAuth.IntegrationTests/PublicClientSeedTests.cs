@@ -59,6 +59,7 @@ public sealed class PublicClientSeedTests
             {
                 "geek-content-creator-v2" => [Permissions.Prefixes.Scope + "content-creator.manage"],
                 "geekcrm" => [Permissions.Prefixes.Scope + "geekcrm.manage"],
+                "geek-social-desktop" => [Permissions.Prefixes.Scope + "geeksocial.manage"],
                 _ => [],
             };
             Assert.Equal([Permissions.Endpoints.Token, .. ownScope], client.Permissions);

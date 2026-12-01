@@ -91,6 +91,9 @@ internal static class ExpectedClients
           out  http://localhost:3006/signed-out
           out  https://geek-social.geekatyourspot.com/signed-out
           may  ept:authorization ept:end_session ept:token gt:authorization_code gt:refresh_token rst:code scp:email scp:geeksocial.manage scp:offline_access scp:openid scp:profile scp:roles
+        geek-social-desktop | GeekSocial for the Mac | public | implicit | ft:pkce | native
+          back http://127.0.0.1/callback
+          may  ept:authorization ept:end_session ept:revocation ept:token gt:authorization_code gt:refresh_token rst:code scp:email scp:geeksocial.manage scp:offline_access scp:openid scp:profile
         geekcrm | Geek-CRM | public | implicit | ft:pkce
           back http://localhost:3007/auth/callback
           back https://geek-crm.geekatyourspot.com/auth/callback

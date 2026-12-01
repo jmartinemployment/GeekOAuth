@@ -27,7 +27,14 @@ internal sealed record OidcClient(string ClientId, string DisplayName, params st
 
     public string CallbackPath { get; init; } = "/auth/callback";
 
-    public string SignedOutPath { get; init; } = "/";
+    /// <summary>Where signing out returns to. Null for an application that is never sent back after it.</summary>
+    public string? SignedOutPath { get; init; } = "/";
+
+    /// <summary>
+    /// True for an application installed on a person's computer. It is sent back to a free port of that computer, so OpenIddict
+    /// ignores the port of a loopback address for it, and it keeps its own refresh token, so it may revoke it.
+    /// </summary>
+    public bool Native { get; init; }
 
     /// <summary>What this application may ask for beyond signing in. Granted to an application that already exists as well as to a new one.</summary>
     public IReadOnlyList<string> OwnScopes { get; init; } = [];
@@ -44,7 +51,8 @@ internal sealed record OidcClient(string ClientId, string DisplayName, params st
         descriptor.RedirectUris.Clear();
         descriptor.RedirectUris.UnionWith(Origins.Select(origin => new Uri(origin + CallbackPath)));
         descriptor.PostLogoutRedirectUris.Clear();
-        descriptor.PostLogoutRedirectUris.UnionWith(Origins.Select(origin => new Uri(origin + SignedOutPath)));
+        if (SignedOutPath is not null)
+            descriptor.PostLogoutRedirectUris.UnionWith(Origins.Select(origin => new Uri(origin + SignedOutPath)));
         descriptor.Permissions.UnionWith(OwnScopes.Select(scope => Permissions.Prefixes.Scope + scope));
     }
 
@@ -55,6 +63,12 @@ internal sealed record OidcClient(string ClientId, string DisplayName, params st
         descriptor.DisplayName = DisplayName;
         descriptor.ConsentType = ConsentTypes.Implicit;
         descriptor.Permissions.UnionWith(SignInPermissions);
+        if (Native)
+        {
+            descriptor.ApplicationType = ApplicationTypes.Native;
+            descriptor.Permissions.Add(Permissions.Endpoints.Revocation);
+        }
+
         descriptor.Requirements.Add(Requirements.Features.ProofKeyForCodeExchange);
         Reconcile(descriptor);
     }

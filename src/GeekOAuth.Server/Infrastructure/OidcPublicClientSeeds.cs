@@ -10,7 +10,7 @@ namespace GeekOAuth.Server.Infrastructure;
 internal static class OidcPublicClientSeeds
 {
     /// <summary>
-    /// GeekSocial's connected Pages, its reply inbox, posting and audit. Granted to geek-social only;
+    /// GeekSocial's connected Pages, its reply inbox, posting and audit. Granted to geek-social and its app for the Mac only;
     /// GeekAPI requires it on every api/social route and on /hubs/social-realtime and answers 403 without it.
     /// </summary>
     private const string GeekSocialManageScope = "geeksocial.manage";
@@ -72,6 +72,13 @@ internal static class OidcPublicClientSeeds
             // Geek-CRM's leads, deals, catalog and customers. Granted to geekcrm only; GeekAPI requires it on a signed-in caller of
             // api/crm and then reads the caller's tenant and role from tenant_users.
             OwnScopes = ["geekcrm.manage"],
+        },
+        new("geek-social-desktop", "GeekSocial for the Mac", "http://127.0.0.1")
+        {
+            CallbackPath = "/callback",
+            SignedOutPath = null,
+            Native = true,
+            OwnScopes = [GeekSocialManageScope],
         },
     ];
 
