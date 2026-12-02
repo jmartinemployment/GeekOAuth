@@ -5,7 +5,8 @@ using static OpenIddict.Abstractions.OpenIddictConstants;
 namespace GeekOAuth.Server.Infrastructure;
 
 /// <summary>
-/// The applications that sign people in, seeded at startup before listening. All are public PKCE clients except geek-social.
+/// The applications that sign people in, seeded at startup before listening. All are public PKCE clients except the
+/// confidential Next.js servers geek-social and orderstack-catering.
 /// </summary>
 internal static class OidcPublicClientSeeds
 {
@@ -109,13 +110,29 @@ internal static class OidcPublicClientSeeds
             OwnScopes = [Scopes.Roles, GeekSocialManageScope],
         };
 
+    /// <summary>
+    /// OrderStack Catering's staff app. GeekAPI requires catering.manage on every api/catering route.
+    /// The development host is staff.localhost so the restaurant host on localhost never receives this callback.
+    /// </summary>
+    private const string CateringManageScope = "catering.manage";
+
+    private static readonly OidcClient OrderStackCatering =
+        new("orderstack-catering", "OrderStack Catering", "http://staff.localhost:3000")
+        {
+            CallbackPath = "/api/auth/callback",
+            SignedOutPath = "/signed-out",
+            OwnScopes = [CateringManageScope],
+        };
+
     public static async Task SeedPublicClientsAsync(IServiceProvider services, CancellationToken ct = default)
     {
         await using var scope = services.CreateAsyncScope();
         var appManager = scope.ServiceProvider.GetRequiredService<IOpenIddictApplicationManager>();
         foreach (var client in PublicClients)
             await SeedPublicClient(appManager, client, ct);
-        await SeedGeekSocialClient(appManager, scope.ServiceProvider.GetRequiredService<IConfiguration>(), ct);
+        var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
+        await SeedGeekSocialClient(appManager, config, ct);
+        await SeedConfidentialClient(appManager, OrderStackCatering, config["ORDERSTACK_CATERING_CLIENT_SECRET"], ct);
         await RemoveGeekReceptionistClient(appManager, ct);
     }
 
@@ -145,35 +162,45 @@ internal static class OidcPublicClientSeeds
     /// hands them to the browser. Without GEEK_SOCIAL_CLIENT_SECRET the client is left exactly as it is, so a deploy that precedes
     /// the secret does not sign anyone out; the error log is the signal that the change has not been applied.
     /// </summary>
-    private static async Task SeedGeekSocialClient(IOpenIddictApplicationManager appManager, IConfiguration config, CancellationToken ct)
+    private static Task SeedGeekSocialClient(IOpenIddictApplicationManager appManager, IConfiguration config, CancellationToken ct) =>
+        SeedConfidentialClient(appManager, GeekSocial, config["GEEK_SOCIAL_CLIENT_SECRET"], ct);
+
+    /// <summary>
+    /// A confidential client: its Next.js server holds the secret, exchanges the code, refreshes the tokens and never hands them
+    /// to the browser. Without the secret the client is left exactly as it is, so a deploy that precedes the secret does not sign
+    /// anyone out; the error log is the signal that the change has not been applied.
+    /// </summary>
+    private static async Task SeedConfidentialClient(
+        IOpenIddictApplicationManager appManager, OidcClient client, string? secret, CancellationToken ct)
     {
-        var secret = config["GEEK_SOCIAL_CLIENT_SECRET"];
         if (string.IsNullOrWhiteSpace(secret))
         {
             Log.Error(
-                "GEEK_SOCIAL_CLIENT_SECRET is not set: OpenIddict client {ClientId} was left unchanged, so it is not confidential and its callback is not /api/auth/callback",
-                GeekSocial.ClientId);
+                "{SecretName} is not set: OpenIddict client {ClientId} was left unchanged, so it is not confidential and its callback is not {Callback}",
+                client.ClientId == GeekSocial.ClientId ? "GEEK_SOCIAL_CLIENT_SECRET" : "ORDERSTACK_CATERING_CLIENT_SECRET",
+                client.ClientId,
+                client.CallbackPath);
             return;
         }
 
-        var existing = await appManager.FindByClientIdAsync(GeekSocial.ClientId, ct);
+        var existing = await appManager.FindByClientIdAsync(client.ClientId, ct);
         var descriptor = new OpenIddictApplicationDescriptor();
         if (existing is not null)
             await appManager.PopulateAsync(descriptor, existing, ct);
 
-        GeekSocial.Describe(descriptor);
+        client.Describe(descriptor);
         descriptor.ClientType = ClientTypes.Confidential;
         descriptor.ClientSecret = secret;
 
         if (existing is null)
         {
             await appManager.CreateAsync(descriptor, ct);
-            Log.Information("OpenIddict client {ClientId} created as a confidential client", GeekSocial.ClientId);
+            Log.Information("OpenIddict client {ClientId} created as a confidential client", client.ClientId);
             return;
         }
 
         await appManager.UpdateAsync(existing, descriptor, ct);
-        Log.Information("OpenIddict client {ClientId} reconciled as a confidential client", GeekSocial.ClientId);
+        Log.Information("OpenIddict client {ClientId} reconciled as a confidential client", client.ClientId);
     }
 
     /// <summary>

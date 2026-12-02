@@ -42,12 +42,12 @@ public sealed class PublicClientSeedTests
     {
         var expected = await ExpectedAsync();
         var (manager, clients) = InMemoryClients.Create();
-        foreach (var id in expected.Keys.Where(id => id != "geek-social"))
+        foreach (var id in expected.Keys.Where(id => id is not "geek-social" and not "orderstack-catering"))
             clients.Add(id, OldClient(id));
 
         await SeedAsync(manager, Secret);
 
-        foreach (var (id, client) in clients.Where(c => c.Key != "geek-social"))
+        foreach (var (id, client) in clients.Where(c => c.Key is not "geek-social" and not "orderstack-catering"))
         {
             var left = LeftAsTheyAre.Contains(id);
             Assert.Equal(left ? [OldAddress] : expected[id].RedirectUris, client.RedirectUris);
@@ -108,6 +108,30 @@ public sealed class PublicClientSeedTests
     }
 
     [Fact]
+    public async Task Orderstack_catering_is_made_confidential_whatever_it_was()
+    {
+        var expected = await ExpectedAsync();
+        var (manager, clients) = InMemoryClients.Create();
+        clients.Add("orderstack-catering", OldClient("orderstack-catering"));
+
+        await SeedAsync(manager, Secret);
+
+        Assert.Equal(ClientSummary.Of([expected["orderstack-catering"]]), ClientSummary.Of([clients["orderstack-catering"]]));
+        Assert.Equal(Secret, clients["orderstack-catering"].ClientSecret);
+    }
+
+    [Fact]
+    public async Task Without_its_secret_orderstack_catering_is_not_created()
+    {
+        var (manager, clients) = InMemoryClients.Create();
+
+        await SeedAsync(manager, Secret, cateringSecret: null);
+
+        Assert.DoesNotContain("orderstack-catering", clients.Keys);
+        Assert.Equal(ExpectedClients.Except("orderstack-catering"), ClientSummary.Of(clients.Values));
+    }
+
+    [Fact]
     public async Task The_receptionist_client_is_removed()
     {
         var (manager, clients) = InMemoryClients.Create();
@@ -118,12 +142,16 @@ public sealed class PublicClientSeedTests
         Assert.DoesNotContain("geek-receptionist", clients.Keys);
     }
 
-    private static Task SeedAsync(IOpenIddictApplicationManager manager, string? secret)
+    private static Task SeedAsync(IOpenIddictApplicationManager manager, string? secret, string? cateringSecret = Secret)
     {
         var services = new ServiceCollection()
             .AddSingleton(manager)
             .AddSingleton<IConfiguration>(new ConfigurationBuilder()
-                .AddInMemoryCollection(new Dictionary<string, string?> { ["GEEK_SOCIAL_CLIENT_SECRET"] = secret })
+                .AddInMemoryCollection(new Dictionary<string, string?>
+                {
+                    ["GEEK_SOCIAL_CLIENT_SECRET"] = secret,
+                    ["ORDERSTACK_CATERING_CLIENT_SECRET"] = cateringSecret,
+                })
                 .Build())
             .BuildServiceProvider();
         return OidcPublicClientSeeds.SeedPublicClientsAsync(services);

@@ -46,6 +46,12 @@ public class ScopeSeeder(
                 Name = "geekcrm.manage",
                 DisplayName = "Manage Geek-CRM leads, deals and customers",
             },
+            // OrderStack Catering's menu, jobs and proposals. GeekAPI returns 403 without it.
+            new OpenIddictScopeDescriptor
+            {
+                Name = "catering.manage",
+                DisplayName = "Manage OrderStack Catering menus and jobs",
+            },
         };
 
         foreach (var descriptor in scopes)
