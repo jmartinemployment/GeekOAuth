@@ -15,6 +15,12 @@ internal static class OidcPublicClientSeeds
     /// </summary>
     private const string GeekSocialManageScope = "geeksocial.manage";
 
+    /// <summary>
+    /// Geek-Social-v2's tenants, runs, CTA library and drafts. Granted to geek-social-v2 only; GeekAPI requires it on every
+    /// api/repurposing route and on /hubs/repurpose and answers 403 without it.
+    /// </summary>
+    private const string GeekSocialV2ManageScope = "geek-social-v2.manage";
+
     private static readonly OidcClient[] PublicClients =
     [
         new("geek-seo-electron", "Geek SEO Electron", "http://127.0.0.1")
@@ -79,6 +85,19 @@ internal static class OidcPublicClientSeeds
             SignedOutPath = null,
             Native = true,
             OwnScopes = [GeekSocialManageScope],
+        },
+        // One public client for Geek-Social-v2's web app and its uploader for the Mac and Windows. Native, so OpenIddict ignores the
+        // port of a loopback address: the uploader is sent back to whichever free port of 127.0.0.1 it listens on. OpenIddict counts
+        // only 127.0.0.1 as loopback, not localhost, so the web app's development address keeps its port (3008; Geek-CRM has 3007).
+        new("geek-social-v2", "Geek-Social-v2",
+            "https://geek-social-v2.geekatyourspot.com",
+            "http://localhost:3008",
+            "http://127.0.0.1")
+        {
+            CallbackPath = "/api/auth/callback",
+            SignedOutPath = "/signed-out",
+            Native = true,
+            OwnScopes = [GeekSocialV2ManageScope],
         },
     ];
 

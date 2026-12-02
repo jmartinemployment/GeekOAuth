@@ -94,6 +94,14 @@ internal static class ExpectedClients
         geek-social-desktop | GeekSocial for the Mac | public | implicit | ft:pkce | native
           back http://127.0.0.1/callback
           may  ept:authorization ept:end_session ept:revocation ept:token gt:authorization_code gt:refresh_token rst:code scp:email scp:geeksocial.manage scp:offline_access scp:openid scp:profile
+        geek-social-v2 | Geek-Social-v2 | public | implicit | ft:pkce | native
+          back http://127.0.0.1/api/auth/callback
+          back http://localhost:3008/api/auth/callback
+          back https://geek-social-v2.geekatyourspot.com/api/auth/callback
+          out  http://127.0.0.1/signed-out
+          out  http://localhost:3008/signed-out
+          out  https://geek-social-v2.geekatyourspot.com/signed-out
+          may  ept:authorization ept:end_session ept:revocation ept:token gt:authorization_code gt:refresh_token rst:code scp:email scp:geek-social-v2.manage scp:offline_access scp:openid scp:profile
         geekcrm | Geek-CRM | public | implicit | ft:pkce
           back http://localhost:3007/auth/callback
           back https://geek-crm.geekatyourspot.com/auth/callback

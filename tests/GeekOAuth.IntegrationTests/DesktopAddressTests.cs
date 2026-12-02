@@ -63,7 +63,7 @@ public sealed class DesktopAddressTests
         Assert.EndsWith(listed is null ? "; form-action 'self'" : $"; form-action 'self' {listed}", policy);
     }
 
-    private static async Task<bool> IsTakenAsync(string clientId, string address)
+    internal static async Task<bool> IsTakenAsync(string clientId, string address)
     {
         var (seeds, clients) = InMemoryClients.Create();
         var services = new ServiceCollection()
