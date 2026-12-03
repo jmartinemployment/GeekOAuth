@@ -112,7 +112,9 @@ internal static class ExpectedClients
           may  ept:authorization ept:end_session ept:token gt:authorization_code gt:refresh_token rst:code scp:email scp:offline_access scp:openid scp:profile
         orderstack-catering | OrderStack Catering | confidential | implicit | ft:pkce
           back http://staff.localhost:3000/api/auth/callback
+          back https://geek-cater.geekatyourspot.com/api/auth/callback
           out  http://staff.localhost:3000/signed-out
+          out  https://geek-cater.geekatyourspot.com/signed-out
           may  ept:authorization ept:end_session ept:token gt:authorization_code gt:refresh_token rst:code scp:catering.manage scp:email scp:offline_access scp:openid scp:profile
 
         """;

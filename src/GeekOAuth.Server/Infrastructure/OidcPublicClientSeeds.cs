@@ -113,12 +113,15 @@ internal static class OidcPublicClientSeeds
 
     /// <summary>
     /// OrderStack Catering's staff app. GeekAPI requires catering.manage on every api/catering route.
-    /// The development host is staff.localhost so the restaurant host on localhost never receives this callback.
+    /// The live host is geek-cater.geekatyourspot.com. staff.localhost is the development host so the
+    /// restaurant host on localhost never receives this callback.
     /// </summary>
     private const string CateringManageScope = "catering.manage";
 
     private static readonly OidcClient OrderStackCatering =
-        new("orderstack-catering", "OrderStack Catering", "http://staff.localhost:3000")
+        new("orderstack-catering", "OrderStack Catering",
+            "https://geek-cater.geekatyourspot.com",
+            "http://staff.localhost:3000")
         {
             CallbackPath = "/api/auth/callback",
             SignedOutPath = "/signed-out",
