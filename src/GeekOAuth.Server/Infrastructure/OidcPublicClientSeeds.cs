@@ -87,23 +87,24 @@ internal static class OidcPublicClientSeeds
             Native = true,
             OwnScopes = [GeekSocialManageScope],
         },
-        // One public client for Geek-Social-v2's web app and its uploader for the Mac and Windows. Native, so OpenIddict ignores the
-        // port of a loopback address: the uploader is sent back to whichever free port of 127.0.0.1 it listens on. OpenIddict counts
-        // only 127.0.0.1 as loopback, not localhost, so the web app's development address keeps its port (3008; Geek-CRM has 3007).
+        // Geek-Social-v2's website, at its own address and at its development port (3008; Geek-CRM has 3007). Its Electron app is a
+        // window showing that website and signs in through it, so nothing signs in on a loopback port. The website's server keeps the
+        // refresh token and revokes it at sign-out. A client created before 3 Dec 2026 keeps the native type it was created with,
+        // since an update replaces only addresses and adds permissions; with no loopback address listed, that type returns nowhere.
         new("geek-social-v2", "Geek-Social-v2",
-            "https://geek-social-v2.geekatyourspot.com",
-            "http://localhost:3008",
-            "http://127.0.0.1")
+            "https://geek-social.geekatyourspot.com",
+            "http://localhost:3008")
         {
             CallbackPath = "/api/auth/callback",
             SignedOutPath = "/signed-out",
-            Native = true,
+            Revokes = true,
             OwnScopes = [GeekSocialV2ManageScope],
         },
     ];
 
+    // GeekSocial's first web app is being retired; its address, geek-social.geekatyourspot.com, is Geek-Social-v2's (Jeff, 3 Dec 2026).
     private static readonly OidcClient GeekSocial =
-        new("geek-social", "GeekSocial", "https://geek-social.geekatyourspot.com", "http://localhost:3006")
+        new("geek-social", "GeekSocial", "http://localhost:3006")
         {
             CallbackPath = "/api/auth/callback",
             SignedOutPath = "/signed-out",

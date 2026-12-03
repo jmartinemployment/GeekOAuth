@@ -60,7 +60,8 @@ public sealed class PublicClientSeedTests
                 "geek-content-creator-v2" => [Permissions.Prefixes.Scope + "content-creator.manage"],
                 "geekcrm" => [Permissions.Prefixes.Scope + "geekcrm.manage"],
                 "geek-social-desktop" => [Permissions.Prefixes.Scope + "geeksocial.manage"],
-                "geek-social-v2" => [Permissions.Prefixes.Scope + "geek-social-v2.manage"],
+                // Its server revokes the refresh token at sign-out, so an existing client gains revocation too.
+                "geek-social-v2" => [Permissions.Prefixes.Scope + "geek-social-v2.manage", Permissions.Endpoints.Revocation],
                 _ => [],
             };
             Assert.Equal([Permissions.Endpoints.Token, .. ownScope], client.Permissions);

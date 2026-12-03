@@ -36,6 +36,12 @@ internal sealed record OidcClient(string ClientId, string DisplayName, params st
     /// </summary>
     public bool Native { get; init; }
 
+    /// <summary>
+    /// True for an application whose server keeps the person's refresh token and revokes it at sign-out, though it is not installed
+    /// on a computer. A native application may revoke without it.
+    /// </summary>
+    public bool Revokes { get; init; }
+
     /// <summary>What this application may ask for beyond signing in. Granted to an application that already exists as well as to a new one.</summary>
     public IReadOnlyList<string> OwnScopes { get; init; } = [];
 
@@ -54,6 +60,7 @@ internal sealed record OidcClient(string ClientId, string DisplayName, params st
         if (SignedOutPath is not null)
             descriptor.PostLogoutRedirectUris.UnionWith(Origins.Select(origin => new Uri(origin + SignedOutPath)));
         descriptor.Permissions.UnionWith(OwnScopes.Select(scope => Permissions.Prefixes.Scope + scope));
+        if (Revokes) descriptor.Permissions.Add(Permissions.Endpoints.Revocation);
     }
 
     /// <summary>Everything about the application that the list decides, its type aside.</summary>
