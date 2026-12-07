@@ -81,58 +81,71 @@ public sealed class EmailTwoFactorTests
         Assert.Equal(EmailCodeThrottle.MaxPerHour, accounts.Emails.Calls.Count(call => call.StartsWith("SendTwoFactorCodeAsync", StringComparison.Ordinal)));
     }
 
-    // ── Turning it on ──────────────────────────────────────────────────────
+    // ── Every account has it; the app is a choice ──────────────────────────
 
     [Fact]
-    public async Task The_emailed_code_turns_two_factor_on_and_removes_an_abandoned_app_key()
+    public async Task A_new_account_has_two_factor_from_the_start()
     {
         var accounts = new TestAccounts(Smtp);
-        var user = await accounts.AddUserAsync();
-        user.EmailConfirmed = true;
-        await accounts.Users.ResetAuthenticatorKeyAsync(user); // an app setup started and left
 
-        var send = accounts.Page<EnableEmailTwoFactorModel>(user);
-        Assert.IsType<PageResult>(await send.OnPostSendAsync());
-        Assert.True(send.CodeSent);
+        Assert.True((await accounts.Service.RegisterAsync("new@test.local", TestAccounts.Password)).Succeeded);
 
-        var confirm = accounts.Page<EnableEmailTwoFactorModel>(user);
-        confirm.Input = new() { Code = accounts.LastEmailedCode() };
-        Assert.Equal("TwoFactorSettings", Assert.IsType<RedirectToPageResult>(await confirm.OnPostConfirmAsync()).PageName);
-
+        var user = (await accounts.Users.FindByEmailAsync("new@test.local"))!;
         Assert.True(user.TwoFactorEnabled);
-        Assert.Null(await accounts.Users.GetAuthenticatorKeyAsync(user));
-        Assert.True(await accounts.Create<EmailTwoFactor>().UsesEmailCodeAsync(user));
+        Assert.False(await accounts.Create<EmailTwoFactor>().UsesAuthenticatorAppAsync(user));
     }
 
     [Fact]
-    public async Task A_wrong_code_turns_nothing_on_and_counts_toward_lockout()
+    public async Task An_account_sets_up_the_app_with_its_password_and_an_emailed_code()
     {
         var accounts = new TestAccounts(Smtp);
-        var user = await accounts.AddUserAsync();
-        user.EmailConfirmed = true;
+        var user = await accounts.AddUserWithEmailTwoFactorAsync();
 
-        var confirm = accounts.Page<EnableEmailTwoFactorModel>(user);
-        confirm.Input = new() { Code = "000000" };
-        Assert.IsType<PageResult>(await confirm.OnPostConfirmAsync());
+        var setup = accounts.Page<EnableAuthenticatorModel>(user);
+        Assert.IsType<PageResult>(await setup.OnGetAsync());
+        Assert.True(setup.NeedsEmailCode);
 
-        Assert.False(user.TwoFactorEnabled);
-        Assert.Equal(1, await accounts.Users.GetAccessFailedCountAsync(user));
+        Assert.Equal("EnableAuthenticator", Assert.IsType<RedirectToPageResult>(await accounts.Page<EmailCodeModel>(user).OnPostAsync("EnableAuthenticator")).PageName);
+
+        var confirm = accounts.Page<EnableAuthenticatorModel>(user);
+        confirm.Input = new() { Password = TestAccounts.Password, EmailCode = accounts.LastEmailedCode(), Code = AuthenticatorCode.Now(setup.SharedKey) };
+        Assert.IsType<PageResult>(await confirm.OnPostAsync());
+
+        Assert.True(confirm.CodesGenerated);
+        Assert.True(await accounts.Create<EmailTwoFactor>().UsesAuthenticatorAppAsync(user));
+        Assert.True(user.TwoFactorEnabled);
     }
 
     [Fact]
-    public async Task Without_email_delivery_it_cannot_be_turned_on()
+    public async Task Without_the_emailed_code_the_app_is_not_set_up()
     {
-        var accounts = new TestAccounts(smtpHost: null);
-        var user = await accounts.AddUserAsync();
-        user.EmailConfirmed = true;
+        var accounts = new TestAccounts(Smtp);
+        var user = await accounts.AddUserWithEmailTwoFactorAsync();
+        var setup = accounts.Page<EnableAuthenticatorModel>(user);
+        await setup.OnGetAsync();
 
-        var page = accounts.Page<EnableEmailTwoFactorModel>(user);
-        Assert.IsType<PageResult>(await page.OnPostSendAsync());
+        var confirm = accounts.Page<EnableAuthenticatorModel>(user);
+        confirm.Input = new() { Password = TestAccounts.Password, Code = AuthenticatorCode.Now(setup.SharedKey) };
+        Assert.IsType<PageResult>(await confirm.OnPostAsync());
 
-        Assert.False(page.Available);
-        Assert.False(page.CodeSent);
-        Assert.StartsWith("Email can't be sent", page.ErrorMessage);
-        Assert.False(user.TwoFactorEnabled);
+        Assert.Equal("Invalid password or emailed code.", confirm.ErrorMessage);
+        Assert.False(await accounts.Create<EmailTwoFactor>().UsesAuthenticatorAppAsync(user));
+    }
+
+    [Fact]
+    public async Task An_app_setup_started_and_left_still_signs_in_by_email()
+    {
+        var accounts = new TestAccounts(Smtp);
+        var user = await accounts.AddUserWithEmailTwoFactorAsync();
+        await accounts.Page<EnableAuthenticatorModel>(user).OnGetAsync(); // a key is made, nothing is confirmed
+        Assert.NotNull(await accounts.Users.GetAuthenticatorKeyAsync(user));
+
+        accounts.TwoFactor.Waiting = user;
+        var signIn = accounts.Page<TwoFactorModel>();
+        await signIn.OnGetAsync();
+
+        Assert.False(signIn.UsesApp);
+        Assert.Contains(accounts.Emails.Calls, call => call.StartsWith("SendTwoFactorCodeAsync", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -165,23 +178,6 @@ public sealed class EmailTwoFactorTests
     }
 
     [Fact]
-    public async Task Two_factor_by_email_is_turned_off_with_the_password_and_an_emailed_code()
-    {
-        var accounts = new TestAccounts(Smtp);
-        var user = await accounts.AddUserWithEmailTwoFactorAsync();
-
-        var ask = accounts.Page<EmailCodeModel>(user);
-        Assert.Equal("DisableAuthenticator", Assert.IsType<RedirectToPageResult>(await ask.OnPostAsync("DisableAuthenticator")).PageName);
-        Assert.StartsWith("We emailed a code", ask.TempData[EmailCodeModel.StatusTempDataKey] as string);
-
-        var off = accounts.Page<DisableAuthenticatorModel>(user);
-        off.Input = new() { Password = TestAccounts.Password, Code = accounts.LastEmailedCode() };
-        Assert.Equal("TwoFactorSettings", Assert.IsType<RedirectToPageResult>(await off.OnPostAsync()).PageName);
-
-        Assert.False(user.TwoFactorEnabled);
-    }
-
-    [Fact]
     public async Task Email_me_a_code_goes_back_only_to_the_pages_that_ask_and_only_for_email_two_factor()
     {
         var accounts = new TestAccounts(Smtp);
@@ -189,7 +185,7 @@ public sealed class EmailTwoFactorTests
         var appUser = await accounts.AddUserWithAuthenticatorAppAsync("app@test.local");
 
         var elsewhere = accounts.Page<EmailCodeModel>(emailUser);
-        Assert.Equal("TwoFactorSettings", Assert.IsType<RedirectToPageResult>(await elsewhere.OnPostAsync("https://evil.example/")).PageName);
+        Assert.Equal("EnableAuthenticator", Assert.IsType<RedirectToPageResult>(await elsewhere.OnPostAsync("https://evil.example/")).PageName);
 
         var forApp = accounts.Page<EmailCodeModel>(appUser);
         Assert.Equal("PhoneNumber", Assert.IsType<RedirectToPageResult>(await forApp.OnPostAsync("PhoneNumber")).PageName);

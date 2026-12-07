@@ -33,8 +33,8 @@ public sealed class SecurityAlertService(ISmsSender sms) : ISecurityAlertService
 
     public static string MessageFor(SecurityAlertKind kind) => kind switch
     {
-        SecurityAlertKind.TwoFactorDisabled =>
-            "Geek Auth: two-factor authentication was turned off on your account. If this wasn't you, reset your password now.",
+        SecurityAlertKind.AuthenticatorAppRemoved =>
+            "Geek Auth: the authenticator app was removed from your account; sign-in codes now go to your email. If this wasn't you, reset your password now.",
         SecurityAlertKind.PasswordChanged =>
             "Geek Auth: your password was changed. If this wasn't you, reset your password now.",
         SecurityAlertKind.RecoveryCodeUsed =>

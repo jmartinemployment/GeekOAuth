@@ -188,6 +188,12 @@ public class UserRepository(IDbConnectionFactory connectionFactory) : IUserRepos
             "SELECT two_factor_enabled FROM asp_net_users WHERE id = @UserId", new { UserId = userId });
     }
 
+    public async Task<int> EnableTwoFactorForEveryoneAsync()
+    {
+        using var db = Connect();
+        return await db.ExecuteAsync("UPDATE asp_net_users SET two_factor_enabled = true WHERE two_factor_enabled = false");
+    }
+
     public async Task SetTwoFactorEnabledAsync(string userId, bool enabled)
     {
         using var db = Connect();

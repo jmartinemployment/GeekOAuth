@@ -13,8 +13,21 @@ namespace GeekOAuth.Pages.Account;
 
 [Authorize]
 [EnableRateLimiting("login-page")]
-public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager, StrongConfirmation confirmation) : PageModel
+public class EnableAuthenticatorModel(
+    UserManager<ApplicationUser> userManager,
+    StrongConfirmation confirmation,
+    EmailTwoFactor emailTwoFactor) : PageModel
 {
+    public const string StatusTempDataKey = "AuthenticatorStatus";
+
+    /// <summary>True when this account already uses the app; the page then offers going back to emailed codes.</summary>
+    public bool UsesApp { get; private set; }
+    public int RecoveryCodesLeft { get; private set; }
+    public string? StatusMessage { get; private set; }
+
+    /// <summary>True when confirming needs an emailed code as well as the password (every account with two-factor by email).</summary>
+    public bool NeedsEmailCode { get; private set; }
+
     public string SharedKey { get; private set; } = string.Empty;
     public string AuthenticatorUri { get; private set; } = string.Empty;
     public string QrCodeDataUri { get; private set; } = string.Empty;
@@ -29,10 +42,18 @@ public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager, 
         var user = await userManager.GetUserAsync(User);
         if (user is null) return RedirectToPage("Login");
 
-        // Once 2FA is on the secret is never shown again and the recovery codes are never regenerated here;
-        // doing either takes disabling 2FA first, which asks for the password and a code.
-        if (user.TwoFactorEnabled) return RedirectToPage("TwoFactorSettings");
+        StatusMessage = TempData[StatusTempDataKey] as string ?? TempData[EmailCodeModel.StatusTempDataKey] as string;
 
+        // Once the app is on, its secret is never shown again and its recovery codes are never regenerated here; doing either
+        // takes going back to emailed codes first, which asks for the password and an app or recovery code.
+        if (await emailTwoFactor.UsesAuthenticatorAppAsync(user))
+        {
+            UsesApp = true;
+            RecoveryCodesLeft = await userManager.CountRecoveryCodesAsync(user);
+            return Page();
+        }
+
+        NeedsEmailCode = user.TwoFactorEnabled;
         await LoadSharedKeyAndQrCodeUriAsync(user);
         return Page();
     }
@@ -41,7 +62,8 @@ public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager, 
     {
         var user = await userManager.GetUserAsync(User);
         if (user is null) return RedirectToPage("Login");
-        if (user.TwoFactorEnabled) return RedirectToPage("TwoFactorSettings");
+        if (await emailTwoFactor.UsesAuthenticatorAppAsync(user)) return RedirectToPage("EnableAuthenticator");
+        NeedsEmailCode = user.TwoFactorEnabled;
 
         if (!ModelState.IsValid)
         {
@@ -51,14 +73,14 @@ public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager, 
 
         // The password first: a stolen session must not be able to enroll its own authenticator and lock the owner out. A wrong
         // password counts toward the sign-in lockout (StrongConfirmation).
-        switch (await confirmation.ConfirmAsync(user, Input.Password, null))
+        switch (await confirmation.ConfirmAsync(user, Input.Password, Input.EmailCode))
         {
             case StrongConfirmationResult.LockedOut:
                 ErrorMessage = "Account locked. Try again later.";
                 await LoadSharedKeyAndQrCodeUriAsync(user);
                 return Page();
             case StrongConfirmationResult.Rejected:
-                ErrorMessage = "Invalid password.";
+                ErrorMessage = NeedsEmailCode ? "Invalid password or emailed code." : "Invalid password.";
                 await LoadSharedKeyAndQrCodeUriAsync(user);
                 return Page();
         }
@@ -77,6 +99,7 @@ public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager, 
         }
 
         await userManager.SetTwoFactorEnabledAsync(user, true);
+        await emailTwoFactor.MarkAuthenticatorAppAsync(user);
         RecoveryCodes = (await userManager.GenerateNewTwoFactorRecoveryCodesAsync(user, 10)).ToArray();
         CodesGenerated = true;
         return Page();
@@ -124,5 +147,9 @@ public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager, 
 
         [Required, DataType(DataType.Password)]
         public string Password { get; set; } = string.Empty;
+
+        // The code emailed with "Email me a code"; StrongConfirmation requires it for an account with two-factor by email.
+        [StringLength(16)]
+        public string? EmailCode { get; set; }
     }
 }

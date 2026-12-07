@@ -4,7 +4,7 @@ namespace GeekOAuth.Abstractions.Services;
 
 public enum SecurityAlertKind
 {
-    TwoFactorDisabled,
+    AuthenticatorAppRemoved,
     PasswordChanged,
     RecoveryCodeUsed,
     PhoneNumberChanged,

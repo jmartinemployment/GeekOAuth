@@ -40,7 +40,7 @@ Required variables: `DATABASE_URL`, `ISSUER_URL`, `SIGNING_CERT_BASE64`, `CORS_O
 
 Optional Twilio (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`, `TWILIO_ALERT_SENDER`; all four or none): lets users confirm a phone number and get text alerts for password changes, 2FA turned off, recovery-code use and phone changes. The phone is never a sign-in or recovery factor. With none set the phone pages say they are unavailable.
 
-Optional SMTP: `SMTP_HOST`, `SMTP_SUBMISSION_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`. Two-factor is by emailed code (an authenticator app is the alternative a person can choose), so it can only be turned on where mail goes out; the log says at start whether it does. Without `SMTP_HOST` outside Development, new accounts are auto-confirmed and password reset is refused with an error (links are never written to the logs). In Development the links are logged instead of mailed.
+Optional SMTP: `SMTP_HOST`, `SMTP_SUBMISSION_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`. Every account signs in with a second step: a code emailed after the password, or an authenticator app for anyone who sets one up from the login page's "Authenticator app" link. There is nothing to turn on. Sign-in therefore depends on mail going out; the log says at start whether it does. Without `SMTP_HOST` outside Development, new accounts are auto-confirmed and password reset is refused with an error (links are never written to the logs). In Development the links are logged instead of mailed.
 
 After first deploy:
 

@@ -7,7 +7,17 @@
 <div class="auth-card">
     <h1 class="auth-title">Set up authenticator</h1>
 
-    @if (Model.CodesGenerated)
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="auth-success" role="status">@Model.StatusMessage</div>
+    }
+
+    @if (Model.UsesApp)
+    {
+        <p class="auth-hint">You sign in with your authenticator app. You have @Model.RecoveryCodesLeft unused recovery @(Model.RecoveryCodesLeft == 1 ? "code" : "codes").</p>
+        <a class="auth-button" href="/Account/DisableAuthenticator">Go back to emailed codes</a>
+    }
+    else if (Model.CodesGenerated)
     {
         <p class="auth-hint" role="status">Save these recovery codes in a secure place:</p>
         <ul class="auth-codes" aria-label="Recovery codes">
@@ -37,6 +47,13 @@
                 <input asp-for="Input.Password" type="password" autocomplete="current-password" aria-describedby="password-validation" />
                 <span asp-validation-for="Input.Password" id="password-validation" class="auth-validation"></span>
             </div>
+            @if (Model.NeedsEmailCode)
+            {
+                <div class="auth-field">
+                    <label asp-for="Input.EmailCode">Code from your email</label>
+                    <input asp-for="Input.EmailCode" type="text" inputmode="numeric" autocomplete="one-time-code" />
+                </div>
+            }
             <div class="auth-field">
                 <label asp-for="Input.Code">Verification code</label>
                 <input asp-for="Input.Code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="code-validation" />
@@ -44,5 +61,9 @@
             </div>
             <button type="submit" class="auth-button">Verify</button>
         </form>
+        @if (Model.NeedsEmailCode)
+        {
+            <partial name="_EmailCodeButton" model="@("EnableAuthenticator")" />
+        }
     }
 </div>

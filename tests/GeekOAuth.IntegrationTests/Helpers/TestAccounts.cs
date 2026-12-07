@@ -97,6 +97,7 @@ internal sealed class TestAccounts
         var user = await AddUserAsync(email);
         await Users.ResetAuthenticatorKeyAsync(user);
         await Users.SetTwoFactorEnabledAsync(user, true);
+        await Create<EmailTwoFactor>().MarkAuthenticatorAppAsync(user);
         return user;
     }
 

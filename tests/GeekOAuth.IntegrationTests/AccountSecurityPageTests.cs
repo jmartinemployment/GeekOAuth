@@ -20,6 +20,7 @@ public sealed class AccountSecurityPageTests
         await accounts.Users.ResetAuthenticatorKeyAsync(user);
         var key = (await accounts.Users.GetAuthenticatorKeyAsync(user))!;
         await accounts.Users.SetTwoFactorEnabledAsync(user, true);
+        await accounts.Create<EmailTwoFactor>().MarkAuthenticatorAppAsync(user);
         var codes = (await accounts.Users.GenerateNewTwoFactorRecoveryCodesAsync(user, 10))!.ToList();
         return (accounts, user, key, codes);
     }
@@ -75,10 +76,10 @@ public sealed class AccountSecurityPageTests
         Assert.Equal(StrongConfirmationResult.LockedOut, await accounts.Create<StrongConfirmation>().ConfirmAsync(user, TestAccounts.Password, null));
     }
 
-    // ── Turning two-factor off ─────────────────────────────────────────────
+    // ── Going back from the app to emailed codes ───────────────────────────
 
     [Fact]
-    public async Task Two_factor_is_turned_off_only_with_the_password_and_a_code_and_the_phone_is_told()
+    public async Task The_app_is_removed_only_with_the_password_and_a_code_and_two_factor_stays_on_by_email()
     {
         var (accounts, user, key, _) = await WithTwoFactorAsync();
 
@@ -89,12 +90,13 @@ public sealed class AccountSecurityPageTests
 
         var right = accounts.Page<DisableAuthenticatorModel>(user);
         right.Input = new() { Password = TestAccounts.Password, Code = AuthenticatorCode.Now(key) };
-        Assert.Equal("TwoFactorSettings", Assert.IsType<RedirectToPageResult>(await right.OnPostAsync()).PageName);
+        Assert.Equal("EnableAuthenticator", Assert.IsType<RedirectToPageResult>(await right.OnPostAsync()).PageName);
 
-        Assert.False(user.TwoFactorEnabled);
+        Assert.True(user.TwoFactorEnabled);
+        Assert.False(await accounts.Create<EmailTwoFactor>().UsesAuthenticatorAppAsync(user));
         Assert.Null(await accounts.Users.GetAuthenticatorKeyAsync(user));
         Assert.Equal(0, await accounts.Users.CountRecoveryCodesAsync(user));
-        Assert.Single(accounts.Alerts.Calls, call => call.EndsWith(", TwoFactorDisabled)", StringComparison.Ordinal));
+        Assert.Single(accounts.Alerts.Calls, call => call.EndsWith(", AuthenticatorAppRemoved)", StringComparison.Ordinal));
     }
 
     // ── Adding and removing a phone number ─────────────────────────────────

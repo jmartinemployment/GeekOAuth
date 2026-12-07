@@ -24,17 +24,13 @@ public class DisableAuthenticatorModel(
 
     [BindProperty] public InputModel Input { get; set; } = new();
     public string? ErrorMessage { get; set; }
-    public string? StatusMessage { get; private set; }
-    public bool UsesEmailCode { get; private set; }
 
     public async Task<IActionResult> OnGetAsync()
     {
         var user = await userManager.GetUserAsync(User);
         if (user is null) return RedirectToPage("Login");
-        if (!user.TwoFactorEnabled) return RedirectToPage("TwoFactorSettings");
+        if (!await emailTwoFactor.UsesAuthenticatorAppAsync(user)) return RedirectToPage("EnableAuthenticator");
 
-        UsesEmailCode = await emailTwoFactor.UsesEmailCodeAsync(user);
-        StatusMessage = TempData[EmailCodeModel.StatusTempDataKey] as string;
         return Page();
     }
 
@@ -42,9 +38,8 @@ public class DisableAuthenticatorModel(
     {
         var user = await userManager.GetUserAsync(User);
         if (user is null) return RedirectToPage("Login");
-        if (!user.TwoFactorEnabled) return RedirectToPage("TwoFactorSettings");
+        if (!await emailTwoFactor.UsesAuthenticatorAppAsync(user)) return RedirectToPage("EnableAuthenticator");
 
-        UsesEmailCode = await emailTwoFactor.UsesEmailCodeAsync(user);
         if (!ModelState.IsValid) return Page();
 
         switch (await confirmation.ConfirmAsync(user, Input.Password, Input.Code))
@@ -57,16 +52,16 @@ public class DisableAuthenticatorModel(
                 return Page();
         }
 
-        await userManager.SetTwoFactorEnabledAsync(user, false);
         await userManager.RemoveAuthenticationTokenAsync(user, AuthenticatorKeyProvider, AuthenticatorKeyName);
+        await emailTwoFactor.ClearAuthenticatorAppAsync(user);
         await userManager.GenerateNewTwoFactorRecoveryCodesAsync(user, 0);
         // Invalidates every "remember this device" cookie issued under the old secret.
         await userManager.UpdateSecurityStampAsync(user);
 
-        audit.TwoFactorDisabled(user.Id, HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown");
-        await alerts.NotifyAsync(user, SecurityAlertKind.TwoFactorDisabled);
-        TempData[TwoFactorSettingsModel.StatusTempDataKey] = "Two-factor authentication is now off.";
-        return RedirectToPage("TwoFactorSettings");
+        audit.AuthenticatorAppRemoved(user.Id, HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown");
+        await alerts.NotifyAsync(user, SecurityAlertKind.AuthenticatorAppRemoved);
+        TempData[EnableAuthenticatorModel.StatusTempDataKey] = "Your authenticator app is removed. We'll email you a code each time you sign in.";
+        return RedirectToPage("EnableAuthenticator");
     }
 
     public class InputModel

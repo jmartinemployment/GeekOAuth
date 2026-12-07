@@ -32,6 +32,9 @@ public interface IUserRepository
     Task<bool> GetTwoFactorEnabledAsync(string userId);
     Task SetTwoFactorEnabledAsync(string userId, bool enabled);
 
+    /// <summary>Turns two-factor on for every account that has it off, and answers how many it changed.</summary>
+    Task<int> EnableTwoFactorForEveryoneAsync();
+
     Task<string?> GetAuthenticatorKeyAsync(string userId);
     Task SetAuthenticatorKeyAsync(string userId, string? key);
 

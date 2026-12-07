@@ -108,6 +108,7 @@ try
     builder.Services.AddHostedService<ScopeSeeder>();
     builder.Services.AddHostedService<ClientSeeder>();
     builder.Services.AddHostedService<TwoFactorSecretMigration>();
+    builder.Services.AddHostedService<TwoFactorForEveryone>();
 
     builder.Services.AddHealthChecks()
         .AddNpgSql(DatabaseConnection.NormalizeConnectionString(connectionString), name: "postgres");
@@ -122,9 +123,10 @@ try
     // Production logs Information only for GeekOAuth's own sources (appsettings.Production.json), so these carry one.
     var startupLog = Log.ForContext(Serilog.Core.Constants.SourceContextPropertyName, "GeekOAuth.Startup");
 
-    // Two-factor by email needs mail to go out; without it nobody can turn it on, and this says why.
+    // Every account's second step is an emailed code unless it set up an app, so sign-in depends on mail going out.
     var mail = app.Services.GetRequiredService<GeekOAuth.Abstractions.Services.IAuthEmailService>();
-    startupLog.Information("Email delivery is {State}", mail.IsDeliveryAvailable ? "available" : "unavailable (SMTP_HOST is not set): two-factor by email cannot be turned on");
+    if (mail.IsDeliveryAvailable) startupLog.Information("Email delivery is available");
+    else startupLog.Error("Email delivery is unavailable (SMTP_HOST is not set): sign-in codes cannot be sent, so accounts without an authenticator app cannot sign in");
 
     var twilio = app.Services.GetRequiredService<TwilioSettings>();
     startupLog.Information("Phone verification and SMS alerts are {State}", twilio.IsConfigured ? "enabled" : "disabled (Twilio is not configured)");

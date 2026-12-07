@@ -198,10 +198,10 @@ public sealed class PhoneTests
     public async Task Alert_NeverFailsTheActionItReports()
     {
         var alerts = new SecurityAlertService(new FakeSms { Throw = new SmsDeliveryException("x", "provider down") });
-        await alerts.NotifyPhoneAsync("+15550109999", SecurityAlertKind.TwoFactorDisabled, "u");
+        await alerts.NotifyPhoneAsync("+15550109999", SecurityAlertKind.AuthenticatorAppRemoved, "u");
 
         var unconfigured = new SecurityAlertService(new FakeSms { Configured = false });
-        await unconfigured.NotifyPhoneAsync("+15550109999", SecurityAlertKind.TwoFactorDisabled, "u");
+        await unconfigured.NotifyPhoneAsync("+15550109999", SecurityAlertKind.AuthenticatorAppRemoved, "u");
     }
 
     [Fact]

@@ -21,6 +21,8 @@ public sealed class UserAccountService(
         {
             UserName = email,
             Email = email,
+            // Every account signs in with a second step: an emailed code, or an authenticator app once one is set up.
+            TwoFactorEnabled = true,
             EmailConfirmed = false,
         };
 

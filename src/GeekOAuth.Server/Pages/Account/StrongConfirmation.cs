@@ -19,7 +19,8 @@ public enum StrongConfirmationResult
 /// </summary>
 public sealed class StrongConfirmation(
     UserManager<ApplicationUser> userManager,
-    ISecurityAlertService alerts)
+    ISecurityAlertService alerts,
+    EmailTwoFactor emailTwoFactor)
 {
     public async Task<StrongConfirmationResult> ConfirmAsync(
         ApplicationUser user, string password, string? rawCode, CancellationToken cancellationToken = default)
@@ -39,7 +40,7 @@ public sealed class StrongConfirmation(
             else
             {
                 var code = TwoFactorCode.Parse(rawCode);
-                if (string.IsNullOrEmpty(await userManager.GetAuthenticatorKeyAsync(user)))
+                if (!await emailTwoFactor.UsesAuthenticatorAppAsync(user))
                 {
                     // Two-factor by email: the code came from "Email me a code".
                     confirmed = await userManager.VerifyTwoFactorTokenAsync(user, TokenOptions.DefaultEmailProvider, code.Digits);

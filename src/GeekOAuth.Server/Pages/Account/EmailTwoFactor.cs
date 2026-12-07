@@ -19,9 +19,10 @@ public sealed record EmailCodeResult(EmailCodeOutcome Outcome, string Message)
 }
 
 /// <summary>
-/// Two-factor by emailed code, the default way two-factor works: after the password, a six-digit code is emailed and typed
-/// in. The code is Identity's email token, tied to the account's security stamp and valid for a few minutes. An account that
-/// set up an authenticator app instead keeps using the app and its recovery codes.
+/// Two-factor for every account: after the password, a six-digit code is emailed and typed in (Identity's email token, tied to
+/// the security stamp, valid for a few minutes). Nobody turns it on; every account has it. An account that finished setting up
+/// an authenticator app uses the app and its recovery codes instead, which this records with a marker, so a setup that was
+/// started and left never changes how anyone signs in.
 /// </summary>
 public sealed class EmailTwoFactor(
     UserManager<ApplicationUser> userManager,
@@ -31,10 +32,19 @@ public sealed class EmailTwoFactor(
     /// <summary>False when this server cannot send email; then two-factor by email cannot be turned on.</summary>
     public bool IsAvailable => email.IsDeliveryAvailable;
 
-    /// <summary>True for an account whose two-factor is an authenticator app; false for email, or no two-factor.</summary>
+    public const string MethodProvider = "[GeekOAuth]";
+    public const string MethodName = "TwoFactorMethod";
+    public const string AuthenticatorAppMethod = "authenticator-app";
+
+    /// <summary>True once an account has finished setting up an authenticator app; its second step is then the app.</summary>
     public async Task<bool> UsesAuthenticatorAppAsync(ApplicationUser user) =>
-        await userManager.GetTwoFactorEnabledAsync(user)
-        && !string.IsNullOrEmpty(await userManager.GetAuthenticatorKeyAsync(user));
+        await userManager.GetAuthenticationTokenAsync(user, MethodProvider, MethodName) == AuthenticatorAppMethod;
+
+    public async Task MarkAuthenticatorAppAsync(ApplicationUser user) =>
+        await userManager.SetAuthenticationTokenAsync(user, MethodProvider, MethodName, AuthenticatorAppMethod);
+
+    public async Task ClearAuthenticatorAppAsync(ApplicationUser user) =>
+        await userManager.RemoveAuthenticationTokenAsync(user, MethodProvider, MethodName);
 
     /// <summary>True for an account whose two-factor is an emailed code.</summary>
     public async Task<bool> UsesEmailCodeAsync(ApplicationUser user) =>
@@ -44,6 +54,7 @@ public sealed class EmailTwoFactor(
     {
         if (!email.IsDeliveryAvailable)
             return new(EmailCodeOutcome.Unavailable, "Email can't be sent from this server right now, so no code was sent. Contact the administrator.");
+
 
         if (string.IsNullOrEmpty(user.Email) || !await userManager.IsEmailConfirmedAsync(user))
             return new(EmailCodeOutcome.NoConfirmedEmail, "Your account has no confirmed email address, so no code can be sent.");

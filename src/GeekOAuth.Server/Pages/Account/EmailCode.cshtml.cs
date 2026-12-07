@@ -20,19 +20,19 @@ public class EmailCodeModel(UserManager<ApplicationUser> userManager, EmailTwoFa
 
     private static readonly HashSet<string> ReturnPages = new(StringComparer.Ordinal)
     {
-        "DisableAuthenticator",
+        "EnableAuthenticator",
         "PhoneNumber",
         "RemovePhoneNumber",
     };
 
-    public IActionResult OnGet() => RedirectToPage("TwoFactorSettings");
+    public IActionResult OnGet() => RedirectToPage("EnableAuthenticator");
 
     public async Task<IActionResult> OnPostAsync(string? returnPage)
     {
         var user = await userManager.GetUserAsync(User);
         if (user is null) return RedirectToPage("Login");
 
-        var back = returnPage is not null && ReturnPages.Contains(returnPage) ? returnPage : "TwoFactorSettings";
+        var back = returnPage is not null && ReturnPages.Contains(returnPage) ? returnPage : "EnableAuthenticator";
         if (!await emailTwoFactor.UsesEmailCodeAsync(user)) return RedirectToPage(back);
 
         var sent = await emailTwoFactor.SendAsync(user, HttpContext.RequestAborted);
