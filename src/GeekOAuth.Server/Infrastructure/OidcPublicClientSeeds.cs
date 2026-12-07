@@ -100,6 +100,16 @@ internal static class OidcPublicClientSeeds
             Revokes = true,
             OwnScopes = [GeekSocialV2ManageScope],
         },
+        // Geek-News-Aggregator, at its own address and at its development port (3012). Anyone this authority signs in may use it; the
+        // app keeps no list of its own. It calls GeekAPI with its own key, never with the person's token, so it asks for no own scope
+        // and keeps no refresh token to revoke.
+        new("geek-news-aggregator", "Geek-News-Aggregator",
+            "https://geek-news.geekatyourspot.com",
+            "http://localhost:3012")
+        {
+            CallbackPath = "/api/auth/callback",
+            SignedOutPath = "/signed-out",
+        },
     ];
 
     // GeekSocial's first web app is being retired; its address, geek-social.geekatyourspot.com, is Geek-Social-v2's (Jeff, 3 Dec 2026).
