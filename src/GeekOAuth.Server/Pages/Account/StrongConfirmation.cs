@@ -12,8 +12,9 @@ public enum StrongConfirmationResult
 }
 
 /// <summary>
-/// The check that guards turning 2FA off and adding, changing or removing the phone number: the password, plus a
-/// current authenticator code or a recovery code when the account has 2FA. A failure counts toward the same
+/// The check that guards turning 2FA off and adding, changing or removing the phone number: the password, plus, when the
+/// account has 2FA, a code: an emailed one for two-factor by email, or an authenticator or recovery code for an account
+/// that set up an app. A failure counts toward the same
 /// lockout as a failed sign-in, so a hijacked session cannot use these pages to guess either factor.
 /// </summary>
 public sealed class StrongConfirmation(
@@ -38,7 +39,12 @@ public sealed class StrongConfirmation(
             else
             {
                 var code = TwoFactorCode.Parse(rawCode);
-                if (code.IsAuthenticatorCode)
+                if (string.IsNullOrEmpty(await userManager.GetAuthenticatorKeyAsync(user)))
+                {
+                    // Two-factor by email: the code came from "Email me a code".
+                    confirmed = await userManager.VerifyTwoFactorTokenAsync(user, TokenOptions.DefaultEmailProvider, code.Digits);
+                }
+                else if (code.IsAuthenticatorCode)
                 {
                     confirmed = await userManager.VerifyTwoFactorTokenAsync(
                         user, TokenOptions.DefaultAuthenticatorProvider, code.Digits);

@@ -1,0 +1,5 @@
+@model string
+@* "Email me a code" for an account whose two-factor is by email; the model is the page to come back to. *@
+<form method="post" asp-page="/Account/EmailCode" asp-route-returnPage="@Model">
+    <button type="submit" class="auth-button auth-button-secondary">Email me a code</button>
+</form>

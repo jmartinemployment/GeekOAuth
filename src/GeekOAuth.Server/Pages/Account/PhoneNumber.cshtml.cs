@@ -22,7 +22,8 @@ public class PhoneNumberModel(
     StrongConfirmation confirmation,
     IPhoneVerificationService verification,
     PhoneVerificationThrottle throttle,
-    PendingPhone pendingPhone) : PageModel
+    PendingPhone pendingPhone,
+    EmailTwoFactor emailTwoFactor) : PageModel
 {
     public const string StatusTempDataKey = "PhoneStatus";
 
@@ -31,6 +32,8 @@ public class PhoneNumberModel(
     public string? StatusMessage { get; private set; }
     public string? MaskedCurrentNumber { get; private set; }
     public bool RequiresCode { get; private set; }
+    public bool UsesEmailCode { get; private set; }
+    public string? EmailCodeStatus { get; private set; }
     public bool Available => verification.IsConfigured;
 
     public async Task<IActionResult> OnGetAsync()
@@ -39,6 +42,8 @@ public class PhoneNumberModel(
         if (user is null) return RedirectToPage("Login");
 
         Load(user);
+        UsesEmailCode = await emailTwoFactor.UsesEmailCodeAsync(user);
+        EmailCodeStatus = TempData[EmailCodeModel.StatusTempDataKey] as string;
         return Page();
     }
 
@@ -47,6 +52,7 @@ public class PhoneNumberModel(
         var user = await userManager.GetUserAsync(User);
         if (user is null) return RedirectToPage("Login");
         Load(user);
+        UsesEmailCode = await emailTwoFactor.UsesEmailCodeAsync(user);
 
         if (!verification.IsConfigured)
         {

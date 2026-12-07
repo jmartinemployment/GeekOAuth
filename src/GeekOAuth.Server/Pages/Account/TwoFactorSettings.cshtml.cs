@@ -9,11 +9,14 @@ namespace GeekOAuth.Pages.Account;
 
 [Authorize]
 [EnableRateLimiting("login-page")]
-public class TwoFactorSettingsModel(UserManager<ApplicationUser> userManager) : PageModel
+public class TwoFactorSettingsModel(UserManager<ApplicationUser> userManager, EmailTwoFactor emailTwoFactor) : PageModel
 {
     public const string StatusTempDataKey = "TwoFactorStatus";
 
     public bool TwoFactorEnabled { get; private set; }
+    public bool UsesApp { get; private set; }
+    public bool EmailAvailable { get; private set; }
+    public string MaskedEmail { get; private set; } = string.Empty;
     public int RecoveryCodesLeft { get; private set; }
     public string? StatusMessage { get; private set; }
 
@@ -23,6 +26,9 @@ public class TwoFactorSettingsModel(UserManager<ApplicationUser> userManager) : 
         if (user is null) return RedirectToPage("Login");
 
         TwoFactorEnabled = await userManager.GetTwoFactorEnabledAsync(user);
+        UsesApp = await emailTwoFactor.UsesAuthenticatorAppAsync(user);
+        EmailAvailable = emailTwoFactor.IsAvailable;
+        MaskedEmail = EmailTwoFactor.MaskEmail(user.Email ?? string.Empty);
         RecoveryCodesLeft = await userManager.CountRecoveryCodesAsync(user);
         StatusMessage = TempData[StatusTempDataKey] as string;
         return Page();

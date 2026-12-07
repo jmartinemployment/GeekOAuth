@@ -132,7 +132,7 @@ public sealed class AccountPageTests
     public async Task Two_factor_takes_the_path_the_code_belongs_to_and_goes_back_to_the_app(string code, string asked)
     {
         var accounts = new TestAccounts();
-        var user = await accounts.AddUserAsync();
+        var user = await accounts.AddUserWithAuthenticatorAppAsync();
         accounts.TwoFactor.Waiting = user;
         accounts.TwoFactor.Answer = SignInResult.Success;
         var page = accounts.Page<TwoFactorModel>();
@@ -153,7 +153,7 @@ public sealed class AccountPageTests
     public async Task A_wrong_two_factor_code_is_tried_once_and_never_the_other_way(string code)
     {
         var accounts = new TestAccounts();
-        var user = await accounts.AddUserAsync();
+        var user = await accounts.AddUserWithAuthenticatorAppAsync();
         accounts.TwoFactor.Waiting = user;
         var page = accounts.Page<TwoFactorModel>();
         page.Input = new() { Code = code };

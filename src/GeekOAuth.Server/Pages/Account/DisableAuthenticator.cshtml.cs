@@ -15,7 +15,8 @@ public class DisableAuthenticatorModel(
     UserManager<ApplicationUser> userManager,
     StrongConfirmation confirmation,
     ISecurityAlertService alerts,
-    IAuditLogger audit) : PageModel
+    IAuditLogger audit,
+    EmailTwoFactor emailTwoFactor) : PageModel
 {
     // Where Identity keeps the authenticator key; see DapperUserStore.
     private const string AuthenticatorKeyProvider = "[AspNetUserStore]";
@@ -23,6 +24,8 @@ public class DisableAuthenticatorModel(
 
     [BindProperty] public InputModel Input { get; set; } = new();
     public string? ErrorMessage { get; set; }
+    public string? StatusMessage { get; private set; }
+    public bool UsesEmailCode { get; private set; }
 
     public async Task<IActionResult> OnGetAsync()
     {
@@ -30,6 +33,8 @@ public class DisableAuthenticatorModel(
         if (user is null) return RedirectToPage("Login");
         if (!user.TwoFactorEnabled) return RedirectToPage("TwoFactorSettings");
 
+        UsesEmailCode = await emailTwoFactor.UsesEmailCodeAsync(user);
+        StatusMessage = TempData[EmailCodeModel.StatusTempDataKey] as string;
         return Page();
     }
 
@@ -39,6 +44,7 @@ public class DisableAuthenticatorModel(
         if (user is null) return RedirectToPage("Login");
         if (!user.TwoFactorEnabled) return RedirectToPage("TwoFactorSettings");
 
+        UsesEmailCode = await emailTwoFactor.UsesEmailCodeAsync(user);
         if (!ModelState.IsValid) return Page();
 
         switch (await confirmation.ConfirmAsync(user, Input.Password, Input.Code))

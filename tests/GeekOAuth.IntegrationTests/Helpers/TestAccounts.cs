@@ -46,6 +46,8 @@ internal sealed class TestAccounts
         services.AddSingleton<TimeProvider>(Clock);
         services.AddSingleton<PendingPhone>();
         services.AddSingleton(_ => new PhoneVerificationThrottle(Clock));
+        services.AddSingleton(_ => new EmailCodeThrottle(Clock));
+        services.AddScoped<EmailTwoFactor>();
         services.AddScoped<StrongConfirmation>();
         services.AddSingleton(TwoFactor);
         services.AddSingleton<IConfiguration>(new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
@@ -87,6 +89,31 @@ internal sealed class TestAccounts
         var result = await Users.CreateAsync(user, Password);
         Assert.True(result.Succeeded, string.Join("; ", result.Errors.Select(e => e.Description)));
         return user;
+    }
+
+    /// <summary>A user whose two-factor is an authenticator app: the key is set and two-factor is on.</summary>
+    public async Task<ApplicationUser> AddUserWithAuthenticatorAppAsync(string email = "person@test.local")
+    {
+        var user = await AddUserAsync(email);
+        await Users.ResetAuthenticatorKeyAsync(user);
+        await Users.SetTwoFactorEnabledAsync(user, true);
+        return user;
+    }
+
+    /// <summary>A user whose two-factor is an emailed code: a confirmed email, two-factor on, and no authenticator key.</summary>
+    public async Task<ApplicationUser> AddUserWithEmailTwoFactorAsync(string email = "person@test.local")
+    {
+        var user = await AddUserAsync(email);
+        user.EmailConfirmed = true;
+        await Users.SetTwoFactorEnabledAsync(user, true);
+        return user;
+    }
+
+    /// <summary>The code in the most recent two-factor email, as SendTwoFactorCodeAsync was given it.</summary>
+    public string LastEmailedCode()
+    {
+        var call = Emails.Calls.Last(c => c.StartsWith("SendTwoFactorCodeAsync(", StringComparison.Ordinal));
+        return call[(call.LastIndexOf(", ", StringComparison.Ordinal) + 2)..^1];
     }
 
     /// <summary>The page as the browser's request would find it: signed in as <paramref name="user"/> when one is given.</summary>
@@ -140,6 +167,12 @@ internal sealed class ScriptedSignInManager(
     public override Task<SignInResult> TwoFactorRecoveryCodeSignInAsync(string recoveryCode)
     {
         step.Asked.Add($"recovery {recoveryCode}");
+        return Task.FromResult(step.Answer);
+    }
+
+    public override Task<SignInResult> TwoFactorSignInAsync(string provider, string code, bool isPersistent, bool rememberClient)
+    {
+        step.Asked.Add($"{provider.ToLowerInvariant()} {code} keep={isPersistent} remember={rememberClient}");
         return Task.FromResult(step.Answer);
     }
 }

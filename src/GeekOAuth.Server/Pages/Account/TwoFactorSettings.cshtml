@@ -12,15 +12,28 @@
         <div class="auth-success" role="status">@Model.StatusMessage</div>
     }
 
-    @if (Model.TwoFactorEnabled)
+    @if (Model.TwoFactorEnabled && Model.UsesApp)
     {
-        <p class="auth-hint">Two-factor authentication is on. You have @Model.RecoveryCodesLeft unused recovery @(Model.RecoveryCodesLeft == 1 ? "code" : "codes").</p>
+        <p class="auth-hint">Two-factor authentication is on, with your authenticator app. You have @Model.RecoveryCodesLeft unused recovery @(Model.RecoveryCodesLeft == 1 ? "code" : "codes").</p>
+        <a class="auth-button" href="/Account/DisableAuthenticator">Turn off two-factor authentication</a>
+    }
+    else if (Model.TwoFactorEnabled)
+    {
+        <p class="auth-hint">Two-factor authentication is on. Each time you sign in we email a code to @Model.MaskedEmail.</p>
         <a class="auth-button" href="/Account/DisableAuthenticator">Turn off two-factor authentication</a>
     }
     else
     {
-        <p class="auth-hint">Two-factor authentication is off. Turn it on to require a code from your authenticator app at sign-in.</p>
-        <a class="auth-button" href="/Account/EnableAuthenticator">Set up authenticator</a>
+        <p class="auth-hint">Two-factor authentication is off. Turn it on to be emailed a code each time you sign in, after your password.</p>
+        @if (Model.EmailAvailable)
+        {
+            <a class="auth-button" href="/Account/EnableEmailTwoFactor">Turn on two-factor</a>
+        }
+        else
+        {
+            <div class="auth-error" role="alert">Email can't be sent from this server right now, so two-factor by email can't be turned on.</div>
+        }
+        <p class="auth-footer"><a href="/Account/EnableAuthenticator">Use an authenticator app instead</a></p>
     }
 
     <p class="auth-footer"><a href="/Account/PhoneNumber">Phone number for security alerts</a> · <a href="/Account/Login">Back</a></p>

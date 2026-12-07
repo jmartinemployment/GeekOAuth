@@ -6,7 +6,19 @@
 
 <div class="auth-card">
     <h1 class="auth-title">Turn off two-factor authentication</h1>
-    <p class="auth-hint" id="disable-hint">Confirm with your password and a code from your authenticator app, or one of your recovery codes.</p>
+    @if (Model.UsesEmailCode)
+    {
+        <p class="auth-hint" id="disable-hint">Confirm with your password and a code we email you.</p>
+    }
+    else
+    {
+        <p class="auth-hint" id="disable-hint">Confirm with your password and a code from your authenticator app, or one of your recovery codes.</p>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="auth-success" role="status">@Model.StatusMessage</div>
+    }
 
     @if (!string.IsNullOrEmpty(Model.ErrorMessage))
     {
@@ -20,11 +32,15 @@
             <span asp-validation-for="Input.Password" id="password-validation" class="auth-validation"></span>
         </div>
         <div class="auth-field">
-            <label asp-for="Input.Code">Authenticator or recovery code</label>
+            <label asp-for="Input.Code">@(Model.UsesEmailCode ? "Code from your email" : "Authenticator or recovery code")</label>
             <input asp-for="Input.Code" type="text" autocomplete="one-time-code" aria-describedby="code-validation" />
             <span asp-validation-for="Input.Code" id="code-validation" class="auth-validation"></span>
         </div>
         <button type="submit" class="auth-button">Turn off</button>
     </form>
+    @if (Model.UsesEmailCode)
+    {
+        <partial name="_EmailCodeButton" model="@("DisableAuthenticator")" />
+    }
     <p class="auth-footer"><a href="/Account/TwoFactorSettings">Cancel</a></p>
 </div>

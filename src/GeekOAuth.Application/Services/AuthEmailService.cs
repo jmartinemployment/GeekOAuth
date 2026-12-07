@@ -20,9 +20,16 @@ public sealed class AuthEmailService(IConfiguration config, IHostEnvironment env
     public Task SendPasswordResetAsync(string email, string resetLink, CancellationToken cancellationToken = default) =>
         SendAsync(email, "Reset your Geek password", $"Reset your password:\n\n{resetLink}", cancellationToken);
 
+    public Task SendTwoFactorCodeAsync(string email, string code, CancellationToken cancellationToken = default) =>
+        SendAsync(
+            email,
+            $"Your Geek sign-in code: {code}",
+            $"Your code is {code}. It works for a few minutes.\n\nIf you did not just sign in or change a security setting, change your password now.",
+            cancellationToken);
+
     private async Task SendAsync(string to, string subject, string body, CancellationToken cancellationToken)
     {
-        // The body carries a live confirmation or reset token, so it is only ever written to the log in Development.
+        // The body carries a live confirmation or reset token, or a two-factor code, so it is only ever written to the log in Development.
         if (environment.IsDevelopment())
         {
             Logger.Information("Auth email (dev/log): To={To} Subject={Subject} Body={Body}", to, subject, body);

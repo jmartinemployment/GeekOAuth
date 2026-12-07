@@ -10,4 +10,7 @@ public interface IAuthEmailService
 
     Task SendEmailConfirmationAsync(string email, string confirmationLink, CancellationToken cancellationToken = default);
     Task SendPasswordResetAsync(string email, string resetLink, CancellationToken cancellationToken = default);
+
+    /// <summary>The two-factor code for signing in or confirming a security change. It is valid for a few minutes.</summary>
+    Task SendTwoFactorCodeAsync(string email, string code, CancellationToken cancellationToken = default);
 }

@@ -6,7 +6,19 @@
 
 <div class="auth-card">
     <h1 class="auth-title">Two-factor authentication</h1>
-    <p class="auth-hint" id="twofactor-hint">Enter the 6-digit code from your authenticator app, or one of your recovery codes.</p>
+    @if (Model.UsesApp)
+    {
+        <p class="auth-hint" id="twofactor-hint">Enter the 6-digit code from your authenticator app, or one of your recovery codes.</p>
+    }
+    else
+    {
+        <p class="auth-hint" id="twofactor-hint">Enter the 6-digit code we emailed you.</p>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="auth-success" role="status">@Model.StatusMessage</div>
+    }
 
     @if (!string.IsNullOrEmpty(Model.ErrorMessage))
     {
@@ -15,7 +27,7 @@
 
     <form method="post">
         <div class="auth-field">
-            <label asp-for="Input.Code">Authenticator code</label>
+            <label asp-for="Input.Code">@(Model.UsesApp ? "Authenticator code" : "Code from your email")</label>
             <input asp-for="Input.Code" type="text" inputmode="numeric" autocomplete="one-time-code"
                    aria-describedby="twofactor-hint code-validation" autofocus />
             <span asp-validation-for="Input.Code" id="code-validation" class="auth-validation"></span>
@@ -30,4 +42,13 @@
         <input type="hidden" asp-for="RememberMe" />
         <button type="submit" class="auth-button">Verify</button>
     </form>
+
+    @if (!Model.UsesApp)
+    {
+        <form method="post" asp-page-handler="Resend">
+            <input type="hidden" asp-for="ReturnUrl" />
+            <input type="hidden" asp-for="RememberMe" />
+            <button type="submit" class="auth-button auth-button-secondary">Email me a new code</button>
+        </form>
+    }
 </div>

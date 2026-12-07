@@ -14,11 +14,14 @@ namespace GeekOAuth.Pages.Account;
 public class RemovePhoneNumberModel(
     UserManager<ApplicationUser> userManager,
     StrongConfirmation confirmation,
-    ISecurityAlertService alerts) : PageModel
+    ISecurityAlertService alerts,
+    EmailTwoFactor emailTwoFactor) : PageModel
 {
     [BindProperty] public InputModel Input { get; set; } = new();
     public string? ErrorMessage { get; set; }
     public bool RequiresCode { get; private set; }
+    public bool UsesEmailCode { get; private set; }
+    public string? EmailCodeStatus { get; private set; }
     public string MaskedNumber { get; private set; } = string.Empty;
 
     public async Task<IActionResult> OnGetAsync()
@@ -27,6 +30,8 @@ public class RemovePhoneNumberModel(
         if (user is null) return RedirectToPage("Login");
         if (!Load(user)) return RedirectToPage("PhoneNumber");
 
+        UsesEmailCode = await emailTwoFactor.UsesEmailCodeAsync(user);
+        EmailCodeStatus = TempData[EmailCodeModel.StatusTempDataKey] as string;
         return Page();
     }
 
@@ -36,6 +41,7 @@ public class RemovePhoneNumberModel(
         if (user is null) return RedirectToPage("Login");
         if (!Load(user)) return RedirectToPage("PhoneNumber");
 
+        UsesEmailCode = await emailTwoFactor.UsesEmailCodeAsync(user);
         if (!ModelState.IsValid) return Page();
 
         switch (await confirmation.ConfirmAsync(user, Input.Password, Input.Code))

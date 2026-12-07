@@ -39,13 +39,21 @@
             @if (Model.RequiresCode)
             {
                 <div class="auth-field">
-                    <label asp-for="Input.Code">Authenticator or recovery code</label>
+                    <label asp-for="Input.Code">@(Model.UsesEmailCode ? "Code from your email" : "Authenticator or recovery code")</label>
                     <input asp-for="Input.Code" type="text" autocomplete="one-time-code" aria-describedby="code-validation" />
                     <span asp-validation-for="Input.Code" id="code-validation" class="auth-validation"></span>
                 </div>
             }
             <button type="submit" class="auth-button">Text me a code</button>
         </form>
+        @if (Model.UsesEmailCode)
+        {
+            @if (!string.IsNullOrEmpty(Model.EmailCodeStatus))
+            {
+                <div class="auth-success" role="status">@Model.EmailCodeStatus</div>
+            }
+            <partial name="_EmailCodeButton" model="@("PhoneNumber")" />
+        }
         @if (Model.MaskedCurrentNumber is not null)
         {
             <p class="auth-footer"><a href="/Account/RemovePhoneNumber">Remove this number</a></p>
