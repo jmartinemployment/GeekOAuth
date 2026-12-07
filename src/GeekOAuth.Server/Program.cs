@@ -135,6 +135,8 @@ try
     {
         var db = scope.ServiceProvider.GetRequiredService<OpenIddictDbContext>();
         await MigrateDatabaseWithRetryAsync(db);
+        // The sign-up form's name and company columns, added where the users table predates them, before anyone registers.
+        await scope.ServiceProvider.GetRequiredService<GeekOAuth.Abstractions.Repositories.IUserRepository>().EnsureProfileColumnsAsync();
         await OidcClientBootstrap.SeedPublicClientsAsync(scope.ServiceProvider);
     }
 

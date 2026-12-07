@@ -24,6 +24,25 @@ public sealed class PhoneTests
     }
 
     [Theory]
+    [InlineData("555 010 9999", "+15550109999")]
+    [InlineData("(555) 010-9999", "+15550109999")]
+    [InlineData("1 555 010 9999", "+15550109999")]
+    [InlineData("+44 20 7946 0958", "+442079460958")]
+    public void PhoneNumber_WithoutACountryCode_IsReadInTheDefaultCountry(string raw, string expected)
+    {
+        Assert.True(PhoneNumberFormat.TryNormalize(raw, "1", out var e164));
+        Assert.Equal(expected, e164);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("555 0109")]
+    [InlineData("2 555 010 9999")]
+    [InlineData("555-010-999x")]
+    public void PhoneNumber_WithoutACountryCode_IsRefusedWhenItIsNotTenDigits(string raw) =>
+        Assert.False(PhoneNumberFormat.TryNormalize(raw, "1", out _));
+
+    [Theory]
     [InlineData(null)]
     [InlineData("")]
     [InlineData("5550109999")]

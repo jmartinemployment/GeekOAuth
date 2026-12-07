@@ -15,7 +15,7 @@ public sealed class UserAccountService(
     ISecurityAlertService securityAlerts,
     IConfiguration config) : IUserAccountService
 {
-    public async Task<AccountOperationResult> RegisterAsync(string email, string password, string? returnUrl = null, CancellationToken cancellationToken = default)
+    public async Task<AccountOperationResult> RegisterAsync(string email, string password, string? returnUrl = null, RegistrationProfile? profile = null, CancellationToken cancellationToken = default)
     {
         var user = new ApplicationUser
         {
@@ -23,6 +23,11 @@ public sealed class UserAccountService(
             Email = email,
             // Every account signs in with a second step: an emailed code, or an authenticator app once one is set up.
             TwoFactorEnabled = true,
+            FirstName = profile?.FirstName.Trim(),
+            LastName = profile?.LastName.Trim(),
+            Company = string.IsNullOrWhiteSpace(profile?.Company) ? null : profile.Company.Trim(),
+            PhoneNumber = profile?.PhoneE164,
+            DisplayName = profile is null ? null : $"{profile.FirstName.Trim()} {profile.LastName.Trim()}",
             EmailConfirmed = false,
         };
 

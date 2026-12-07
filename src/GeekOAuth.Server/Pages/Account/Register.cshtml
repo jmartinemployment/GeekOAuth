@@ -29,19 +29,47 @@
 
         <form method="post">
             <input type="hidden" asp-for="ReturnUrl" />
+            <div class="auth-row">
+                <div class="auth-field">
+                    <label asp-for="Input.FirstName">First name</label>
+                    <input asp-for="Input.FirstName" type="text" autocomplete="given-name" aria-describedby="first-name-validation" autofocus />
+                    <span asp-validation-for="Input.FirstName" id="first-name-validation" class="auth-validation"></span>
+                </div>
+                <div class="auth-field">
+                    <label asp-for="Input.LastName">Last name</label>
+                    <input asp-for="Input.LastName" type="text" autocomplete="family-name" aria-describedby="last-name-validation" />
+                    <span asp-validation-for="Input.LastName" id="last-name-validation" class="auth-validation"></span>
+                </div>
+            </div>
             <div class="auth-field">
                 <label asp-for="Input.Email">Email</label>
-                <input asp-for="Input.Email" type="email" autocomplete="email" aria-describedby="email-validation" autofocus />
+                <input asp-for="Input.Email" type="email" autocomplete="email" aria-describedby="email-validation" />
                 <span asp-validation-for="Input.Email" id="email-validation" class="auth-validation"></span>
             </div>
             <div class="auth-field">
+                <label asp-for="Input.Phone">Telephone</label>
+                <input asp-for="Input.Phone" type="tel" autocomplete="tel" placeholder="555 010 9999" aria-describedby="phone-validation" />
+                <span asp-validation-for="Input.Phone" id="phone-validation" class="auth-validation"></span>
+            </div>
+            <div class="auth-field">
+                <label asp-for="Input.Company">Company <span class="auth-optional">(optional)</span></label>
+                <input asp-for="Input.Company" type="text" autocomplete="organization" aria-describedby="company-validation" />
+                <span asp-validation-for="Input.Company" id="company-validation" class="auth-validation"></span>
+            </div>
+            <div class="auth-field">
                 <label asp-for="Input.Password">Password</label>
-                <input asp-for="Input.Password" type="password" autocomplete="new-password" aria-describedby="password-validation" />
+                <div class="auth-password">
+                    <input asp-for="Input.Password" type="password" autocomplete="new-password" aria-describedby="password-validation" />
+                    <button type="button" class="auth-show-password" data-toggle-password="Input_Password" aria-controls="Input_Password" aria-pressed="false" aria-label="Show password">Show</button>
+                </div>
                 <span asp-validation-for="Input.Password" id="password-validation" class="auth-validation"></span>
             </div>
             <div class="auth-field">
                 <label asp-for="Input.ConfirmPassword">Confirm password</label>
-                <input asp-for="Input.ConfirmPassword" type="password" autocomplete="new-password" aria-describedby="confirm-password-validation" />
+                <div class="auth-password">
+                    <input asp-for="Input.ConfirmPassword" type="password" autocomplete="new-password" aria-describedby="confirm-password-validation" />
+                    <button type="button" class="auth-show-password" data-toggle-password="Input_ConfirmPassword" aria-controls="Input_ConfirmPassword" aria-pressed="false" aria-label="Show password">Show</button>
+                </div>
                 <span asp-validation-for="Input.ConfirmPassword" id="confirm-password-validation" class="auth-validation"></span>
             </div>
             <button type="submit" class="auth-button">Create account</button>
