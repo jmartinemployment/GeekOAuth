@@ -42,7 +42,7 @@ internal static class ExpectedClients
           out  https://content-creator-v2-jeff-martins-projects-66716453.vercel.app/
           out  https://content-creator-v2-phi.vercel.app/
           out  https://content-creator-v2.vercel.app/
-          may  ept:authorization ept:end_session ept:token gt:authorization_code gt:refresh_token rst:code scp:content-creator.manage scp:email scp:offline_access scp:openid scp:profile
+          may  ept:authorization ept:end_session ept:token gt:authorization_code gt:refresh_token rst:code scp:content-creator.manage scp:email scp:offline_access scp:openid scp:profile scp:roles
         geek-content-workflow | Geek Content Workflow | public | implicit | ft:pkce
           back http://localhost:3000/auth/callback
           back https://geek-content-workflow.vercel.app/auth/callback
@@ -103,7 +103,7 @@ internal static class ExpectedClients
           back https://geek-social.geekatyourspot.com/api/auth/callback
           out  http://localhost:3008/signed-out
           out  https://geek-social.geekatyourspot.com/signed-out
-          may  ept:authorization ept:end_session ept:revocation ept:token gt:authorization_code gt:refresh_token rst:code scp:email scp:geek-social-v2.manage scp:offline_access scp:openid scp:profile
+          may  ept:authorization ept:end_session ept:revocation ept:token gt:authorization_code gt:refresh_token rst:code scp:email scp:geek-social-v2.manage scp:offline_access scp:openid scp:profile scp:roles
         geekcrm | Geek-CRM | public | implicit | ft:pkce
           back http://localhost:3007/auth/callback
           back https://geek-crm.geekatyourspot.com/auth/callback

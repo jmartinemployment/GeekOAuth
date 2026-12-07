@@ -13,7 +13,8 @@ internal sealed class InMemoryUsers :
     IUserTwoFactorRecoveryCodeStore<ApplicationUser>,
     IUserLockoutStore<ApplicationUser>,
     IUserAuthenticationTokenStore<ApplicationUser>,
-    IUserPhoneNumberStore<ApplicationUser>
+    IUserPhoneNumberStore<ApplicationUser>,
+    IUserRoleStore<ApplicationUser>
 {
     private readonly List<ApplicationUser> _users = [];
     private readonly Dictionary<string, string?> _keys = [];
@@ -88,6 +89,44 @@ internal sealed class InMemoryUsers :
     public Task<string?> GetPhoneNumberAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(user.PhoneNumber);
     public Task<bool> GetPhoneNumberConfirmedAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(user.PhoneNumberConfirmed);
     public Task SetPhoneNumberConfirmedAsync(ApplicationUser user, bool confirmed, CancellationToken ct) { user.PhoneNumberConfirmed = confirmed; return Task.CompletedTask; }
+
+    // Roles, as asp_net_roles and asp_net_user_roles keep them: a role is a row (normalized name → name), and giving one that
+    // has no row throws, as the real repository does.
+    private readonly Dictionary<string, string> _roles = [];
+    private readonly HashSet<(string User, string NormalizedRole)> _userRoles = [];
+
+    public IReadOnlyList<ApplicationUser> All => _users;
+
+    public void EnsureRoles(IEnumerable<string> names)
+    {
+        foreach (var name in names)
+            _roles.TryAdd(name.Normalize().ToUpperInvariant(), name);
+    }
+
+    public bool RoleExists(string normalizedRole) => _roles.ContainsKey(normalizedRole);
+
+    public void AddToRole(string userId, string normalizedRole)
+    {
+        if (!_roles.ContainsKey(normalizedRole)) throw new InvalidOperationException($"There is no role {normalizedRole}.");
+        _userRoles.Add((userId, normalizedRole));
+    }
+
+    public void RemoveFromRole(string userId, string normalizedRole) => _userRoles.Remove((userId, normalizedRole));
+
+    public bool IsInRole(string userId, string normalizedRole) => _userRoles.Contains((userId, normalizedRole));
+
+    public IList<string> RolesOf(string userId) =>
+        [.. _userRoles.Where(r => r.User == userId).Select(r => _roles[r.NormalizedRole])];
+
+    public IReadOnlyList<UserRoleRow> AllUserRoles() =>
+        [.. _userRoles.Select(r => new UserRoleRow(r.User, _roles[r.NormalizedRole]))];
+
+    public Task AddToRoleAsync(ApplicationUser user, string roleName, CancellationToken ct) { AddToRole(user.Id, roleName); return Task.CompletedTask; }
+    public Task RemoveFromRoleAsync(ApplicationUser user, string roleName, CancellationToken ct) { RemoveFromRole(user.Id, roleName); return Task.CompletedTask; }
+    public Task<IList<string>> GetRolesAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(RolesOf(user.Id));
+    public Task<bool> IsInRoleAsync(ApplicationUser user, string roleName, CancellationToken ct) => Task.FromResult(IsInRole(user.Id, roleName));
+    public Task<IList<ApplicationUser>> GetUsersInRoleAsync(string roleName, CancellationToken ct) =>
+        Task.FromResult<IList<ApplicationUser>>([.. _users.Where(u => IsInRole(u.Id, roleName))]);
 
     public void Dispose() { }
 

@@ -257,8 +257,8 @@ public class UserRepository(IDbConnectionFactory connectionFactory) : IUserRepos
     {
         using var db = Connect();
         var roleId = await db.QuerySingleOrDefaultAsync<string>(
-            "SELECT id FROM asp_net_roles WHERE normalized_name = @Name", new { Name = normalizedRoleName });
-        if (roleId is null) return;
+            "SELECT id FROM asp_net_roles WHERE normalized_name = @Name", new { Name = normalizedRoleName })
+            ?? throw new InvalidOperationException($"There is no role {normalizedRoleName}.");
         await db.ExecuteAsync(
             "INSERT INTO asp_net_user_roles (user_id, role_id) VALUES (@UserId, @RoleId) ON CONFLICT DO NOTHING",
             new { UserId = userId, RoleId = roleId });
@@ -294,6 +294,53 @@ public class UserRepository(IDbConnectionFactory connectionFactory) : IUserRepos
             INNER JOIN asp_net_roles r ON r.id = ur.role_id
             WHERE r.normalized_name = @Name", new { Name = normalizedRoleName });
         return users.ToList();
+    }
+
+    public async Task EnsureRolesAsync(IEnumerable<string> roleNames)
+    {
+        var rows = roleNames.Select(name => new
+        {
+            Id = Guid.NewGuid().ToString(),
+            Name = name,
+            // As Identity's UpperInvariantLookupNormalizer, so UserManager's role checks find the row.
+            NormalizedName = name.Normalize().ToUpperInvariant(),
+            Stamp = Guid.NewGuid().ToString(),
+        }).ToList();
+        if (rows.Count == 0) return;
+
+        using var db = Connect();
+        // NOT EXISTS leaves a row that is there alone; ON CONFLICT covers two instances starting at once.
+        await db.ExecuteAsync(@"
+            INSERT INTO asp_net_roles (id, name, normalized_name, concurrency_stamp)
+            SELECT @Id, @Name, @NormalizedName, @Stamp
+            WHERE NOT EXISTS (SELECT 1 FROM asp_net_roles WHERE normalized_name = @NormalizedName)
+            ON CONFLICT DO NOTHING", rows);
+    }
+
+    public async Task<bool> RoleExistsAsync(string normalizedRoleName)
+    {
+        using var db = Connect();
+        return await db.QuerySingleAsync<bool>(
+            "SELECT EXISTS (SELECT 1 FROM asp_net_roles WHERE normalized_name = @Name)", new { Name = normalizedRoleName });
+    }
+
+    public async Task<IReadOnlyList<ApplicationUser>> ListUsersAsync()
+    {
+        using var db = Connect();
+        var users = await db.QueryAsync<ApplicationUser>(
+            "SELECT * FROM asp_net_users ORDER BY normalized_email NULLS LAST, id");
+        return users.ToList();
+    }
+
+    public async Task<IReadOnlyList<UserRoleRow>> GetAllUserRolesAsync()
+    {
+        using var db = Connect();
+        var rows = await db.QueryAsync<UserRoleRow>(@"
+            SELECT ur.user_id AS UserId, r.name AS RoleName
+            FROM asp_net_user_roles ur
+            INNER JOIN asp_net_roles r ON r.id = ur.role_id
+            WHERE r.name IS NOT NULL");
+        return rows.ToList();
     }
 
     public async Task<IList<Claim>> GetClaimsAsync(string userId)

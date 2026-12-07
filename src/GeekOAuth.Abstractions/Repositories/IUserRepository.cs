@@ -45,10 +45,26 @@ public interface IUserRepository
     Task<bool> TryReplaceAuthenticatorKeyAsync(string userId, string expected, string replacement);
 
     Task<IList<string>> GetRolesAsync(string userId);
+
+    /// <summary>Gives the account the role. Throws when asp_net_roles has no such role, so a grant never silently does nothing.</summary>
     Task AddToRoleAsync(string userId, string normalizedRoleName);
     Task RemoveFromRoleAsync(string userId, string normalizedRoleName);
     Task<bool> IsInRoleAsync(string userId, string normalizedRoleName);
     Task<IList<ApplicationUser>> GetUsersInRoleAsync(string normalizedRoleName);
+
+    /// <summary>
+    /// Adds a row to asp_net_roles for each name that has none, normalized as Identity normalizes a role name (upper invariant).
+    /// A row that exists is left as it is. Safe to run on every start.
+    /// </summary>
+    Task EnsureRolesAsync(IEnumerable<string> roleNames);
+
+    Task<bool> RoleExistsAsync(string normalizedRoleName);
+
+    /// <summary>Every account, ordered by email.</summary>
+    Task<IReadOnlyList<ApplicationUser>> ListUsersAsync();
+
+    /// <summary>Every role every account holds, in one query.</summary>
+    Task<IReadOnlyList<UserRoleRow>> GetAllUserRolesAsync();
 
     Task<IList<Claim>> GetClaimsAsync(string userId);
     Task AddClaimsAsync(string userId, IEnumerable<Claim> claims);

@@ -1,0 +1,74 @@
+@page
+@model GeekOAuth.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = Model.Refused ? "Admins only" : "Accounts";
+}
+
+@if (Model.Refused)
+{
+    <div class="auth-card">
+        <h1 class="auth-title">Admins only</h1>
+        <div class="auth-error" role="alert">Only an admin can open this page.</div>
+        <p class="auth-hint">If you need a role, ask an admin to give it to you.</p>
+    </div>
+}
+else
+{
+    <div class="auth-card auth-card-wide">
+        <h1 class="auth-title">Accounts</h1>
+        <p class="auth-hint">Tick the roles each account should have, then press Save on that row. A change reaches an app at the person's next sign-in or token renewal.</p>
+
+        <dl class="admin-roles">
+            @foreach (var role in Model.Roles)
+            {
+                <dt>@role.Name</dt>
+                <dd>@role.Description</dd>
+            }
+        </dl>
+
+        @if (!string.IsNullOrEmpty(Model.StatusMessage))
+        {
+            <div class="auth-success" role="status">@Model.StatusMessage</div>
+        }
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="auth-error" role="alert">@Model.ErrorMessage</div>
+        }
+
+        @if (Model.Accounts.Count == 0)
+        {
+            <p class="auth-hint">There are no accounts yet.</p>
+        }
+        else
+        {
+            <ul class="admin-accounts">
+                @foreach (var account in Model.Accounts)
+                {
+                    <li class="admin-account">
+                        <form method="post" class="admin-account-form">
+                            <input type="hidden" name="UserId" value="@account.Id" />
+                            <div class="admin-who">
+                                <span class="admin-email">@(account.Email)@(account.IsYou ? " (you)" : "")</span>
+                                @if (account.Name is not null)
+                                {
+                                    <span class="admin-detail">@account.Name</span>
+                                }
+                                <span class="admin-detail">@(account.EmailConfirmed ? "Email confirmed" : "Email not confirmed")</span>
+                            </div>
+                            <div class="admin-ticks">
+                                @foreach (var role in Model.Roles)
+                                {
+                                    <label class="auth-checkbox">
+                                        <input type="checkbox" name="Ticked" value="@role.Name" checked="@account.Has(role.Name)" />
+                                        @role.Name
+                                    </label>
+                                }
+                            </div>
+                            <button type="submit" class="auth-button admin-save" aria-label="Save roles for @account.Email">Save</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+}

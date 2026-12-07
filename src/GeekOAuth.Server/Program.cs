@@ -15,6 +15,10 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Npgsql;
 using Serilog;
 
+// `dotnet GeekOAuth.Server.dll grant-role <email> <role>` gives a role and exits; the web host is never built.
+if (GrantRoleCommand.IsRequested(args))
+    return await GrantRoleCommand.RunAsync(args, new ConfigurationBuilder().AddEnvironmentVariables().Build(), Console.Out);
+
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
     .CreateBootstrapLogger();
@@ -135,8 +139,11 @@ try
     {
         var db = scope.ServiceProvider.GetRequiredService<OpenIddictDbContext>();
         await MigrateDatabaseWithRetryAsync(db);
+        var users = scope.ServiceProvider.GetRequiredService<GeekOAuth.Abstractions.Repositories.IUserRepository>();
         // The sign-up form's name columns, added where the users table predates them, before anyone registers.
-        await scope.ServiceProvider.GetRequiredService<GeekOAuth.Abstractions.Repositories.IUserRepository>().EnsureProfileColumnsAsync();
+        await users.EnsureProfileColumnsAsync();
+        // The roles the code checks by name; who holds them is decided on /Admin/Users.
+        await users.EnsureRolesAsync(GeekRoles.Names);
         await OidcClientBootstrap.SeedPublicClientsAsync(scope.ServiceProvider);
     }
 
@@ -182,6 +189,7 @@ try
     });
 
     await app.RunAsync();
+    return 0;
 }
 catch (HostAbortedException)
 {

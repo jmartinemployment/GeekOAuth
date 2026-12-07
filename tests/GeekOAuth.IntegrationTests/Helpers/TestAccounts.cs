@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using GeekOAuth.Abstractions.Models;
+using GeekOAuth.Abstractions.Repositories;
 using GeekOAuth.Abstractions.Services;
 using GeekOAuth.Application.Services;
 using Microsoft.AspNetCore.Authentication;
@@ -55,7 +56,9 @@ internal sealed class TestAccounts
             ["SMTP_HOST"] = smtpHost,
             ["ISSUER_URL"] = "https://auth.test.local/",
         }).Build());
-        services.AddSingleton<IUserStore<ApplicationUser>, InMemoryUsers>();
+        services.AddSingleton<InMemoryUsers>();
+        services.AddSingleton<IUserStore<ApplicationUser>>(sp => sp.GetRequiredService<InMemoryUsers>());
+        services.AddSingleton(sp => InMemoryUserRepository.Over(sp.GetRequiredService<InMemoryUsers>()));
         services.AddIdentityCore<ApplicationUser>().AddDefaultTokenProviders().AddSignInManager<ScriptedSignInManager>();
         _services = services.BuildServiceProvider();
     }
@@ -73,6 +76,9 @@ internal sealed class TestAccounts
     public FakeTimeProvider Clock { get; } = new(new DateTimeOffset(2026, 12, 7, 12, 0, 0, TimeSpan.Zero));
 
     public UserManager<ApplicationUser> Users => _services.GetRequiredService<UserManager<ApplicationUser>>();
+
+    /// <summary>The repository the admin page and the grant-role command use, over the same users and roles as <see cref="Users"/>.</summary>
+    public IUserRepository Repository => _services.GetRequiredService<IUserRepository>();
 
     public TwoFactorStep TwoFactor { get; } = new();
 

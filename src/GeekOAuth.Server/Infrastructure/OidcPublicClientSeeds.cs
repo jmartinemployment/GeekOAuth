@@ -55,8 +55,9 @@ internal static class OidcPublicClientSeeds
         {
             // Content Creator's clients, projects and their billing data. Granted to this client only. GeekAPI requires it on every
             // project route and answers 403 without it, so this authority being shared across Geek apps does not make one app's
-            // token good for another app's client records.
-            OwnScopes = ["content-creator.manage"],
+            // token good for another app's client records. Roles put the person's roles in the token: GeekAPI shows the clients
+            // with no owner to an operator (GeekRoles.Operator).
+            OwnScopes = ["content-creator.manage", Scopes.Roles],
         },
         new("geek-crawler", "Geek-Crawler",
             "https://geek-crawler.vercel.app",
@@ -98,7 +99,9 @@ internal static class OidcPublicClientSeeds
             CallbackPath = "/api/auth/callback",
             SignedOutPath = "/signed-out",
             Revokes = true,
-            OwnScopes = [GeekSocialV2ManageScope],
+            // Roles put the person's roles in the token: GeekAPI shows Jeff's Content Creator projects and long pages to an
+            // operator (GeekRoles.Operator), as given on /Admin/Users.
+            OwnScopes = [GeekSocialV2ManageScope, Scopes.Roles],
         },
         // Geek-News-Aggregator, at its own address and at its development port (3012). Anyone this authority signs in may use it; the
         // app keeps no list of its own. It calls GeekAPI with its own key, never with the person's token, so it asks for no own scope

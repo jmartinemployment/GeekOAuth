@@ -24,6 +24,18 @@ railway run bash -c 'psql "$DATABASE_URL" -f src/GeekOAuth.Server/Data/identity_
 
 OpenIddict + DataProtection tables are created automatically on app startup via EF migrations.
 
+### 3. The first admin (once)
+
+Roles (`admin`, `operator`) are given on **https://auth.geekatyourspot.com/Admin/Users**, which only an admin can open. The first admin is
+made inside the running container, with the account's email; it prints one line (granted, already had it, no account, no such role):
+
+```bash
+railway link --project GeekOAuth --environment production --service GeekOAuth
+railway ssh -- dotnet /app/GeekOAuth.Server.dll grant-role you@example.com admin
+```
+
+A role reaches an app at the person's next sign-in or token renewal, and only in apps that ask for the `roles` scope.
+
 ## Deploy
 
 ### From GitHub (recommended)

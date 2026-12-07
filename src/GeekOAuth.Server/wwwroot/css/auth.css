@@ -191,4 +191,24 @@ a:hover { text-decoration: underline; }
 .auth-qr { text-align: center; margin: 0 0 1rem; }
 .auth-qr img { width: 12rem; height: 12rem; background: #fff; padding: .5rem; border-radius: 4px; }
 
+/* The admin's Accounts page (/Admin/Users): the same white card, wider, with one row per account. */
+.auth-card-wide { max-width: 760px; }
+.admin-roles { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .75rem; margin-bottom: 1.5rem; font-size: .95rem; }
+.admin-roles dt { font-weight: 700; }
+.admin-roles dd { color: var(--soft); }
+.admin-accounts { list-style: none; border-top: 1px solid var(--line); }
+.admin-account { border-bottom: 1px solid var(--line); padding: .75rem 0; }
+.admin-account-form { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .75rem 1.25rem; }
+.admin-who { display: flex; flex-direction: column; min-width: 0; }
+.admin-email { font-weight: 700; overflow-wrap: anywhere; }
+.admin-detail { color: var(--soft); font-size: .875rem; }
+.admin-ticks { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.admin-ticks .auth-checkbox { display: flex; gap: .4rem; align-items: center; font-size: .95rem; }
+.auth-button.admin-save { width: auto; margin-top: 0; padding: .45rem 1.1rem; }
+@media (max-width: 560px) {
+    .admin-account-form { grid-template-columns: 1fr; }
+    .admin-roles { grid-template-columns: 1fr; }
+    .admin-roles dd { margin-bottom: .4rem; }
+}
+
 @media (prefers-reduced-motion: reduce) { .auth-button, .auth-field input { transition: none; } }
