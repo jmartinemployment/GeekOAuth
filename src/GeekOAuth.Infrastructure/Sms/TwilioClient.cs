@@ -79,6 +79,47 @@ public sealed class TwilioClient(HttpClient http, TwilioSettings settings) : IPh
         return http.SendAsync(request, cancellationToken);
     }
 
+    /// <summary>
+    /// Twilio's messages often quote the number ("The 'To' number +15550109999 is not a valid phone number"). Any run of seven or
+    /// more digits, with the spaces, dots, dashes and brackets numbers are written with, becomes [number].
+    /// </summary>
+    public static string? WithoutNumbers(string? message)
+    {
+        if (message is null) return null;
+        var text = new System.Text.StringBuilder(message.Length);
+        var i = 0;
+        while (i < message.Length)
+        {
+            var end = i;
+            var digits = 0;
+            if (message[i] == '+' || char.IsAsciiDigit(message[i]))
+            {
+                end = i + 1;
+                digits = char.IsAsciiDigit(message[i]) ? 1 : 0;
+                while (end < message.Length && (char.IsAsciiDigit(message[end]) || message[end] is ' ' or '-' or '.' or '(' or ')'))
+                {
+                    if (char.IsAsciiDigit(message[end])) digits++;
+                    end++;
+                }
+            }
+
+            if (digits >= 7)
+            {
+                // Give back trailing separators that were not part of the number.
+                while (end > i && !char.IsAsciiDigit(message[end - 1])) end--;
+                text.Append("[number]");
+                i = end;
+            }
+            else
+            {
+                text.Append(message[i]);
+                i++;
+            }
+        }
+
+        return text.ToString();
+    }
+
     private static async Task<SmsDeliveryException> FailureAsync(HttpResponseMessage response, string action, CancellationToken cancellationToken)
     {
         int? providerCode = null;
@@ -94,7 +135,7 @@ public sealed class TwilioClient(HttpClient http, TwilioSettings settings) : IPh
             // The body was not Twilio's error JSON; the status code alone goes in the detail.
         }
 
-        var detail = $"Twilio could not {action}: HTTP {(int)response.StatusCode}, code {providerCode?.ToString() ?? "none"}, {providerMessage ?? "no message"}";
+        var detail = $"Twilio could not {action}: HTTP {(int)response.StatusCode}, code {providerCode?.ToString() ?? "none"}, {WithoutNumbers(providerMessage) ?? "no message"}";
 
         var userMessage = (response.StatusCode, providerCode) switch
         {

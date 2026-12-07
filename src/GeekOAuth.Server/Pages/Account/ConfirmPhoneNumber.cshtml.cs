@@ -19,7 +19,8 @@ namespace GeekOAuth.Pages.Account;
 public class ConfirmPhoneNumberModel(
     UserManager<ApplicationUser> userManager,
     IPhoneVerificationService verification,
-    ISecurityAlertService alerts) : PageModel
+    ISecurityAlertService alerts,
+    PendingPhone pendingPhone) : PageModel
 {
     [BindProperty] public InputModel Input { get; set; } = new();
     public string? ErrorMessage { get; set; }
@@ -29,7 +30,7 @@ public class ConfirmPhoneNumberModel(
     {
         var user = await userManager.GetUserAsync(User);
         if (user is null) return RedirectToPage("Login");
-        if (PendingPhone() is not { } pending) return RedirectToPage("PhoneNumber");
+        if (await PendingFor(user) is not { } pending) return RedirectToPage("PhoneNumber");
 
         MaskedPendingNumber = PhoneNumberFormat.Mask(pending);
         return Page();
@@ -39,7 +40,7 @@ public class ConfirmPhoneNumberModel(
     {
         var user = await userManager.GetUserAsync(User);
         if (user is null) return RedirectToPage("Login");
-        if (PendingPhone() is not { } pending) return RedirectToPage("PhoneNumber");
+        if (await PendingFor(user) is not { } pending) return RedirectToPage("PhoneNumber");
 
         MaskedPendingNumber = PhoneNumberFormat.Mask(pending);
         if (!ModelState.IsValid) return Page();
@@ -72,6 +73,7 @@ public class ConfirmPhoneNumberModel(
             return Page();
         }
 
+        TempData.Remove(PendingPhone.TempDataKey);
         if (!string.IsNullOrEmpty(previous) && previous != pending)
             await alerts.NotifyPhoneAsync(previous, SecurityAlertKind.PhoneNumberChanged, user.Id);
 
@@ -79,8 +81,10 @@ public class ConfirmPhoneNumberModel(
         return RedirectToPage("PhoneNumber");
     }
 
-    // Peek, not read: the pending number has to survive a wrong code so the person can try again.
-    private string? PendingPhone() => TempData.Peek(PhoneNumberModel.PendingPhoneTempDataKey) as string;
+    // Peek, not read: the pending number has to survive a wrong code so the person can try again. It opens only for the
+    // account that asked for it (see PendingPhone).
+    private async Task<string?> PendingFor(ApplicationUser user) =>
+        pendingPhone.Open(TempData.Peek(PendingPhone.TempDataKey) as string, user.Id, await userManager.GetSecurityStampAsync(user));
 
     public class InputModel
     {

@@ -13,7 +13,7 @@ namespace GeekOAuth.Pages.Account;
 
 [Authorize]
 [EnableRateLimiting("login-page")]
-public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager) : PageModel
+public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager, StrongConfirmation confirmation) : PageModel
 {
     public string SharedKey { get; private set; } = string.Empty;
     public string AuthenticatorUri { get; private set; } = string.Empty;
@@ -47,6 +47,20 @@ public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager) 
         {
             await LoadSharedKeyAndQrCodeUriAsync(user);
             return Page();
+        }
+
+        // The password first: a stolen session must not be able to enroll its own authenticator and lock the owner out. A wrong
+        // password counts toward the sign-in lockout (StrongConfirmation).
+        switch (await confirmation.ConfirmAsync(user, Input.Password, null))
+        {
+            case StrongConfirmationResult.LockedOut:
+                ErrorMessage = "Account locked. Try again later.";
+                await LoadSharedKeyAndQrCodeUriAsync(user);
+                return Page();
+            case StrongConfirmationResult.Rejected:
+                ErrorMessage = "Invalid password.";
+                await LoadSharedKeyAndQrCodeUriAsync(user);
+                return Page();
         }
 
         var code = Input.Code.Replace(" ", string.Empty).Replace("-", string.Empty);
@@ -107,5 +121,8 @@ public class EnableAuthenticatorModel(UserManager<ApplicationUser> userManager) 
         // Up to 16 so a code pasted as "123 456" is normalised by the server rather than rejected.
         [Required, StringLength(16)]
         public string Code { get; set; } = string.Empty;
+
+        [Required, DataType(DataType.Password)]
+        public string Password { get; set; } = string.Empty;
     }
 }

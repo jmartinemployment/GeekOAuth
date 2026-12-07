@@ -200,7 +200,7 @@ public sealed class AccountPageTests
         var empty = accounts.Page<EnableAuthenticatorModel>(user);
         empty.ModelState.AddModelError("Input.Code", "Required");
         var wrong = accounts.Page<EnableAuthenticatorModel>(user);
-        wrong.Input = new() { Code = "000 000" };
+        wrong.Input = new() { Code = "000 000", Password = TestAccounts.Password };
 
         Assert.IsType<PageResult>(await empty.OnPostAsync());
         Assert.IsType<PageResult>(await wrong.OnPostAsync());
@@ -220,13 +220,30 @@ public sealed class AccountPageTests
         var user = await accounts.AddUserAsync();
         var page = accounts.Page<EnableAuthenticatorModel>(user);
         await page.OnGetAsync();
-        page.Input = new() { Code = AuthenticatorCode.Now(page.SharedKey) };
+        page.Input = new() { Code = AuthenticatorCode.Now(page.SharedKey), Password = TestAccounts.Password };
 
         Assert.IsType<PageResult>(await page.OnPostAsync());
 
         Assert.True(page.CodesGenerated);
         Assert.Equal(10, page.RecoveryCodes.Distinct().Count());
         Assert.True(user.TwoFactorEnabled);
+    }
+
+    [Fact]
+    public async Task The_right_code_with_a_wrong_password_turns_nothing_on()
+    {
+        var accounts = new TestAccounts();
+        var user = await accounts.AddUserAsync();
+        var page = accounts.Page<EnableAuthenticatorModel>(user);
+        await page.OnGetAsync();
+        page.Input = new() { Code = AuthenticatorCode.Now(page.SharedKey), Password = "not the password" };
+
+        Assert.IsType<PageResult>(await page.OnPostAsync());
+
+        Assert.Equal("Invalid password.", page.ErrorMessage);
+        Assert.False(page.CodesGenerated);
+        Assert.False(user.TwoFactorEnabled);
+        Assert.Equal(1, await accounts.Users.GetAccessFailedCountAsync(user));
     }
 
     [Fact]

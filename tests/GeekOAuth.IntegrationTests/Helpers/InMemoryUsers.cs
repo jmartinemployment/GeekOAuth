@@ -10,7 +10,8 @@ internal sealed class InMemoryUsers :
     IUserSecurityStampStore<ApplicationUser>,
     IUserTwoFactorStore<ApplicationUser>,
     IUserAuthenticatorKeyStore<ApplicationUser>,
-    IUserTwoFactorRecoveryCodeStore<ApplicationUser>
+    IUserTwoFactorRecoveryCodeStore<ApplicationUser>,
+    IUserLockoutStore<ApplicationUser>
 {
     private readonly List<ApplicationUser> _users = [];
     private readonly Dictionary<string, string?> _keys = [];
@@ -49,6 +50,15 @@ internal sealed class InMemoryUsers :
     public Task ReplaceCodesAsync(ApplicationUser user, IEnumerable<string> codes, CancellationToken ct) { _recoveryCodes[user.Id] = [.. codes]; return Task.CompletedTask; }
     public Task<bool> RedeemCodeAsync(ApplicationUser user, string code, CancellationToken ct) => Task.FromResult(_recoveryCodes.TryGetValue(user.Id, out var codes) && codes.Remove(code));
     public Task<int> CountCodesAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(_recoveryCodes.TryGetValue(user.Id, out var codes) ? codes.Count : 0);
+
+    // Lockout, as the real store keeps it: a failed password or code on the account pages counts toward it.
+    public Task<DateTimeOffset?> GetLockoutEndDateAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(user.LockoutEnd);
+    public Task SetLockoutEndDateAsync(ApplicationUser user, DateTimeOffset? lockoutEnd, CancellationToken ct) { user.LockoutEnd = lockoutEnd; return Task.CompletedTask; }
+    public Task<int> IncrementAccessFailedCountAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(++user.AccessFailedCount);
+    public Task ResetAccessFailedCountAsync(ApplicationUser user, CancellationToken ct) { user.AccessFailedCount = 0; return Task.CompletedTask; }
+    public Task<int> GetAccessFailedCountAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(user.AccessFailedCount);
+    public Task<bool> GetLockoutEnabledAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(user.LockoutEnabled);
+    public Task SetLockoutEnabledAsync(ApplicationUser user, bool enabled, CancellationToken ct) { user.LockoutEnabled = enabled; return Task.CompletedTask; }
 
     public void Dispose() { }
 

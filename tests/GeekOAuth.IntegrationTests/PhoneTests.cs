@@ -223,16 +223,16 @@ public sealed class PhoneTests
         var clock = new FakeTimeProvider();
         var throttle = new PhoneVerificationThrottle(clock);
 
-        Assert.True(throttle.TryAcquire("u", out _));
+        Assert.True(throttle.TryAcquire("u", "203.0.113.1", out _));
         clock.Advance(TimeSpan.FromMinutes(10));
-        Assert.True(throttle.TryAcquire("u", out _));
-        Assert.True(throttle.TryAcquire("u", out _));
+        Assert.True(throttle.TryAcquire("u", "203.0.113.1", out _));
+        Assert.True(throttle.TryAcquire("u", "203.0.113.1", out _));
 
-        Assert.False(throttle.TryAcquire("u", out var retryAfter));
+        Assert.False(throttle.TryAcquire("u", "203.0.113.1", out var retryAfter));
         Assert.Equal(TimeSpan.FromMinutes(50), retryAfter);
 
         clock.Advance(TimeSpan.FromMinutes(51));
-        Assert.True(throttle.TryAcquire("u", out _));
+        Assert.True(throttle.TryAcquire("u", "203.0.113.1", out _));
     }
 
     [Fact]
@@ -244,18 +244,69 @@ public sealed class PhoneTests
         // Ten sends an hour apart (so the hourly cap never bites) fill the day.
         for (var i = 0; i < PhoneVerificationThrottle.MaxPerDay; i++)
         {
-            Assert.True(throttle.TryAcquire("u", out _), $"send {i + 1}");
+            Assert.True(throttle.TryAcquire("u", "203.0.113.1", out _), $"send {i + 1}");
             clock.Advance(TimeSpan.FromMinutes(61));
         }
 
-        Assert.False(throttle.TryAcquire("u", out var retryAfter));
+        Assert.False(throttle.TryAcquire("u", "203.0.113.1", out var retryAfter));
         Assert.True(retryAfter > TimeSpan.Zero);
-        Assert.True(throttle.TryAcquire("someone-else", out _));
+        Assert.True(throttle.TryAcquire("someone-else", "203.0.113.2", out _));
 
         // Once the first send is 24 hours old a slot reopens.
         clock.Advance(retryAfter);
-        Assert.True(throttle.TryAcquire("u", out _));
+        Assert.True(throttle.TryAcquire("u", "203.0.113.1", out _));
     }
+
+    [Fact]
+    public void Throttle_CapsOneAddressAcrossAccounts()
+    {
+        var throttle = new PhoneVerificationThrottle(new FakeTimeProvider());
+
+        for (var i = 0; i < PhoneVerificationThrottle.MaxPerAddressPerHour; i++)
+            Assert.True(throttle.TryAcquire($"account-{i}", "203.0.113.9", out _), $"send {i + 1}");
+
+        Assert.False(throttle.TryAcquire("account-new", "203.0.113.9", out var retryAfter));
+        Assert.True(retryAfter > TimeSpan.Zero);
+        Assert.True(throttle.TryAcquire("account-new", "198.51.100.1", out _));
+    }
+
+    [Fact]
+    public void Throttle_CapsTheWholeServerPerDay()
+    {
+        var clock = new FakeTimeProvider();
+        var throttle = new PhoneVerificationThrottle(clock);
+
+        for (var i = 0; i < PhoneVerificationThrottle.MaxAllPerDay; i++)
+            Assert.True(throttle.TryAcquire($"a{i}", $"10.0.{i / 250}.{i % 250}", out _), $"send {i + 1}");
+
+        Assert.False(throttle.TryAcquire("fresh", "192.0.2.1", out _));
+        clock.Advance(TimeSpan.FromHours(24));
+        Assert.True(throttle.TryAcquire("fresh", "192.0.2.1", out _));
+    }
+
+    [Fact]
+    public void Throttle_WouldAllowRecordsNothing_AndAMissingAddressSharesOneBucket()
+    {
+        var throttle = new PhoneVerificationThrottle(new FakeTimeProvider());
+
+        for (var i = 0; i < 10; i++)
+            Assert.True(throttle.WouldAllow("u", null, out _));
+
+        for (var i = 0; i < PhoneVerificationThrottle.MaxPerAddressPerHour; i++)
+            Assert.True(throttle.TryAcquire($"account-{i}", null, out _));
+
+        Assert.False(throttle.TryAcquire("another", "", out _));
+        Assert.False(throttle.WouldAllow("another", "  ", out _));
+    }
+
+    // ── Logs ───────────────────────────────────────────────────────────────
+
+    [Theory]
+    [InlineData("The 'To' number +15550109999 is not a valid phone number.", "The 'To' number [number] is not a valid phone number.")]
+    [InlineData("Invalid parameter: +1 (555) 010-9999.", "Invalid parameter: [number].")]
+    [InlineData("Error 21211 at 10:15", "Error 21211 at 10:15")]
+    public void TwilioMessages_LoseTheirPhoneNumbers(string message, string expected) =>
+        Assert.Equal(expected, TwilioClient.WithoutNumbers(message));
 
     // ── Helpers ────────────────────────────────────────────────────────────
 

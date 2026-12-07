@@ -8,6 +8,7 @@ using GeekOAuth.Server.Extensions;
 using GeekOAuth.Server.Infrastructure;
 using GeekOAuth.Server.Middleware;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
@@ -40,6 +41,8 @@ try
     builder.Services.AddGeekOAuthInfrastructure(dataSource);
     builder.Services.AddGeekOAuthApplication();
     builder.Services.AddScoped<StrongConfirmation>();
+    builder.Services.TryAddSingleton(TimeProvider.System);
+    builder.Services.AddSingleton<PendingPhone>();
     builder.Services.AddGeekIdentity(builder.Environment);
     builder.Services.AddGeekOpenIddict(builder.Configuration, builder.Environment);
 

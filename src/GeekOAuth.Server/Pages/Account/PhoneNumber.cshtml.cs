@@ -21,9 +21,9 @@ public class PhoneNumberModel(
     UserManager<ApplicationUser> userManager,
     StrongConfirmation confirmation,
     IPhoneVerificationService verification,
-    PhoneVerificationThrottle throttle) : PageModel
+    PhoneVerificationThrottle throttle,
+    PendingPhone pendingPhone) : PageModel
 {
-    public const string PendingPhoneTempDataKey = "PendingPhone";
     public const string StatusTempDataKey = "PhoneStatus";
 
     [BindProperty] public InputModel Input { get; set; } = new();
@@ -68,6 +68,15 @@ public class PhoneNumberModel(
             return Page();
         }
 
+        var clientAddress = HttpContext.Connection.RemoteIpAddress?.ToString();
+
+        // Checked before the confirmation too, so a recovery code is never spent on a send that the cap would refuse.
+        if (!throttle.WouldAllow(user.Id, clientAddress, out var wait))
+        {
+            ErrorMessage = TooMany(wait);
+            return Page();
+        }
+
         switch (await confirmation.ConfirmAsync(user, Input.Password, Input.Code))
         {
             case StrongConfirmationResult.LockedOut:
@@ -79,9 +88,9 @@ public class PhoneNumberModel(
         }
 
         // After the confirmation, so a failed password never uses up one of the account's few texts.
-        if (!throttle.TryAcquire(user.Id, out var retryAfter))
+        if (!throttle.TryAcquire(user.Id, clientAddress, out var retryAfter))
         {
-            ErrorMessage = $"Too many codes requested. Try again in {Math.Max(1, (int)Math.Ceiling(retryAfter.TotalMinutes))} minute(s).";
+            ErrorMessage = TooMany(retryAfter);
             return Page();
         }
 
@@ -96,9 +105,12 @@ public class PhoneNumberModel(
             return Page();
         }
 
-        TempData[PendingPhoneTempDataKey] = e164;
+        TempData[PendingPhone.TempDataKey] = pendingPhone.Seal(user.Id, await userManager.GetSecurityStampAsync(user), e164);
         return RedirectToPage("ConfirmPhoneNumber");
     }
+
+    private static string TooMany(TimeSpan retryAfter) =>
+        $"Too many codes requested. Try again in {Math.Max(1, (int)Math.Ceiling(retryAfter.TotalMinutes))} minute(s).";
 
     private void Load(ApplicationUser user)
     {

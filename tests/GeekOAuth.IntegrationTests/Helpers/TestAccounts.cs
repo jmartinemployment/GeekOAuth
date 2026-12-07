@@ -11,6 +11,9 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Time.Testing;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using GeekOAuth.Pages.Account;
 
 namespace GeekOAuth.IntegrationTests.Helpers;
 
@@ -28,6 +31,8 @@ internal sealed class TestAccounts
         Emails = emails;
         (var audit, Audit) = CallRecorder.For<IAuditLogger>();
         (var alerts, Alerts) = CallRecorder.For<ISecurityAlertService>();
+        (var verification, Verification) = CallRecorder.For<IPhoneVerificationService>();
+        Verification.Answering("get_IsConfigured", true);
 
         var services = new ServiceCollection();
         services.AddLogging();
@@ -37,6 +42,10 @@ internal sealed class TestAccounts
         services.AddSingleton(email);
         services.AddSingleton(audit);
         services.AddSingleton(alerts);
+        services.AddSingleton(verification);
+        services.AddSingleton<TimeProvider>(Clock);
+        services.AddSingleton<PendingPhone>();
+        services.AddScoped<StrongConfirmation>();
         services.AddSingleton(TwoFactor);
         services.AddSingleton<IConfiguration>(new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
@@ -54,6 +63,11 @@ internal sealed class TestAccounts
 
     /// <summary>The security texts the account service asked for (password changed, two-factor off, recovery code used).</summary>
     public CallRecorder Alerts { get; }
+
+    /// <summary>What the phone pages asked Twilio Verify; answer CheckAsync with <c>Verification.Answering</c>.</summary>
+    public CallRecorder Verification { get; }
+
+    public FakeTimeProvider Clock { get; } = new(new DateTimeOffset(2026, 12, 7, 12, 0, 0, TimeSpan.Zero));
 
     public UserManager<ApplicationUser> Users => _services.GetRequiredService<UserManager<ApplicationUser>>();
 
@@ -84,6 +98,7 @@ internal sealed class TestAccounts
             RouteData = new RouteData(),
             ActionDescriptor = new CompiledPageActionDescriptor(),
         };
+        page.TempData = new TempDataDictionary(context, new HeldTempData());
         return page;
     }
 }
@@ -122,5 +137,15 @@ internal sealed class ScriptedSignInManager(
     {
         step.Asked.Add($"recovery {recoveryCode}");
         return Task.FromResult(step.Answer);
+    }
+}
+
+/// <summary>TempData for one page in a test: what the test puts in is what the page reads.</summary>
+internal sealed class HeldTempData : ITempDataProvider
+{
+    public IDictionary<string, object> LoadTempData(HttpContext context) => new Dictionary<string, object>();
+
+    public void SaveTempData(HttpContext context, IDictionary<string, object> values)
+    {
     }
 }
