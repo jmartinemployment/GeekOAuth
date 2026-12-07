@@ -21,6 +21,7 @@
 :root {
     --navy: #0B162A;
     --panel: #132340;
+    --blue: #023059;
     --orange: #C83803;
     --teak: #8C4E2A;
     --ocean: #025E73;
@@ -50,7 +51,7 @@ body {
 .auth-container { width: 100%; padding: 1rem; }
 
 .auth-card {
-    background: var(--panel);
+    background: var(--blue);
     border: 1px solid var(--line);
     border-top: 4px solid var(--orange);
     border-radius: 4px;
