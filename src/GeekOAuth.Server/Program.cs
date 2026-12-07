@@ -119,12 +119,15 @@ try
     _ = app.Services.GetRequiredService<ITwoFactorSecretProtector>();
 
     // Same for Twilio: all four values or none. None leaves the phone feature off, and the phone pages say so.
+    // Production logs Information only for GeekOAuth's own sources (appsettings.Production.json), so these carry one.
+    var startupLog = Log.ForContext(Serilog.Core.Constants.SourceContextPropertyName, "GeekOAuth.Startup");
+
     // Two-factor by email needs mail to go out; without it nobody can turn it on, and this says why.
     var mail = app.Services.GetRequiredService<GeekOAuth.Abstractions.Services.IAuthEmailService>();
-    Log.Information("Email delivery is {State}", mail.IsDeliveryAvailable ? "available" : "unavailable (SMTP_HOST is not set): two-factor by email cannot be turned on");
+    startupLog.Information("Email delivery is {State}", mail.IsDeliveryAvailable ? "available" : "unavailable (SMTP_HOST is not set): two-factor by email cannot be turned on");
 
     var twilio = app.Services.GetRequiredService<TwilioSettings>();
-    Log.Information("Phone verification and SMS alerts are {State}", twilio.IsConfigured ? "enabled" : "disabled (Twilio is not configured)");
+    startupLog.Information("Phone verification and SMS alerts are {State}", twilio.IsConfigured ? "enabled" : "disabled (Twilio is not configured)");
 
     using (var scope = app.Services.CreateScope())
     {
