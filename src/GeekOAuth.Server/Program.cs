@@ -105,6 +105,7 @@ try
 
     builder.Services.AddHostedService<ScopeSeeder>();
     builder.Services.AddHostedService<ClientSeeder>();
+    builder.Services.AddHostedService<TwoFactorSecretMigration>();
 
     builder.Services.AddHealthChecks()
         .AddNpgSql(DatabaseConnection.NormalizeConnectionString(connectionString), name: "postgres");

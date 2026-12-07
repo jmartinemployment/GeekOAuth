@@ -58,6 +58,9 @@ public interface IUserRepository
     Task<bool> TryReplaceRecoveryCodesAsync(string userId, IReadOnlyList<string> expected, IReadOnlyList<string> replacement);
     Task<int> CountRecoveryCodesAsync(string userId);
 
+    /// <summary>Every stored authenticator key and recovery-code list, for the one-time pass that protects what is still plaintext.</summary>
+    Task<IReadOnlyList<TwoFactorSecretRow>> GetTwoFactorSecretsAsync();
+
     Task<string?> GetTokenAsync(string userId, string loginProvider, string name);
     Task SetTokenAsync(string userId, string loginProvider, string name, string? value);
     Task RemoveTokenAsync(string userId, string loginProvider, string name);

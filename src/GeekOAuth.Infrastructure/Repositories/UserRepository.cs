@@ -355,6 +355,17 @@ public class UserRepository(IDbConnectionFactory connectionFactory) : IUserRepos
         return updated == 1;
     }
 
+    public async Task<IReadOnlyList<TwoFactorSecretRow>> GetTwoFactorSecretsAsync()
+    {
+        using var db = Connect();
+        var rows = await db.QueryAsync<TwoFactorSecretRow>(@"
+            SELECT user_id AS UserId, name AS Name, value AS Value
+            FROM asp_net_user_tokens
+            WHERE login_provider = '[AspNetUserStore]' AND name IN ('AuthenticatorKey', 'RecoveryCodes')
+              AND value IS NOT NULL AND value <> ''");
+        return rows.ToList();
+    }
+
     public async Task<int> CountRecoveryCodesAsync(string userId)
     {
         return (await GetRecoveryCodesAsync(userId)).Count();
