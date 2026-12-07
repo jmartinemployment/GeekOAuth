@@ -11,7 +11,8 @@ internal sealed class InMemoryUsers :
     IUserTwoFactorStore<ApplicationUser>,
     IUserAuthenticatorKeyStore<ApplicationUser>,
     IUserTwoFactorRecoveryCodeStore<ApplicationUser>,
-    IUserLockoutStore<ApplicationUser>
+    IUserLockoutStore<ApplicationUser>,
+    IUserAuthenticationTokenStore<ApplicationUser>
 {
     private readonly List<ApplicationUser> _users = [];
     private readonly Dictionary<string, string?> _keys = [];
@@ -59,6 +60,28 @@ internal sealed class InMemoryUsers :
     public Task<int> GetAccessFailedCountAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(user.AccessFailedCount);
     public Task<bool> GetLockoutEnabledAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(user.LockoutEnabled);
     public Task SetLockoutEnabledAsync(ApplicationUser user, bool enabled, CancellationToken ct) { user.LockoutEnabled = enabled; return Task.CompletedTask; }
+
+    // Tokens, as the real store keeps them: the authenticator key is the [AspNetUserStore] AuthenticatorKey token.
+    private readonly Dictionary<(string User, string Provider, string Name), string?> _tokens = [];
+
+    public Task SetTokenAsync(ApplicationUser user, string loginProvider, string name, string? value, CancellationToken ct)
+    {
+        if (IsAuthenticatorKey(loginProvider, name)) _keys[user.Id] = value;
+        else _tokens[(user.Id, loginProvider, name)] = value;
+        return Task.CompletedTask;
+    }
+
+    public Task RemoveTokenAsync(ApplicationUser user, string loginProvider, string name, CancellationToken ct)
+    {
+        if (IsAuthenticatorKey(loginProvider, name)) _keys.Remove(user.Id);
+        else _tokens.Remove((user.Id, loginProvider, name));
+        return Task.CompletedTask;
+    }
+
+    public Task<string?> GetTokenAsync(ApplicationUser user, string loginProvider, string name, CancellationToken ct) =>
+        Task.FromResult(IsAuthenticatorKey(loginProvider, name) ? _keys.GetValueOrDefault(user.Id) : _tokens.GetValueOrDefault((user.Id, loginProvider, name)));
+
+    private static bool IsAuthenticatorKey(string loginProvider, string name) => loginProvider == "[AspNetUserStore]" && name == "AuthenticatorKey";
 
     public void Dispose() { }
 

@@ -45,6 +45,7 @@ internal sealed class TestAccounts
         services.AddSingleton(verification);
         services.AddSingleton<TimeProvider>(Clock);
         services.AddSingleton<PendingPhone>();
+        services.AddSingleton(_ => new PhoneVerificationThrottle(Clock));
         services.AddScoped<StrongConfirmation>();
         services.AddSingleton(TwoFactor);
         services.AddSingleton<IConfiguration>(new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
@@ -76,6 +77,9 @@ internal sealed class TestAccounts
     public IUserAccountService Service => Create<UserAccountService>();
 
     public T Create<T>() => ActivatorUtilities.CreateInstance<T>(_services);
+
+    /// <summary>The one instance the helper holds, as a page would be given it.</summary>
+    public T Resolve<T>() where T : notnull => _services.GetRequiredService<T>();
 
     public async Task<ApplicationUser> AddUserAsync(string email = "person@test.local")
     {
