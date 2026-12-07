@@ -61,7 +61,7 @@ public class RegisterModel(IUserAccountService accounts) : PageModel
         [Required, DataType(DataType.Password), MinLength(8)]
         public string Password { get; set; } = string.Empty;
 
-        [Required, DataType(DataType.Password), Compare(nameof(Password))]
+        [Required, DataType(DataType.Password), Compare(nameof(Password), ErrorMessage = "Passwords don't match.")]
         public string ConfirmPassword { get; set; } = string.Empty;
     }
 }

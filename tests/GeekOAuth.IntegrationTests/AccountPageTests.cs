@@ -50,6 +50,18 @@ public sealed class AccountPageTests
         Assert.Equal($"RegisterAsync(person@test.local, a, null, {new RegistrationProfile("Jane", "Doe")})", Assert.Single(calls.Calls));
     }
 
+    [Fact]
+    public void Different_passwords_are_refused_with_passwords_dont_match()
+    {
+        var input = Filled();
+        input.ConfirmPassword = "b";
+        var errors = new List<System.ComponentModel.DataAnnotations.ValidationResult>();
+
+        Assert.False(System.ComponentModel.DataAnnotations.Validator.TryValidateObject(
+            input, new System.ComponentModel.DataAnnotations.ValidationContext(input), errors, validateAllProperties: true));
+        Assert.Contains(errors, error => error.ErrorMessage == "Passwords don't match.");
+    }
+
     private static RegisterModel.InputModel Filled() => new()
     {
         FirstName = "Jane",

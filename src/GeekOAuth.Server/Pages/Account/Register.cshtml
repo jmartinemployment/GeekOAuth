@@ -57,7 +57,7 @@
             <div class="auth-field">
                 <label asp-for="Input.ConfirmPassword">Confirm password</label>
                 <div class="auth-password">
-                    <input asp-for="Input.ConfirmPassword" type="password" autocomplete="new-password" aria-describedby="confirm-password-validation" />
+                    <input asp-for="Input.ConfirmPassword" type="password" autocomplete="new-password" aria-describedby="confirm-password-validation" data-must-match="Input_Password" />
                     <partial name="_PasswordToggle" model="@("Input_ConfirmPassword")" />
                 </div>
                 <span asp-validation-for="Input.ConfirmPassword" id="confirm-password-validation" class="auth-validation"></span>
