@@ -10,6 +10,9 @@ namespace GeekOAuth.IntegrationTests;
 public sealed class PublicClientDatabaseTests(GeekOAuthWebApplicationFactory factory)
 {
     /// <summary>Seeded from configuration the test host does not have (geek-social) or by the machine-to-machine seeder.</summary>
+    // Confidential clients are created only when their secret is configured, and this factory configures none.
+    private static readonly string[] SeededOnlyWithASecret = ["geek-social", "orderstack-catering"];
+
     private static readonly string[] NotFromThisList = ["geek-social", "geekapi", "geekatyourspot-website", "geekgtm"];
 
     [DockerFact]
@@ -18,7 +21,7 @@ public sealed class PublicClientDatabaseTests(GeekOAuthWebApplicationFactory fac
         await ServerReadiness.WaitUntilReadyAsync(factory.CreateClient());
         await OidcPublicClientSeeds.SeedPublicClientsAsync(factory.Services);
 
-        Assert.Equal(ExpectedClients.Except("geek-social"), ClientSummary.Of(await StoredAsync()));
+        Assert.Equal(ExpectedClients.Except(SeededOnlyWithASecret), ClientSummary.Of(await StoredAsync()));
     }
 
     [DockerFact]
@@ -37,7 +40,7 @@ public sealed class PublicClientDatabaseTests(GeekOAuthWebApplicationFactory fac
 
         await OidcPublicClientSeeds.SeedPublicClientsAsync(factory.Services);
 
-        Assert.Equal(ExpectedClients.Except("geek-social"), ClientSummary.Of(await StoredAsync()));
+        Assert.Equal(ExpectedClients.Except(SeededOnlyWithASecret), ClientSummary.Of(await StoredAsync()));
     }
 
     private async Task<List<OpenIddictApplicationDescriptor>> StoredAsync()

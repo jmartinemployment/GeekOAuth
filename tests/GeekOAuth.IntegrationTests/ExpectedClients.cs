@@ -120,12 +120,12 @@ internal static class ExpectedClients
         """;
 
     /// <summary>The same summary without one client: each client starts at a line that is not indented.</summary>
-    public static string Except(string clientId) =>
+    public static string Except(params string[] clientIds) =>
         string.Join('\n', Summary.Split('\n').Aggregate(
             (Kept: new List<string>(), Skipping: false),
             (state, line) =>
             {
-                var skipping = line.StartsWith(' ') ? state.Skipping : line.StartsWith(clientId + " | ", StringComparison.Ordinal);
+                var skipping = line.StartsWith(' ') ? state.Skipping : clientIds.Any(id => line.StartsWith(id + " | ", StringComparison.Ordinal));
                 if (!skipping) state.Kept.Add(line);
                 return (state.Kept, skipping);
             }).Kept);
