@@ -111,6 +111,7 @@ public sealed class AccountServiceTests
 
         Assert.True(reset.Succeeded);
         Assert.True(await accounts.Users.CheckPasswordAsync(user, "Another!Password2"));
+        Assert.Single(accounts.Alerts.Calls, c => c.StartsWith("NotifyAsync(", StringComparison.Ordinal) && c.EndsWith(", PasswordChanged)", StringComparison.Ordinal));
     }
 
     [Theory]
@@ -126,6 +127,7 @@ public sealed class AccountServiceTests
 
         Assert.Equal(error, result.Error);
         Assert.True(await accounts.Users.CheckPasswordAsync(user, TestAccounts.Password));
+        Assert.Empty(accounts.Alerts.Calls);
     }
 
     [Theory]

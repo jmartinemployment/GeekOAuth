@@ -27,6 +27,7 @@ internal sealed class TestAccounts
         emails.Answering("get_IsDeliveryAvailable", smtpHost is not null);
         Emails = emails;
         (var audit, Audit) = CallRecorder.For<IAuditLogger>();
+        (var alerts, Alerts) = CallRecorder.For<ISecurityAlertService>();
 
         var services = new ServiceCollection();
         services.AddLogging();
@@ -35,6 +36,7 @@ internal sealed class TestAccounts
         services.AddAuthentication();
         services.AddSingleton(email);
         services.AddSingleton(audit);
+        services.AddSingleton(alerts);
         services.AddSingleton(TwoFactor);
         services.AddSingleton<IConfiguration>(new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
@@ -49,6 +51,9 @@ internal sealed class TestAccounts
     public CallRecorder Emails { get; }
 
     public CallRecorder Audit { get; }
+
+    /// <summary>The security texts the account service asked for (password changed, two-factor off, recovery code used).</summary>
+    public CallRecorder Alerts { get; }
 
     public UserManager<ApplicationUser> Users => _services.GetRequiredService<UserManager<ApplicationUser>>();
 
