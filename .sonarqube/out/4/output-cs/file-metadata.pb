@@ -1,0 +1,17 @@
+•
+‰/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/obj/Release/net10.0/GeekOAuth.IntegrationTests.GlobalUsings.g.csutf-8Ý
+Ñ/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/obj/Release/net10.0/System.Text.RegularExpressions.Generator/System.Text.RegularExpressions.Generator.RegexGenerator/RegexGenerator.g.csutf-8“
+‡/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/obj/Release/net10.0/GeekOAuth.IntegrationTests.AssemblyInfo.csutf-8˜
+Œ/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.csutf-8z
+o/Users/jeffmartin/.nuget/packages/microsoft.net.test.sdk/17.14.0/build/net8.0/Microsoft.NET.Test.Sdk.Program.csutf-8g
+^/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/SolutionBuildTests.csutf-8b
+Y/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/PkceFlowTests.csutf-8k
+b/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/Helpers/TestAuthHelper.csutf-8l
+c/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/Helpers/ServerReadiness.csutf-8g
+^/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/Helpers/PkceHelper.csutf-8k
+b/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/Helpers/HtmlFormHelper.csutf-8s
+j/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/GeekOAuthWebApplicationFactory.csutf-8o
+f/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/AuthServerIntegrationTests.csutf-8h
+_/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/DockerFactAttribute.csutf-8l
+c/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/DatabaseConnectionTests.csutf-8i
+`/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/AuthServerCollection.csutf-8

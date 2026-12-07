@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.sonarsource.com/msbuild/integration/2015/1">
+  <ProjectName>GeekOAuth.Application</ProjectName>
+  <ProjectLanguage>C#</ProjectLanguage>
+  <ProjectType>Product</ProjectType>
+  <ProjectGuid>a4eaf829-8b29-1e11-97e7-83cc6841565f</ProjectGuid>
+  <FullPath>/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/GeekOAuth.Application.csproj</FullPath>
+  <IsExcluded>false</IsExcluded>
+  <AnalysisResultFiles>
+    <AnalysisResultFile Id="FilesToAnalyze" Location="/Users/jeffmartin/development/GeekOAuth/.sonarqube/conf/2/FilesToAnalyze.txt" />
+  </AnalysisResultFiles>
+  <AnalysisSettings>
+    <Property Name="sonar.cs.roslyn.reportFilePaths">/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/2/Issues.json</Property>
+    <Property Name="sonar.cs.analyzer.projectOutPaths">/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/2</Property>
+    <Property Name="sonar.cs.scanner.telemetry">/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/2/Telemetry.json</Property>
+  </AnalysisSettings>
+  <Configuration>Release</Configuration>
+  <Platform>AnyCPU</Platform>
+  <TargetFramework>net10.0</TargetFramework>
+</ProjectInfo>

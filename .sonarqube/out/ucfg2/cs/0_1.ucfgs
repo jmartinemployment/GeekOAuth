@@ -1,0 +1,331 @@
+´
+…GeekOAuth.Abstractions.Services.AccountOperationResult.AccountOperationResult(GeekOAuth.Abstractions.Services.AccountOperationResult)l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.cs (+"0*y
+0]
+[
+
+%0void"object.Object()*<:8
+6GeekOAuth.Abstractions.Services.AccountOperationResult"
+implicit returnB:8
+6GeekOAuth.Abstractions.Services.AccountOperationResultX`Ó
+DGeekOAuth.Abstractions.Services.AccountOperationResult.Succeeded.getl
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.cs1 (:"0*×
+0: (:Ç
+Ä
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.cs1 (:
+%retbool"__id*¿
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.cs1 (:O*M8
+6GeekOAuth.Abstractions.Services.AccountOperationResult"
+	Succeededbool"~
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.cs1 (:
+
+%retboolB:8
+6GeekOAuth.Abstractions.Services.AccountOperationResultHX`ý
+EGeekOAuth.Abstractions.Services.AccountOperationResult.Succeeded.initl
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.cs1 (:"0*ï
+0: (:Ù
+Ö
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.cs1 (:M8
+6GeekOAuth.Abstractions.Services.AccountOperationResult"
+	Succeededbool"__id*
+
+valuebool"ƒ
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.cs1 (:
+implicit return:
+valueboolB:8
+6GeekOAuth.Abstractions.Services.AccountOperationResultHX`Ò
+@GeekOAuth.Abstractions.Services.AccountOperationResult.Error.getl
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csD (I"0*Ü
+0P (PÈ
+Å
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csD (I
+%retstring?"__id*½
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csD (IM*K8
+6GeekOAuth.Abstractions.Services.AccountOperationResult"
+Errorstring"
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csD (I
+
+%retstring?B:8
+6GeekOAuth.Abstractions.Services.AccountOperationResultH`û
+AGeekOAuth.Abstractions.Services.AccountOperationResult.Error.initl
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csD (I"0*ï
+0P (PÙ
+Ö
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csD (IK8
+6GeekOAuth.Abstractions.Services.AccountOperationResult"
+Errorstring"__id*
+
+valuestring"ƒ
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csD (I
+implicit return:
+valuestringB:8
+6GeekOAuth.Abstractions.Services.AccountOperationResultHX`Ô
+AGeekOAuth.Abstractions.Services.AccountOperationResult.UserId.getl
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csZ (`"0*Ý
+0g (gÉ
+Æ
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csZ (`
+%retstring?"__id*¾
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csZ (`N*L8
+6GeekOAuth.Abstractions.Services.AccountOperationResult"
+UserIdstring"
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csZ (`
+
+%retstring?B:8
+6GeekOAuth.Abstractions.Services.AccountOperationResultH`ý
+BGeekOAuth.Abstractions.Services.AccountOperationResult.UserId.initl
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csZ (`"0*ð
+0g (gÚ
+×
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csZ (`L8
+6GeekOAuth.Abstractions.Services.AccountOperationResult"
+UserIdstring"__id*
+
+valuestring"ƒ
+l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csZ (`
+implicit return:
+valuestringB:8
+6GeekOAuth.Abstractions.Services.AccountOperationResultHX`
+eGeekOAuth.Abstractions.Services.AccountOperationResult.AccountOperationResult(bool, string?, string?)l
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.cs (+"0*¶
+0³
+°
+ (i
+
+%0bool"EGeekOAuth.Abstractions.Services.AccountOperationResult.Succeeded.init*<:8
+6GeekOAuth.Abstractions.Services.AccountOperationResult*
+
+	Succeededbool¯
+¬
+ (i
+%1string"AGeekOAuth.Abstractions.Services.AccountOperationResult.Error.init*<:8
+6GeekOAuth.Abstractions.Services.AccountOperationResult*
+
+Errorstring±
+®
+ (i
+%2string"BGeekOAuth.Abstractions.Services.AccountOperationResult.UserId.init*<:8
+6GeekOAuth.Abstractions.Services.AccountOperationResult*
+
+UserIdstring"
+implicit return:
+	Succeededbool:
+Errorstring:
+UserIdstringB:8
+6GeekOAuth.Abstractions.Services.AccountOperationResultHX‚
+?GeekOAuth.Abstractions.Models.ApplicationUser.ApplicationUser()f
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs ("0*š
+0~
+|
+
+%0void"9Microsoft.AspNetCore.Identity.IdentityUser.IdentityUser()*31/
+-GeekOAuth.Abstractions.Models.ApplicationUser"
+implicit returnB1/
+-GeekOAuth.Abstractions.Models.ApplicationUserHX`Ô
+”GeekOAuth.Abstractions.Security.AuthenticationAttemptResult.AuthenticationAttemptResult(GeekOAuth.Abstractions.Security.AuthenticationAttemptResult)s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs (0"0*~
+0b
+`
+
+%0void"object.Object()*A?=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResult"
+implicit returnB?=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResultX`é
+FGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.Result.gets
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs ("0*á
+0 (£
+ 
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs (2
+%ret*Microsoft.AspNetCore.Identity.SignInResult"__id*î
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs (w*u=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResult"4
+Result*Microsoft.AspNetCore.Identity.SignInResult"«
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs (4
+2
+%ret*Microsoft.AspNetCore.Identity.SignInResultB?=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResultH`
+GGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.Result.inits
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs ("0*Ë
+0 (®
+«
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs (u=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResult"4
+Result*Microsoft.AspNetCore.Identity.SignInResult"__id*75
+3
+value*Microsoft.AspNetCore.Identity.SignInResult"Š
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs (
+implicit return:53
+value*Microsoft.AspNetCore.Identity.SignInResultB?=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResultHX`ð
+DGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.User.gets
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs ("0*ê
+0 (¨
+¥
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs (6
+%ret.GeekOAuth.Abstractions.Models.ApplicationUser?"__id*ï
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs (x*v=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResult"5
+User-GeekOAuth.Abstractions.Models.ApplicationUser"¯
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs (8
+6
+%ret.GeekOAuth.Abstractions.Models.ApplicationUser?B?=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResultH`’
+EGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.User.inits
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs ("0*Ï
+0 (²
+¯
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs (v=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResult"5
+User-GeekOAuth.Abstractions.Models.ApplicationUser"__id*:8
+6
+value-GeekOAuth.Abstractions.Models.ApplicationUser"Š
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs (
+implicit return:86
+value-GeekOAuth.Abstractions.Models.ApplicationUserB?=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResultHX`¡
+ZGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.PerformedDummyVerification.gets
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs	 (#"0*ƒ
+0# (#ë
+è
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs	 (#
+%retbool"__id*Ü
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs	 (#e*c=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResult""
+PerformedDummyVerificationbool"…
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs	 (#
+
+%retboolB?=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResultHX`Ã
+[GeekOAuth.Abstractions.Security.AuthenticationAttemptResult.PerformedDummyVerification.inits
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs	 (#"0*“
+0# (#ö
+ó
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs	 (#c=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResult""
+PerformedDummyVerificationbool"__id*
+
+valuebool"Š
+s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs	 (#
+implicit return:
+valueboolB?=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResultHX`
+
+¹GeekOAuth.Abstractions.Security.AuthenticationAttemptResult.AuthenticationAttemptResult(Microsoft.AspNetCore.Identity.SignInResult, GeekOAuth.Abstractions.Models.ApplicationUser?, bool)s
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs (0"0*Š
+0ƒ
+€
+ (%0
+%0*Microsoft.AspNetCore.Identity.SignInResult"GGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.Result.init*A?=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResult*86
+4
+Result*Microsoft.AspNetCore.Identity.SignInResult…
+‚
+ (%3
+%1-GeekOAuth.Abstractions.Models.ApplicationUser"EGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.User.init*A?=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResult*97
+5
+User-GeekOAuth.Abstractions.Models.ApplicationUserß
+Ü
+ (%
+
+%2bool"[GeekOAuth.Abstractions.Security.AuthenticationAttemptResult.PerformedDummyVerification.init*A?=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResult*&$
+"
+PerformedDummyVerificationbool"
+implicit return:64
+Result*Microsoft.AspNetCore.Identity.SignInResult:75
+User-GeekOAuth.Abstractions.Models.ApplicationUser:$"
+PerformedDummyVerificationboolB?=
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResultHX 
+8GeekOAuth.Abstractions.Models.ApplicationUser.Tenant.getf
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs ("0*Á
+0  ( ´
+±
+f
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs (
+%retstring?"__id*¯
+f
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs (E*C/
+-GeekOAuth.Abstractions.Models.ApplicationUser"
+Tenantstring"{
+f
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs (
+
+%retstring?B1/
+-GeekOAuth.Abstractions.Models.ApplicationUserH`Ø
+=GeekOAuth.Abstractions.Models.ApplicationUser.DisplayName.setf
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs& ()"0*ß
+0* (*Ð
+Í
+f
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs& ()H/
+-GeekOAuth.Abstractions.Models.ApplicationUser"
+DisplayNamestring"__id*
+
+valuestring"}
+f
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs& ()
+implicit return:
+valuestringB1/
+-GeekOAuth.Abstractions.Models.ApplicationUserHX`ª
+=GeekOAuth.Abstractions.Models.ApplicationUser.DisplayName.getf
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs! ($"0*Æ
+0% (%¹
+¶
+f
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs! ($
+%retstring?"__id*´
+f
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs! ($J*H/
+-GeekOAuth.Abstractions.Models.ApplicationUser"
+DisplayNamestring"{
+f
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs! ($
+
+%retstring?B1/
+-GeekOAuth.Abstractions.Models.ApplicationUserH`Î
+8GeekOAuth.Abstractions.Models.ApplicationUser.Tenant.setf
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs! ($"0*Ú
+0% (%Ë
+È
+f
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs! ($C/
+-GeekOAuth.Abstractions.Models.ApplicationUser"
+Tenantstring"__id*
+
+valuestring"}
+f
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs! ($
+implicit return:
+valuestringB1/
+-GeekOAuth.Abstractions.Models.ApplicationUserHX`

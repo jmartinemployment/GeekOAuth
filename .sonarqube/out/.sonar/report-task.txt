@@ -1,0 +1,6 @@
+organization=jmartinemployment
+projectKey=jmartinemployment_GeekOAuth
+serverUrl=https://sonarcloud.io
+dashboardUrl=https://sonarcloud.io/dashboard?id=jmartinemployment_GeekOAuth
+ceTaskId=AaGDogDjxoXNQM-X37p4
+ceTaskUrl=https://sonarcloud.io/api/ce/task?id=AaGDogDjxoXNQM-X37p4

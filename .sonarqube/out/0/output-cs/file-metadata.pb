@@ -1,0 +1,11 @@
+ˆ
+}/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/obj/Release/net10.0/GeekOAuth.Abstractions.AssemblyInfo.csutf-8k
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.csutf-8’
+†/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.csutf-8r
+i/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.csutf-8Š
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/obj/Release/net10.0/GeekOAuth.Abstractions.GlobalUsings.g.csutf-8d
+[/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IAuditLogger.csutf-8i
+`/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IAuthEmailService.csutf-8k
+b/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Repositories/IUserRepository.csutf-8h
+_/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Data/IDbConnectionFactory.csutf-8e
+\/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.csutf-8

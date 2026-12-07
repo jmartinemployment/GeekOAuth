@@ -1,0 +1,256 @@
+{
+  "scannerProperties": [
+    {
+      "key": "sonar.scanner.app",
+      "value": "ScannerMSBuild"
+    },
+    {
+      "key": "sonar.scanner.appVersion",
+      "value": "12.0"
+    },
+    {
+      "key": "sonar.scanner.bootstrapStartTime",
+      "value": "1793209772000"
+    },
+    {
+      "key": "sonar.projectKey",
+      "value": "jmartinemployment_GeekOAuth"
+    },
+    {
+      "key": "sonar.working.directory",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/.sonar"
+    },
+    {
+      "key": "sonar.projectBaseDir",
+      "value": "/Users/jeffmartin/development/GeekOAuth"
+    },
+    {
+      "key": "sonar.pullrequest.cache.basepath",
+      "value": "/Users/jeffmartin/development/GeekOAuth"
+    },
+    {
+      "key": "sonar.sources",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.cursor/cli.json,/Users/jeffmartin/development/GeekOAuth/.claude/settings.local.json,/Users/jeffmartin/development/GeekOAuth/scripts/generate-signing-cert.sh,/Users/jeffmartin/development/GeekOAuth/scripts/setup-git-hooks.sh,/Users/jeffmartin/development/GeekOAuth/scripts/disable-cursor-attribution.sh,/Users/jeffmartin/development/GeekOAuth/scripts/push-workflows.sh,/Users/jeffmartin/development/GeekOAuth/scripts/dev-setup.sh,/Users/jeffmartin/development/GeekOAuth/.github/workflows/deploy-railway.yml,/Users/jeffmartin/development/GeekOAuth/.github/workflows/ci.yml,/Users/jeffmartin/development/GeekOAuth/.cursor/skills/generating-images/scripts/generate_image.py,/Users/jeffmartin/development/GeekOAuth/.git/cursor/crepe/6679feef70d047075813ded4946ce497f2fdcb79/metadata.json,/Users/jeffmartin/development/GeekOAuth/Dockerfile"
+    },
+    {
+      "key": "sonar.tests",
+      "value": ""
+    },
+    {
+      "key": "sonar.modules",
+      "value": "E8A8437D-E960-17F2-6B41-651F0BA94D42,1A9D07FD-E4A0-630A-07CA-D5C0A75E23F7,906DE170-0DFD-403F-F298-1407006198A6,AF3153D3-9A17-79A2-B671-6BC48C4D1FD0,A4EAF829-8B29-1E11-97E7-83CC6841565F"
+    },
+    {
+      "key": "E8A8437D-E960-17F2-6B41-651F0BA94D42.sonar.projectKey",
+      "value": "jmartinemployment_GeekOAuth:E8A8437D-E960-17F2-6B41-651F0BA94D42"
+    },
+    {
+      "key": "E8A8437D-E960-17F2-6B41-651F0BA94D42.sonar.projectName",
+      "value": "GeekOAuth.Abstractions"
+    },
+    {
+      "key": "E8A8437D-E960-17F2-6B41-651F0BA94D42.sonar.projectBaseDir",
+      "value": "/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions"
+    },
+    {
+      "key": "E8A8437D-E960-17F2-6B41-651F0BA94D42.sonar.working.directory",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/.sonar/mod0"
+    },
+    {
+      "key": "E8A8437D-E960-17F2-6B41-651F0BA94D42.sonar.sourceEncoding",
+      "value": "utf-8"
+    },
+    {
+      "key": "E8A8437D-E960-17F2-6B41-651F0BA94D42.sonar.tests",
+      "value": ""
+    },
+    {
+      "key": "E8A8437D-E960-17F2-6B41-651F0BA94D42.sonar.sources",
+      "value": "/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Data/IDbConnectionFactory.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Repositories/IUserRepository.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IAuditLogger.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IAuthEmailService.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/obj/GeekOAuth.Abstractions.csproj.nuget.dgspec.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/obj/project.assets.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/obj/Release/net10.0/GeekOAuth.Abstractions.sourcelink.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/obj/Debug/net10.0/GeekOAuth.Abstractions.sourcelink.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/bin/Release/net10.0/GeekOAuth.Abstractions.deps.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/bin/Debug/net10.0/GeekOAuth.Abstractions.deps.json"
+    },
+    {
+      "key": "E8A8437D-E960-17F2-6B41-651F0BA94D42.sonar.cs.analyzer.projectOutPaths",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/0"
+    },
+    {
+      "key": "E8A8437D-E960-17F2-6B41-651F0BA94D42.sonar.cs.roslyn.reportFilePaths",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/0/Issues.json"
+    },
+    {
+      "key": "E8A8437D-E960-17F2-6B41-651F0BA94D42.sonar.cs.scanner.telemetry",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/0/Telemetry.json"
+    },
+    {
+      "key": "1A9D07FD-E4A0-630A-07CA-D5C0A75E23F7.sonar.projectKey",
+      "value": "jmartinemployment_GeekOAuth:1A9D07FD-E4A0-630A-07CA-D5C0A75E23F7"
+    },
+    {
+      "key": "1A9D07FD-E4A0-630A-07CA-D5C0A75E23F7.sonar.projectName",
+      "value": "GeekOAuth.Infrastructure"
+    },
+    {
+      "key": "1A9D07FD-E4A0-630A-07CA-D5C0A75E23F7.sonar.projectBaseDir",
+      "value": "/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure"
+    },
+    {
+      "key": "1A9D07FD-E4A0-630A-07CA-D5C0A75E23F7.sonar.working.directory",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/.sonar/mod1"
+    },
+    {
+      "key": "1A9D07FD-E4A0-630A-07CA-D5C0A75E23F7.sonar.sourceEncoding",
+      "value": "utf-8"
+    },
+    {
+      "key": "1A9D07FD-E4A0-630A-07CA-D5C0A75E23F7.sonar.tests",
+      "value": ""
+    },
+    {
+      "key": "1A9D07FD-E4A0-630A-07CA-D5C0A75E23F7.sonar.sources",
+      "value": "/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/obj/GeekOAuth.Infrastructure.csproj.nuget.dgspec.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/obj/project.assets.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/obj/Release/net10.0/GeekOAuth.Infrastructure.sourcelink.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/obj/Debug/net10.0/GeekOAuth.Infrastructure.sourcelink.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/bin/Release/net10.0/GeekOAuth.Infrastructure.deps.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/bin/Debug/net10.0/GeekOAuth.Infrastructure.deps.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/DependencyInjection/InfrastructureServiceCollectionExtensions.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NpgsqlConnectionFactory.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/UserRepository.cs"
+    },
+    {
+      "key": "1A9D07FD-E4A0-630A-07CA-D5C0A75E23F7.sonar.cs.analyzer.projectOutPaths",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/1"
+    },
+    {
+      "key": "1A9D07FD-E4A0-630A-07CA-D5C0A75E23F7.sonar.cs.roslyn.reportFilePaths",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/1/Issues.json"
+    },
+    {
+      "key": "1A9D07FD-E4A0-630A-07CA-D5C0A75E23F7.sonar.cs.scanner.telemetry",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/1/Telemetry.json"
+    },
+    {
+      "key": "906DE170-0DFD-403F-F298-1407006198A6.sonar.projectKey",
+      "value": "jmartinemployment_GeekOAuth:906DE170-0DFD-403F-F298-1407006198A6"
+    },
+    {
+      "key": "906DE170-0DFD-403F-F298-1407006198A6.sonar.projectName",
+      "value": "GeekOAuth.IntegrationTests"
+    },
+    {
+      "key": "906DE170-0DFD-403F-F298-1407006198A6.sonar.projectBaseDir",
+      "value": "/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests"
+    },
+    {
+      "key": "906DE170-0DFD-403F-F298-1407006198A6.sonar.working.directory",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/.sonar/mod2"
+    },
+    {
+      "key": "906DE170-0DFD-403F-F298-1407006198A6.sonar.sourceEncoding",
+      "value": "utf-8"
+    },
+    {
+      "key": "906DE170-0DFD-403F-F298-1407006198A6.sonar.sources",
+      "value": ""
+    },
+    {
+      "key": "906DE170-0DFD-403F-F298-1407006198A6.sonar.tests",
+      "value": "/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/xunit.runner.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/obj/project.assets.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/obj/GeekOAuth.IntegrationTests.csproj.nuget.dgspec.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/obj/Release/net10.0/MvcTestingAppManifest.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/obj/Release/net10.0/GeekOAuth.IntegrationTests.sourcelink.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/obj/Debug/net10.0/MvcTestingAppManifest.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/obj/Debug/net10.0/GeekOAuth.IntegrationTests.sourcelink.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/MvcTestingAppManifest.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/xunit.runner.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/appsettings.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/GeekOAuth.Infrastructure.deps.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/GeekOAuth.Server.runtimeconfig.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/GeekOAuth.Server.staticwebassets.runtime.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/GeekOAuth.Application.deps.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/GeekOAuth.Abstractions.deps.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/GeekOAuth.Server.deps.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/appsettings.Development.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/GeekOAuth.Server.staticwebassets.endpoints.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/GeekOAuth.IntegrationTests.deps.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/appsettings.Production.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/GeekOAuth.IntegrationTests.runtimeconfig.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/MvcTestingAppManifest.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/xunit.runner.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/appsettings.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/GeekOAuth.Infrastructure.deps.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/GeekOAuth.Server.runtimeconfig.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/GeekOAuth.Server.staticwebassets.runtime.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/GeekOAuth.Application.deps.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/GeekOAuth.Abstractions.deps.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/GeekOAuth.Server.deps.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/appsettings.Development.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/GeekOAuth.Server.staticwebassets.endpoints.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/GeekOAuth.IntegrationTests.deps.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/appsettings.Production.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/GeekOAuth.IntegrationTests.runtimeconfig.json,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Release/net10.0/Data/identity_tables.sql,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/bin/Debug/net10.0/Data/identity_tables.sql,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/AuthServerCollection.cs,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/AuthServerIntegrationTests.cs,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/DatabaseConnectionTests.cs,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/DockerFactAttribute.cs,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/GeekOAuthWebApplicationFactory.cs,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/Helpers/HtmlFormHelper.cs,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/Helpers/PkceHelper.cs,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/Helpers/ServerReadiness.cs,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/Helpers/TestAuthHelper.cs,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/PkceFlowTests.cs,/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/SolutionBuildTests.cs"
+    },
+    {
+      "key": "906DE170-0DFD-403F-F298-1407006198A6.sonar.cs.analyzer.projectOutPaths",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/4"
+    },
+    {
+      "key": "906DE170-0DFD-403F-F298-1407006198A6.sonar.cs.roslyn.reportFilePaths",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/4/Issues.json"
+    },
+    {
+      "key": "906DE170-0DFD-403F-F298-1407006198A6.sonar.cs.scanner.telemetry",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/4/Telemetry.json"
+    },
+    {
+      "key": "AF3153D3-9A17-79A2-B671-6BC48C4D1FD0.sonar.projectKey",
+      "value": "jmartinemployment_GeekOAuth:AF3153D3-9A17-79A2-B671-6BC48C4D1FD0"
+    },
+    {
+      "key": "AF3153D3-9A17-79A2-B671-6BC48C4D1FD0.sonar.projectName",
+      "value": "GeekOAuth.Server"
+    },
+    {
+      "key": "AF3153D3-9A17-79A2-B671-6BC48C4D1FD0.sonar.projectBaseDir",
+      "value": "/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server"
+    },
+    {
+      "key": "AF3153D3-9A17-79A2-B671-6BC48C4D1FD0.sonar.working.directory",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/.sonar/mod3"
+    },
+    {
+      "key": "AF3153D3-9A17-79A2-B671-6BC48C4D1FD0.sonar.sourceEncoding",
+      "value": "utf-8"
+    },
+    {
+      "key": "AF3153D3-9A17-79A2-B671-6BC48C4D1FD0.sonar.tests",
+      "value": ""
+    },
+    {
+      "key": "AF3153D3-9A17-79A2-B671-6BC48C4D1FD0.sonar.sources",
+      "value": "/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/appsettings.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/appsettings.Development.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/appsettings.Production.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/GeekOAuth.Server.csproj.nuget.dgspec.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/project.assets.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Properties/launchSettings.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Data/identity_tables.sql,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Redirect.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/_ViewImports.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Error.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Consent.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/_ViewStart.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/wwwroot/css/auth.css,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Shared/_Layout.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/TwoFactor.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/Register.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/ForgotPassword.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/ResetPassword.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/ConfirmEmail.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/Logout.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/Login.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/EnableAuthenticator.cshtml,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Release/net10.0/staticwebassets.development.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Release/net10.0/staticwebassets.build.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Release/net10.0/staticwebassets.build.endpoints.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Release/net10.0/rjsmrazor.dswa.cache.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Release/net10.0/rjsmcshtml.dswa.cache.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Release/net10.0/rjimswa.dswa.cache.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Release/net10.0/GeekOAuth.Server.sourcelink.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Release/net10.0/rbcswa.dswa.cache.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Release/net10.0/rpswa.dswa.cache.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/staticwebassets.development.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/staticwebassets.build.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/staticwebassets.build.endpoints.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/rjimswa.dswa.cache 2.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/rjsmrazor.dswa.cache 2.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/rjsmcshtml.dswa.cache 2.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/rjsmrazor.dswa.cache.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/staticwebassets.build.endpoints 2.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/staticwebassets.build 2.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/rpswa.dswa.cache 2.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/rjimswa.dswa.cache.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/GeekOAuth.Server.sourcelink.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/rbcswa.dswa.cache.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/rpswa.dswa.cache.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/GeekOAuth.Server.sourcelink 2.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Debug/net10.0/staticwebassets.development 2.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Release/net10.0/appsettings.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Release/net10.0/GeekOAuth.Server.runtimeconfig.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Release/net10.0/GeekOAuth.Server.staticwebassets.runtime.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Release/net10.0/GeekOAuth.Server.deps.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Release/net10.0/appsettings.Development.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Release/net10.0/GeekOAuth.Server.staticwebassets.endpoints.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Release/net10.0/appsettings.Production.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Debug/net10.0/appsettings.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Debug/net10.0/GeekOAuth.Server.runtimeconfig.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Debug/net10.0/GeekOAuth.Server.deps 2.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Debug/net10.0/GeekOAuth.Server.staticwebassets.runtime.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Debug/net10.0/GeekOAuth.Server.runtimeconfig 2.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Debug/net10.0/GeekOAuth.Server.deps.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Debug/net10.0/appsettings.Development.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Debug/net10.0/GeekOAuth.Server.staticwebassets.endpoints.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Debug/net10.0/appsettings.Production.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Debug/net10.0/appsettings.Production 2.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Release/net10.0/Data/identity_tables.sql,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/bin/Debug/net10.0/Data/identity_tables.sql,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Controllers/AuthorizationController.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Data/OpenIddictDbContext.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Data/OpenIddictDbContextFactory.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Extensions/IdentityExtensions.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Extensions/OpenIddictExtensions.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Extensions/RateLimitExtensions.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/ForwardedHeadersConfiguration.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Infrastructure/ApplicationStartedHostedService.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Infrastructure/ClientSeeder.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Infrastructure/ContentWriterAwareApplicationManager.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Infrastructure/DatabaseConnection.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Infrastructure/OidcClientBootstrap.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Infrastructure/OidcPublicClientSeeds.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Infrastructure/ScopeSeeder.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Infrastructure/SigningCertificateLoader.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Middleware/SecurityHeadersMiddleware.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Migrations/20260525160330_InitialCreate.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Migrations/20260525160330_InitialCreate.Designer.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Migrations/OpenIddictDbContextModelSnapshot.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/ConfirmEmail.cshtml.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/EnableAuthenticator.cshtml.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/ForgotPassword.cshtml.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/Login.cshtml.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/Logout.cshtml.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/Register.cshtml.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/ResetPassword.cshtml.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Account/TwoFactor.cshtml.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Consent.cshtml.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Pages/Error.cshtml.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Program.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Release/net10.0/GeekOAuth.Server.GlobalUsings.g.cs,\"/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Release/net10.0/.NETCoreApp,Version=v10.0.AssemblyAttributes.cs\",/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Release/net10.0/GeekOAuth.Server.AssemblyInfo.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/obj/Release/net10.0/GeekOAuth.Server.RazorAssemblyInfo.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/wwwroot/favicon.ico,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/wwwroot/favicon.svg,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/logs/geek-oauth-20260824.log"
+    },
+    {
+      "key": "AF3153D3-9A17-79A2-B671-6BC48C4D1FD0.sonar.cs.analyzer.projectOutPaths",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/3"
+    },
+    {
+      "key": "AF3153D3-9A17-79A2-B671-6BC48C4D1FD0.sonar.cs.roslyn.reportFilePaths",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/3/Issues.json"
+    },
+    {
+      "key": "AF3153D3-9A17-79A2-B671-6BC48C4D1FD0.sonar.cs.scanner.telemetry",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/3/Telemetry.json"
+    },
+    {
+      "key": "A4EAF829-8B29-1E11-97E7-83CC6841565F.sonar.projectKey",
+      "value": "jmartinemployment_GeekOAuth:A4EAF829-8B29-1E11-97E7-83CC6841565F"
+    },
+    {
+      "key": "A4EAF829-8B29-1E11-97E7-83CC6841565F.sonar.projectName",
+      "value": "GeekOAuth.Application"
+    },
+    {
+      "key": "A4EAF829-8B29-1E11-97E7-83CC6841565F.sonar.projectBaseDir",
+      "value": "/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application"
+    },
+    {
+      "key": "A4EAF829-8B29-1E11-97E7-83CC6841565F.sonar.working.directory",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/.sonar/mod4"
+    },
+    {
+      "key": "A4EAF829-8B29-1E11-97E7-83CC6841565F.sonar.sourceEncoding",
+      "value": "utf-8"
+    },
+    {
+      "key": "A4EAF829-8B29-1E11-97E7-83CC6841565F.sonar.tests",
+      "value": ""
+    },
+    {
+      "key": "A4EAF829-8B29-1E11-97E7-83CC6841565F.sonar.sources",
+      "value": "/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/obj/GeekOAuth.Application.csproj.nuget.dgspec.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/obj/project.assets.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/obj/Release/net10.0/GeekOAuth.Application.sourcelink.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/obj/Debug/net10.0/GeekOAuth.Application.sourcelink.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/bin/Release/net10.0/GeekOAuth.Application.deps.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/bin/Debug/net10.0/GeekOAuth.Application.deps.json,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/DependencyInjection/ApplicationServiceCollectionExtensions.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/Security/TimingSafePasswordVerifier.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/Security/UserAuthenticationService.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/Services/AuditLogger.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/Services/AuthEmailService.cs,/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/Services/UserAccountService.cs"
+    },
+    {
+      "key": "A4EAF829-8B29-1E11-97E7-83CC6841565F.sonar.cs.analyzer.projectOutPaths",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/2"
+    },
+    {
+      "key": "A4EAF829-8B29-1E11-97E7-83CC6841565F.sonar.cs.roslyn.reportFilePaths",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/2/Issues.json"
+    },
+    {
+      "key": "A4EAF829-8B29-1E11-97E7-83CC6841565F.sonar.cs.scanner.telemetry",
+      "value": "/Users/jeffmartin/development/GeekOAuth/.sonarqube/out/2/Telemetry.json"
+    },
+    {
+      "key": "sonar.token",
+      "value": "***"
+    },
+    {
+      "key": "sonar.host.url",
+      "value": "https://sonarcloud.io"
+    },
+    {
+      "key": "sonar.organization",
+      "value": "jmartinemployment"
+    }
+  ]
+}

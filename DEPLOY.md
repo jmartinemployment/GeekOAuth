@@ -5,11 +5,7 @@ Public URL: **https://auth.geekatyourspot.com**
 
 ## One-time setup
 
-### 1. GitHub secret (for CI)
-
-In the GitHub repo → Settings → Secrets → Actions, add `SONAR_TOKEN`. A push to `main` without it fails CI.
-
-### 2. Signing certificate (required in Production)
+### 1. Signing certificate (required in Production)
 
 ```bash
 ./scripts/generate-signing-cert.sh auth.geekatyourspot.com > /tmp/signing.b64
@@ -19,7 +15,7 @@ rm /tmp/signing.b64
 
 Use a proper CA-issued cert in production when available; rotate by updating the variable and redeploying.
 
-### 3. Identity database tables (once per Postgres instance)
+### 2. Identity database tables (once per Postgres instance)
 
 ```bash
 railway link --project GeekOAuth --environment production --service GeekOAuth
@@ -35,7 +31,7 @@ OpenIddict + DataProtection tables are created automatically on app startup via 
 Push to `main`. Railway's own GitHub connection builds and deploys that commit (service GeekOAuth → Settings → Source). There is no
 deploy workflow: all 55 runs of the one that existed failed, the last because Railway refused its token, while Railway deployed the same commits by itself.
 
-**Railway does not wait for CI** while **Wait for CI** is off in those settings, so a commit whose tests or SonarCloud quality gate fail is
+**Railway does not wait for CI** while **Wait for CI** is off in those settings, so a commit whose tests fail is
 deployed all the same. Run the tests before pushing.
 
 ### From CLI
@@ -91,4 +87,4 @@ gh auth refresh -h github.com -s workflow,repo
 ./scripts/push-workflows.sh
 ```
 
-CI runs `dotnet build`, the full test suite (Docker + PKCE E2E on `ubuntu-latest`) and SonarCloud, whose quality gate it waits for.
+CI runs `dotnet build` and the full test suite (Docker + PKCE E2E on `ubuntu-latest`). It needs no secrets.

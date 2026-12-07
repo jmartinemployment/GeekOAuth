@@ -5,8 +5,6 @@
 .git/
 .github/
 .githooks/
-.sonarqube/
-.sonar/
 coverage/
 .env
 .env.*

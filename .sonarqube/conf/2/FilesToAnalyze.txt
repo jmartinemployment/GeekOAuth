@@ -1,0 +1,6 @@
+﻿/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/DependencyInjection/ApplicationServiceCollectionExtensions.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/Security/TimingSafePasswordVerifier.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/Security/UserAuthenticationService.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/Services/AuditLogger.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/Services/AuthEmailService.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/Services/UserAccountService.cs

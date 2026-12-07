@@ -1,0 +1,1 @@
+kR^/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Application/GeekOAuth.Application.csprojòCSharp14

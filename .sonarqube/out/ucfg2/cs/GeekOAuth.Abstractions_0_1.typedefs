@@ -1,0 +1,58 @@
+2
+0GeekOAuth.Abstractions.Data.IDbConnectionFactory.
+,GeekOAuth.Abstractions.Services.IAuditLogger5
+3GeekOAuth.Abstractions.Services.IUserAccountService3
+1GeekOAuth.Abstractions.Services.IAuthEmailService5
+3GeekOAuth.Abstractions.Repositories.IUserRepository¡
+6GeekOAuth.Abstractions.Services.AccountOperationResultobjectSystem.IEquatable<T>ó
+.AccountOperationResult(bool, string?, string?)eGeekOAuth.Abstractions.Services.AccountOperationResult.AccountOperationResult(bool, string?, string?)O
+
+ToString()AGeekOAuth.Abstractions.Services.AccountOperationResult.ToString()â
+'PrintMembers(System.Text.StringBuilder)^GeekOAuth.Abstractions.Services.AccountOperationResult.PrintMembers(System.Text.StringBuilder)U
+GetHashCode()DGeekOAuth.Abstractions.Services.AccountOperationResult.GetHashCode()Y
+Equals(object?)FGeekOAuth.Abstractions.Services.AccountOperationResult.Equals(object?)π
+?Equals(GeekOAuth.Abstractions.Services.AccountOperationResult?)vGeekOAuth.Abstractions.Services.AccountOperationResult.Equals(GeekOAuth.Abstractions.Services.AccountOperationResult?)O
+
+<Clone>$()AGeekOAuth.Abstractions.Services.AccountOperationResult.<Clone>$()ÿ
+NAccountOperationResult(GeekOAuth.Abstractions.Services.AccountOperationResult)ÖGeekOAuth.Abstractions.Services.AccountOperationResult.AccountOperationResult(GeekOAuth.Abstractions.Services.AccountOperationResult)ô
+/Deconstruct(out bool, out string?, out string?)fGeekOAuth.Abstractions.Services.AccountOperationResult.Deconstruct(out bool, out string?, out string?)c
+EqualityContract.getKGeekOAuth.Abstractions.Services.AccountOperationResult.EqualityContract.getc
+EqualityContract.setKGeekOAuth.Abstractions.Services.AccountOperationResult.EqualityContract.setU
+Succeeded.getDGeekOAuth.Abstractions.Services.AccountOperationResult.Succeeded.getW
+Succeeded.initEGeekOAuth.Abstractions.Services.AccountOperationResult.Succeeded.initM
+	Error.get@GeekOAuth.Abstractions.Services.AccountOperationResult.Error.getO
+
+Error.initAGeekOAuth.Abstractions.Services.AccountOperationResult.Error.initO
+
+UserId.getAGeekOAuth.Abstractions.Services.AccountOperationResult.UserId.getQ
+UserId.initBGeekOAuth.Abstractions.Services.AccountOperationResult.UserId.initü
+-GeekOAuth.Abstractions.Models.ApplicationUser*Microsoft.AspNetCore.Identity.IdentityUser0Microsoft.AspNetCore.Identity.IdentityUser<TKey>objectT
+ApplicationUser()?GeekOAuth.Abstractions.Models.ApplicationUser.ApplicationUser()P
+DisplayName.get=GeekOAuth.Abstractions.Models.ApplicationUser.DisplayName.getP
+DisplayName.set=GeekOAuth.Abstractions.Models.ApplicationUser.DisplayName.setF
+
+Tenant.get8GeekOAuth.Abstractions.Models.ApplicationUser.Tenant.getF
+
+Tenant.set8GeekOAuth.Abstractions.Models.ApplicationUser.Tenant.set<
+:GeekOAuth.Abstractions.Security.IUserAuthenticationServiceÆ
+;GeekOAuth.Abstractions.Security.AuthenticationAttemptResultobjectSystem.IEquatable<T>ª
+}AuthenticationAttemptResult(Microsoft.AspNetCore.Identity.SignInResult, GeekOAuth.Abstractions.Models.ApplicationUser?, bool)πGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.AuthenticationAttemptResult(Microsoft.AspNetCore.Identity.SignInResult, GeekOAuth.Abstractions.Models.ApplicationUser?, bool)T
+
+ToString()FGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.ToString()é
+'PrintMembers(System.Text.StringBuilder)cGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.PrintMembers(System.Text.StringBuilder)Z
+GetHashCode()IGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.GetHashCode()^
+Equals(object?)KGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.Equals(object?)…
+DEquals(GeekOAuth.Abstractions.Security.AuthenticationAttemptResult?)ÄGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.Equals(GeekOAuth.Abstractions.Security.AuthenticationAttemptResult?)T
+
+<Clone>$()FGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.<Clone>$()Ò
+XAuthenticationAttemptResult(GeekOAuth.Abstractions.Security.AuthenticationAttemptResult)îGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.AuthenticationAttemptResult(GeekOAuth.Abstractions.Security.AuthenticationAttemptResult)≥
+yDeconstruct(out Microsoft.AspNetCore.Identity.SignInResult, out GeekOAuth.Abstractions.Models.ApplicationUser?, out bool)µGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.Deconstruct(out Microsoft.AspNetCore.Identity.SignInResult, out GeekOAuth.Abstractions.Models.ApplicationUser?, out bool)h
+EqualityContract.getPGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.EqualityContract.geth
+EqualityContract.setPGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.EqualityContract.setT
+
+Result.getFGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.Result.getV
+Result.initGGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.Result.initP
+User.getDGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.User.getR
+	User.initEGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.User.init|
+PerformedDummyVerification.getZGeekOAuth.Abstractions.Security.AuthenticationAttemptResult.PerformedDummyVerification.get~
+PerformedDummyVerification.init[GeekOAuth.Abstractions.Security.AuthenticationAttemptResult.PerformedDummyVerification.init

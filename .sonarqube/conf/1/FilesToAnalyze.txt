@@ -1,0 +1,5 @@
+﻿/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/DependencyInjection/InfrastructureServiceCollectionExtensions.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NpgsqlConnectionFactory.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/UserRepository.cs

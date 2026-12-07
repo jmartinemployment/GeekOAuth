@@ -1,0 +1,7 @@
+{
+  "language": "C#",
+  "targetFramework": "net10.0",
+  "assemblyName": "GeekOAuth.Server",
+  "projectType": "Product",
+  "projectPath": "/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/GeekOAuth.Server.csproj"
+}

@@ -1,0 +1,7 @@
+{
+  "language": "C#",
+  "targetFramework": "net10.0",
+  "assemblyName": "GeekOAuth.Abstractions",
+  "projectType": "Product",
+  "projectPath": "/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/GeekOAuth.Abstractions.csproj"
+}

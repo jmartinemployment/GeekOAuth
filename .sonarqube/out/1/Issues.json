@@ -1,0 +1,1486 @@
+{
+  "$schema": "http://json.schemastore.org/sarif-1.0.0",
+  "version": "1.0.0",
+  "runs": [
+    {
+      "tool": {
+        "name": "Microsoft (R) Visual C# Compiler",
+        "version": "5.0.0.0",
+        "fileVersion": "5.0.0-2.26217.108 (b16286c2)",
+        "semanticVersion": "5.0.0",
+        "language": "en-US"
+      },
+      "results": [
+        {
+          "ruleId": "S3881",
+          "level": "warning",
+          "message": "Fix this implementation of 'IDisposable' to conform to the dispose pattern.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 14,
+                  "endLine": 8,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 14,
+                  "endLine": 8,
+                  "endColumn": 29
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 240,
+                  "startColumn": 17,
+                  "endLine": 240,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "0": "Provide 'protected' overridable implementation of 'Dispose(bool)' on 'DapperUserStore' or mark the type as 'sealed'.",
+              "1": "'DapperUserStore.Dispose()' should call 'Dispose(true)' and 'GC.SuppressFinalize(this)'."
+            }
+          }
+        },
+        {
+          "ruleId": "S3881",
+          "level": "warning",
+          "message": "Fix this implementation of 'IDisposable' to conform to the dispose pattern.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 14,
+                  "endLine": 5,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 14,
+                  "endLine": 5,
+                  "endColumn": 27
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 17,
+                  "endLine": 17,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "0": "Provide 'protected' overridable implementation of 'Dispose(bool)' on 'NoOpRoleStore' or mark the type as 'sealed'.",
+              "1": "'NoOpRoleStore.Dispose()' should call 'Dispose(true)' and 'GC.SuppressFinalize(this)'."
+            }
+          }
+        },
+        {
+          "ruleId": "S1939",
+          "level": "warning",
+          "message": "'IUserPasswordStore<ApplicationUser>' implements 'IUserStore<ApplicationUser>' so 'IUserStore<ApplicationUser>' can be removed from the inheritance list.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 5,
+                  "endLine": 9,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "redundantIndex": "0"
+            }
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 89,
+                  "endLine": 12,
+                  "endColumn": 91
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 91,
+                  "endLine": 23,
+                  "endColumn": 93
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 82,
+                  "endLine": 9,
+                  "endColumn": 84
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 80,
+                  "endLine": 11,
+                  "endColumn": 82
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 82,
+                  "endLine": 7,
+                  "endColumn": 84
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 77,
+                  "endLine": 10,
+                  "endColumn": 79
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 82,
+                  "endLine": 8,
+                  "endColumn": 84
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 90,
+                  "endLine": 13,
+                  "endColumn": 92
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 105,
+                  "endLine": 14,
+                  "endColumn": 107
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 79,
+                  "endLine": 15,
+                  "endColumn": 81
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 93,
+                  "endLine": 16,
+                  "endColumn": 95
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 91,
+                  "endLine": 32,
+                  "endColumn": 93
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 91,
+                  "endLine": 38,
+                  "endColumn": 93
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 80,
+                  "endLine": 44,
+                  "endColumn": 82
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1816",
+          "level": "note",
+          "message": "Change NoOpRoleStore.Dispose() to call GC.SuppressFinalize(object). This will prevent derived types that introduce a finalizer from needing to re-implement 'IDisposable' to call it.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/NoOpRoleStore.cs",
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 17,
+                  "endLine": 17,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 83,
+                  "endLine": 47,
+                  "endColumn": 85
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 93,
+                  "endLine": 56,
+                  "endColumn": 95
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 92,
+                  "endLine": 50,
+                  "endColumn": 94
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 108,
+                  "endLine": 59,
+                  "endColumn": 110
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 88,
+                  "endLine": 65,
+                  "endColumn": 90
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 102,
+                  "endLine": 68,
+                  "endColumn": 104
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 93,
+                  "endLine": 73,
+                  "endColumn": 95
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 106,
+                  "endLine": 76,
+                  "endColumn": 108
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 94,
+                  "endLine": 87,
+                  "endColumn": 96
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 99,
+                  "endLine": 98,
+                  "endColumn": 101
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 80,
+                  "endLine": 106,
+                  "endColumn": 82
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 118,
+                  "startColumn": 102,
+                  "endLine": 118,
+                  "endColumn": 104
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 115,
+                  "startColumn": 92,
+                  "endLine": 115,
+                  "endColumn": 94
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 124,
+                  "startColumn": 100,
+                  "endLine": 124,
+                  "endColumn": 102
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 86,
+                  "endLine": 109,
+                  "endColumn": 88
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 90,
+                  "endLine": 127,
+                  "endColumn": 92
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 130,
+                  "startColumn": 106,
+                  "endLine": 130,
+                  "endColumn": 108
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 147,
+                  "startColumn": 100,
+                  "endLine": 147,
+                  "endColumn": 102
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 141,
+                  "startColumn": 114,
+                  "endLine": 141,
+                  "endColumn": 116
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 138,
+                  "startColumn": 103,
+                  "endLine": 138,
+                  "endColumn": 105
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 150,
+                  "startColumn": 91,
+                  "endLine": 150,
+                  "endColumn": 93
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 153,
+                  "startColumn": 94,
+                  "endLine": 153,
+                  "endColumn": 96
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 156,
+                  "startColumn": 92,
+                  "endLine": 156,
+                  "endColumn": 94
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 159,
+                  "startColumn": 100,
+                  "endLine": 159,
+                  "endColumn": 102
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 80,
+                  "endLine": 82,
+                  "endColumn": 82
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 167,
+                  "startColumn": 94,
+                  "endLine": 167,
+                  "endColumn": 96
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 170,
+                  "startColumn": 102,
+                  "endLine": 170,
+                  "endColumn": 104
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 178,
+                  "startColumn": 92,
+                  "endLine": 178,
+                  "endColumn": 94
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 184,
+                  "startColumn": 108,
+                  "endLine": 184,
+                  "endColumn": 110
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 187,
+                  "startColumn": 110,
+                  "endLine": 187,
+                  "endColumn": 112
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 181,
+                  "startColumn": 105,
+                  "endLine": 181,
+                  "endColumn": 107
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 195,
+                  "startColumn": 95,
+                  "endLine": 195,
+                  "endColumn": 97
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 198,
+                  "startColumn": 100,
+                  "endLine": 198,
+                  "endColumn": 102
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 190,
+                  "startColumn": 94,
+                  "endLine": 190,
+                  "endColumn": 96
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 201,
+                  "startColumn": 92,
+                  "endLine": 201,
+                  "endColumn": 94
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 204,
+                  "startColumn": 100,
+                  "endLine": 204,
+                  "endColumn": 102
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 212,
+                  "startColumn": 100,
+                  "endLine": 212,
+                  "endColumn": 102
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 207,
+                  "startColumn": 102,
+                  "endLine": 207,
+                  "endColumn": 104
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 226,
+                  "startColumn": 84,
+                  "endLine": 226,
+                  "endColumn": 86
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 215,
+                  "startColumn": 97,
+                  "endLine": 215,
+                  "endColumn": 99
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 220,
+                  "startColumn": 116,
+                  "endLine": 220,
+                  "endColumn": 118
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 231,
+                  "startColumn": 127,
+                  "endLine": 231,
+                  "endColumn": 129
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 223,
+                  "startColumn": 98,
+                  "endLine": 223,
+                  "endColumn": 100
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 234,
+                  "startColumn": 115,
+                  "endLine": 234,
+                  "endColumn": 117
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S927",
+          "level": "warning",
+          "message": "Rename parameter 'ct' to 'cancellationToken' to match the interface declaration.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 237,
+                  "startColumn": 121,
+                  "endLine": 237,
+                  "endColumn": 123
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1816",
+          "level": "note",
+          "message": "Change DapperUserStore.Dispose() to call GC.SuppressFinalize(object). This will prevent derived types that introduce a finalizer from needing to re-implement 'IDisposable' to call it.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Infrastructure/Repositories/DapperUserStore.cs",
+                "region": {
+                  "startLine": 240,
+                  "startColumn": 17,
+                  "endLine": 240,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        }
+      ],
+      "rules": {
+        "CA1816": {
+          "id": "CA1816",
+          "shortDescription": "Dispose methods should call SuppressFinalize",
+          "fullDescription": "A method that is an implementation of Dispose does not call GC.SuppressFinalize; or a method that is not an implementation of Dispose calls GC.SuppressFinalize; or a method calls GC.SuppressFinalize and passes something other than this (Me in Visual Basic).",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1816",
+          "properties": {
+            "category": "Usage",
+            "isEnabledByDefault": true,
+            "tags": [
+              "PortedFromFxCop",
+              "Telemetry",
+              "EnabledRuleInAggressiveMode"
+            ]
+          }
+        },
+        "S1939": {
+          "id": "S1939",
+          "shortDescription": "Inheritance list should not be redundant",
+          "fullDescription": "An inheritance list entry is redundant if:",
+          "defaultLevel": "warning",
+          "properties": {
+            "category": "Minor Code Smell",
+            "isEnabledByDefault": true,
+            "tags": [
+              "C#",
+              "MainSourceScope",
+              "TestSourceScope",
+              "SonarWay"
+            ]
+          }
+        },
+        "S3881": {
+          "id": "S3881",
+          "shortDescription": "\"IDisposable\" should be implemented correctly",
+          "fullDescription": "The IDisposable interface is a mechanism to release unmanaged resources, if not implemented correctly this could result in resource leaks or more severe bugs.",
+          "defaultLevel": "warning",
+          "properties": {
+            "category": "Major Code Smell",
+            "isEnabledByDefault": true,
+            "tags": [
+              "C#",
+              "MainSourceScope",
+              "TestSourceScope",
+              "SonarWay"
+            ]
+          }
+        },
+        "S927": {
+          "id": "S927",
+          "shortDescription": "Parameter names should match base declaration and other partial definitions",
+          "fullDescription": "Parameters are part of the method signature and its identity.",
+          "defaultLevel": "warning",
+          "properties": {
+            "category": "Critical Code Smell",
+            "isEnabledByDefault": true,
+            "tags": [
+              "C#",
+              "MainSourceScope",
+              "TestSourceScope",
+              "SonarWay"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

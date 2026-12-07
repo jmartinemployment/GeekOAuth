@@ -1,0 +1,28 @@
+¶	
+8GeekOAuth.Application.Security.UserAuthenticationServiceobject:GeekOAuth.Abstractions.Security.IUserAuthenticationServiceü
+UserAuthenticationService(GeekOAuth.Abstractions.Repositories.IUserRepository, Microsoft.AspNetCore.Identity.SignInManager<GeekOAuth.Abstractions.Models.ApplicationUser>, Microsoft.AspNetCore.Identity.UserManager<GeekOAuth.Abstractions.Models.ApplicationUser>, Microsoft.AspNetCore.Identity.ILookupNormalizer, GeekOAuth.Application.Security.TimingSafePasswordVerifier)©GeekOAuth.Application.Security.UserAuthenticationService.UserAuthenticationService(GeekOAuth.Abstractions.Repositories.IUserRepository, Microsoft.AspNetCore.Identity.SignInManager<GeekOAuth.Abstractions.Models.ApplicationUser>, Microsoft.AspNetCore.Identity.UserManager<GeekOAuth.Abstractions.Models.ApplicationUser>, Microsoft.AspNetCore.Identity.ILookupNormalizer, GeekOAuth.Application.Security.TimingSafePasswordVerifier)«
+ESignInAsync(string, string, bool, System.Threading.CancellationToken)~GeekOAuth.Application.Security.UserAuthenticationService.SignInAsync(string, string, bool, System.Threading.CancellationToken)2:GeekOAuth.Abstractions.Security.IUserAuthenticationService‚
+*GeekOAuth.Application.Services.AuditLoggerobject,GeekOAuth.Abstractions.Services.IAuditLoggery
+%LoginSuccess(string, string, string?)PGeekOAuth.Application.Services.AuditLogger.LoginSuccess(string, string, string?)Å
+)LoginFailure(string, string, string, int)TGeekOAuth.Application.Services.AuditLogger.LoginFailure(string, string, string, int)o
+ TwoFactorSuccess(string, string)KGeekOAuth.Application.Services.AuditLogger.TwoFactorSuccess(string, string)o
+ TwoFactorFailure(string, string)KGeekOAuth.Application.Services.AuditLogger.TwoFactorFailure(string, string)◊
+TTokenIssued(string, string, string?, System.Collections.Generic.IEnumerable<string>)GeekOAuth.Application.Services.AuditLogger.TokenIssued(string, string, string?, System.Collections.Generic.IEnumerable<string>)i
+TokenRevoked(string, string?)HGeekOAuth.Application.Services.AuditLogger.TokenRevoked(string, string?)_
+ClientRegistered(string)CGeekOAuth.Application.Services.AuditLogger.ClientRegistered(string)I
+AuditLogger()8GeekOAuth.Application.Services.AuditLogger.AuditLogger()2,GeekOAuth.Abstractions.Services.IAuditLoggerö
+/GeekOAuth.Application.Services.AuthEmailServiceobject1GeekOAuth.Abstractions.Services.IAuthEmailServiceô
+rAuthEmailService(Microsoft.Extensions.Configuration.IConfiguration, Microsoft.Extensions.Hosting.IHostEnvironment)¢GeekOAuth.Application.Services.AuthEmailService.AuthEmailService(Microsoft.Extensions.Configuration.IConfiguration, Microsoft.Extensions.Hosting.IHostEnvironment)–
+NSendEmailConfirmationAsync(string, string, System.Threading.CancellationToken)~GeekOAuth.Application.Services.AuthEmailService.SendEmailConfirmationAsync(string, string, System.Threading.CancellationToken)»
+JSendPasswordResetAsync(string, string, System.Threading.CancellationToken)zGeekOAuth.Application.Services.AuthEmailService.SendPasswordResetAsync(string, string, System.Threading.CancellationToken)æ
+ESendAsync(string, string, string, System.Threading.CancellationToken)uGeekOAuth.Application.Services.AuthEmailService.SendAsync(string, string, string, System.Threading.CancellationToken)21GeekOAuth.Abstractions.Services.IAuthEmailService∂
+1GeekOAuth.Application.Services.UserAccountServiceobject3GeekOAuth.Abstractions.Services.IUserAccountService‹
+“UserAccountService(Microsoft.AspNetCore.Identity.UserManager<GeekOAuth.Abstractions.Models.ApplicationUser>, GeekOAuth.Abstractions.Services.IAuthEmailService, Microsoft.Extensions.Configuration.IConfiguration)ÑGeekOAuth.Application.Services.UserAccountService.UserAccountService(Microsoft.AspNetCore.Identity.UserManager<GeekOAuth.Abstractions.Models.ApplicationUser>, GeekOAuth.Abstractions.Services.IAuthEmailService, Microsoft.Extensions.Configuration.IConfiguration)∏
+ARegisterAsync(string, string, System.Threading.CancellationToken)sGeekOAuth.Application.Services.UserAccountService.RegisterAsync(string, string, System.Threading.CancellationToken)¿
+EConfirmEmailAsync(string, string, System.Threading.CancellationToken)wGeekOAuth.Application.Services.UserAccountService.ConfirmEmailAsync(string, string, System.Threading.CancellationToken)¿
+ERequestPasswordResetAsync(string, System.Threading.CancellationToken)wGeekOAuth.Application.Services.UserAccountService.RequestPasswordResetAsync(string, System.Threading.CancellationToken)”
+NResetPasswordAsync(string, string, string, System.Threading.CancellationToken)ÄGeekOAuth.Application.Services.UserAccountService.ResetPasswordAsync(string, string, string, System.Threading.CancellationToken)ò
+1BuildLink(string, string, string, string, string)cGeekOAuth.Application.Services.UserAccountService.BuildLink(string, string, string, string, string)23GeekOAuth.Abstractions.Services.IUserAccountServiceØ
+9GeekOAuth.Application.Security.TimingSafePasswordVerifierobjectÒ
+YTimingSafePasswordVerifier(Microsoft.Extensions.DependencyInjection.IServiceScopeFactory)ìGeekOAuth.Application.Security.TimingSafePasswordVerifier.TimingSafePasswordVerifier(Microsoft.Extensions.DependencyInjection.IServiceScopeFactory)v
+RunDummyVerification(string)VGeekOAuth.Application.Security.TimingSafePasswordVerifier.RunDummyVerification(string)

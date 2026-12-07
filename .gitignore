@@ -63,9 +63,5 @@ GEMINI.md
 .DS_Store
 src/GeekOAuth.Server/logs/
 
-# SonarScanner for .NET working directories (created by `dotnet sonarscanner begin`)
-.sonarqube/
-.sonar/
-
-# Test coverage output consumed by SonarCloud
+# Test coverage output (dotnet test --collect)
 coverage/

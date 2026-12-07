@@ -1,0 +1,16 @@
+﻿/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/AuthServerCollection.cs
+/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/AuthServerIntegrationTests.cs
+/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/DatabaseConnectionTests.cs
+/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/DockerFactAttribute.cs
+/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/GeekOAuthWebApplicationFactory.cs
+/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/Helpers/HtmlFormHelper.cs
+/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/Helpers/PkceHelper.cs
+/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/Helpers/ServerReadiness.cs
+/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/Helpers/TestAuthHelper.cs
+/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/PkceFlowTests.cs
+/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/SolutionBuildTests.cs
+/Users/jeffmartin/.nuget/packages/microsoft.net.test.sdk/17.14.0/build/net8.0/Microsoft.NET.Test.Sdk.Program.cs
+/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/xunit.runner.json
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Server/Data/identity_tables.sql
+/Users/jeffmartin/.nuget/packages/xunit.runner.visualstudio/3.0.2/build/net6.0/xunit.abstractions.dll
+/Users/jeffmartin/.nuget/packages/xunit.runner.visualstudio/3.0.2/build/net6.0/xunit.runner.visualstudio.testadapter.dll

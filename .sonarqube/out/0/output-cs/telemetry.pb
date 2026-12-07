@@ -1,0 +1,1 @@
+mR`/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/GeekOAuth.Abstractions.csprojòCSharp14

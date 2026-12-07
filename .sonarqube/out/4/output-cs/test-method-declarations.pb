@@ -1,0 +1,15 @@
+≈
+^/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/SolutionBuildTests.csGeekOAuth.IntegrationTestsG
+-GeekOAuth.IntegrationTests.SolutionBuildTestsSolution_ProjectsExistØ
+Y/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/PkceFlowTests.csGeekOAuth.IntegrationTests\
+(GeekOAuth.IntegrationTests.PkceFlowTests0AuthorizationCode_WithPkce_ReturnsJwtAccessTokenX
+(GeekOAuth.IntegrationTests.PkceFlowTests,ClientCredentials_GeekApi_ReturnsAccessToken»
+f/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/AuthServerIntegrationTests.csGeekOAuth.IntegrationTestsN
+5GeekOAuth.IntegrationTests.AuthServerIntegrationTestsHealth_ReturnsHealthyf
+5GeekOAuth.IntegrationTests.AuthServerIntegrationTests-OpenIdConfiguration_IncludesAuthorizeEndpointO
+5GeekOAuth.IntegrationTests.AuthServerIntegrationTestsRegisterPage_ReturnsOkL
+5GeekOAuth.IntegrationTests.AuthServerIntegrationTestsLoginPage_ReturnsOkk
+5GeekOAuth.IntegrationTests.AuthServerIntegrationTests2TokenEndpoint_WithoutCredentials_ReturnsBadRequest‘
+c/Users/jeffmartin/development/GeekOAuth/tests/GeekOAuth.IntegrationTests/DatabaseConnectionTests.csGeekOAuth.IntegrationTestse
+2GeekOAuth.IntegrationTests.DatabaseConnectionTests/NormalizeConnectionString_ConvertsPostgresqlUrij
+2GeekOAuth.IntegrationTests.DatabaseConnectionTests4NormalizeConnectionString_PassesThroughKeywordFormat

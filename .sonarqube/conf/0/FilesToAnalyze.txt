@@ -1,0 +1,7 @@
+﻿/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Data/IDbConnectionFactory.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Models/ApplicationUser.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Repositories/IUserRepository.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Security/IUserAuthenticationService.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IAuditLogger.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IAuthEmailService.cs
+/Users/jeffmartin/development/GeekOAuth/src/GeekOAuth.Abstractions/Services/IUserAccountService.cs
