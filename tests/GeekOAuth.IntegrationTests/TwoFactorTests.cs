@@ -20,10 +20,22 @@ public sealed class TwoFactorTests
 {
     private static string KeyOf(byte seed) => Convert.ToBase64String(Enumerable.Range(0, 32).Select(i => (byte)(i + seed)).ToArray());
 
-    private static TwoFactorSecretProtector ProtectorFor(string? key) =>
+    private static TwoFactorSecretProtector ProtectorFor(string? key, string? previous = null) =>
         new(new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?> { [TwoFactorSecretProtector.ConfigurationKey] = key })
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                [TwoFactorSecretProtector.ConfigurationKey] = key,
+                [TwoFactorSecretProtector.PreviousConfigurationKey] = previous,
+            })
             .Build());
+
+    /// <summary>The same value in the format written before key ids: <c>enc:v2:&lt;id&gt;:</c> becomes <c>enc:v1:</c>, <c>h2:&lt;id&gt;:</c> becomes <c>h1:</c>.</summary>
+    private static string WithoutKeyId(string stored)
+    {
+        var prefix = stored.StartsWith("enc:v2:", StringComparison.Ordinal) ? "enc:v2:" : "h2:";
+        var rest = stored[prefix.Length..];
+        return (prefix == "enc:v2:" ? "enc:v1:" : "h1:") + rest[(rest.IndexOf(':') + 1)..];
+    }
 
     private static TwoFactorSecretProtector Protector(byte seed = 1) => ProtectorFor(KeyOf(seed));
 
@@ -88,7 +100,7 @@ public sealed class TwoFactorTests
         var protector = Protector();
         var hash = protector.HashRecoveryCode("abcde-12345");
 
-        Assert.StartsWith("h1:", hash);
+        Assert.StartsWith("h2:", hash);
         Assert.DoesNotContain("abcde", hash);
         Assert.True(protector.IsHashedRecoveryCode(hash));
         Assert.True(protector.MatchesRecoveryCode(hash, "abcde-12345"));
@@ -105,6 +117,55 @@ public sealed class TwoFactorTests
         Assert.False(protector.MatchesRecoveryCode("abcde-12345", "abcde-12346"));
     }
 
+    [Fact]
+    public void Rotation_ReadsValuesUnderThePreviousKey_AndWritesUnderTheNewOne()
+    {
+        var old = Protector(seed: 1);
+        var key = old.ProtectKey("user-1", "ABC");
+        var code = old.HashRecoveryCode("abcde-12345");
+        var rotated = ProtectorFor(KeyOf(2), previous: KeyOf(1));
+
+        Assert.Equal("ABC", rotated.UnprotectKey("user-1", key));
+        Assert.False(rotated.IsUnderCurrentKey(key));
+        Assert.True(rotated.IsUnderCurrentKey(rotated.ProtectKey("user-1", "ABC")));
+        Assert.True(rotated.MatchesRecoveryCode(code, "abcde-12345"));
+        Assert.False(rotated.MatchesRecoveryCode(code, "abcde-12346"));
+        Assert.Contains(rotated.CurrentKeyId, rotated.HashRecoveryCode("abcde-12345"));
+    }
+
+    [Fact]
+    public void AKeyThatIsNeitherConfiguredKey_IsRefusedByName_NotTriedBlindly()
+    {
+        var stored = Protector(seed: 1).ProtectKey("user-1", "ABC");
+        var other = ProtectorFor(KeyOf(2), previous: KeyOf(3));
+
+        var refusal = Assert.ThrowsAny<CryptographicException>(() => other.UnprotectKey("user-1", stored));
+        Assert.Contains("neither", refusal.Message);
+        Assert.False(other.MatchesRecoveryCode(Protector(seed: 1).HashRecoveryCode("abcde-12345"), "abcde-12345"));
+    }
+
+    [Fact]
+    public void ValuesWrittenBeforeKeyIds_AreReadUnderEitherKey()
+    {
+        var old = Protector(seed: 1);
+        var legacyKey = WithoutKeyId(old.ProtectKey("user-1", "ABC"));
+        var legacyCode = WithoutKeyId(old.HashRecoveryCode("abcde-12345"));
+        Assert.StartsWith("enc:v1:", legacyKey);
+        Assert.StartsWith("h1:", legacyCode);
+
+        Assert.Equal("ABC", old.UnprotectKey("user-1", legacyKey));
+        Assert.True(old.MatchesRecoveryCode(legacyCode, "abcde-12345"));
+
+        var rotated = ProtectorFor(KeyOf(2), previous: KeyOf(1));
+        Assert.Equal("ABC", rotated.UnprotectKey("user-1", legacyKey));
+        Assert.True(rotated.MatchesRecoveryCode(legacyCode, "abcde-12345"));
+        Assert.False(rotated.IsUnderCurrentKey(legacyKey));
+    }
+
+    [Fact]
+    public void ThePreviousKey_CannotBeTheCurrentOne() =>
+        Assert.Throws<InvalidOperationException>(() => ProtectorFor(KeyOf(1), previous: KeyOf(1)));
+
     // ── Store ──────────────────────────────────────────────────────────────
 
     private static readonly ApplicationUser User = new() { Id = "user-1" };
@@ -115,7 +176,7 @@ public sealed class TwoFactorTests
         var (store, repo) = NewStore();
         await store.SetAuthenticatorKeyAsync(User, "JBSWY3DPEHPK3PXP", default);
 
-        Assert.StartsWith("enc:v1:", repo.AuthenticatorKey);
+        Assert.StartsWith("enc:v2:", repo.AuthenticatorKey);
         Assert.Equal("JBSWY3DPEHPK3PXP", await store.GetAuthenticatorKeyAsync(User, default));
     }
 
@@ -126,8 +187,33 @@ public sealed class TwoFactorTests
         repo.AuthenticatorKey = "JBSWY3DPEHPK3PXP";
 
         Assert.Equal("JBSWY3DPEHPK3PXP", await store.GetAuthenticatorKeyAsync(User, default));
-        Assert.StartsWith("enc:v1:", repo.AuthenticatorKey);
+        Assert.StartsWith("enc:v2:", repo.AuthenticatorKey);
         Assert.Equal("JBSWY3DPEHPK3PXP", await store.GetAuthenticatorKeyAsync(User, default));
+    }
+
+    [Fact]
+    public async Task Store_ReEncryptsAKeyUnderThePreviousKeyWhenRead()
+    {
+        var repo = DispatchProxy.Create<IUserRepository, FakeRepository>();
+        var fake = (FakeRepository)(object)repo;
+        fake.AuthenticatorKey = Protector(seed: 1).ProtectKey(User.Id, "JBSWY3DPEHPK3PXP");
+        var rotated = ProtectorFor(KeyOf(2), previous: KeyOf(1));
+        var store = new DapperUserStore(repo, rotated);
+
+        Assert.Equal("JBSWY3DPEHPK3PXP", await store.GetAuthenticatorKeyAsync(User, default));
+        Assert.True(rotated.IsUnderCurrentKey(fake.AuthenticatorKey!));
+        Assert.Equal("JBSWY3DPEHPK3PXP", await store.GetAuthenticatorKeyAsync(User, default));
+    }
+
+    [Fact]
+    public async Task Store_FailsClosedOnAKeyItCannotDecrypt_AndLeavesTheRowAlone()
+    {
+        var (store, repo) = NewStore();
+        var unreadable = Protector(seed: 9).ProtectKey(User.Id, "JBSWY3DPEHPK3PXP");
+        repo.AuthenticatorKey = unreadable;
+
+        Assert.Null(await store.GetAuthenticatorKeyAsync(User, default));
+        Assert.Equal(unreadable, repo.AuthenticatorKey);
     }
 
     [Fact]
@@ -135,9 +221,12 @@ public sealed class TwoFactorTests
     {
         var (store, repo) = NewStore();
         await store.SetAuthenticatorKeyAsync(User, "JBSWY3DPEHPK3PXP", default);
-        repo.AuthenticatorKey = repo.AuthenticatorKey![..^3] + "AAA";
+        var corrupted = repo.AuthenticatorKey![..^3] + "AAA";
+        repo.AuthenticatorKey = corrupted;
 
-        await Assert.ThrowsAnyAsync<CryptographicException>(() => store.GetAuthenticatorKeyAsync(User, default));
+        // No key, so no code verifies: the account fails closed instead of throwing a 500, and nothing is rewritten.
+        Assert.Null(await store.GetAuthenticatorKeyAsync(User, default));
+        Assert.Equal(corrupted, repo.AuthenticatorKey);
     }
 
     [Fact]
@@ -146,7 +235,7 @@ public sealed class TwoFactorTests
         var (store, repo) = NewStore();
         await store.ReplaceCodesAsync(User, ["aaaaa-11111", "bbbbb-22222"], default);
 
-        Assert.All(repo.RecoveryCodes, entry => Assert.StartsWith("h1:", entry));
+        Assert.All(repo.RecoveryCodes, entry => Assert.StartsWith("h2:", entry));
         Assert.DoesNotContain("aaaaa", string.Join(';', repo.RecoveryCodes));
         Assert.Equal(2, await store.CountCodesAsync(User, default));
     }
@@ -185,7 +274,7 @@ public sealed class TwoFactorTests
         Assert.True(await store.RedeemCodeAsync(User, "bbbbb-22222", default));
 
         Assert.Equal(2, repo.RecoveryCodes.Count);
-        Assert.All(repo.RecoveryCodes, entry => Assert.StartsWith("h1:", entry));
+        Assert.All(repo.RecoveryCodes, entry => Assert.StartsWith("h2:", entry));
         Assert.True(await store.RedeemCodeAsync(User, "aaaaa-11111", default));
         Assert.True(await store.RedeemCodeAsync(User, "ccccc-33333", default));
     }
@@ -263,6 +352,10 @@ public sealed class TwoFactorTests
                     case nameof(IUserRepository.SetAuthenticatorKeyAsync):
                         AuthenticatorKey = (string?)args![1];
                         return Task.CompletedTask;
+                    case nameof(IUserRepository.TryReplaceAuthenticatorKeyAsync):
+                        var keyUnchanged = AuthenticatorKey == (string?)args![1];
+                        if (keyUnchanged) AuthenticatorKey = (string?)args[2];
+                        return Task.FromResult(keyUnchanged);
                     case nameof(IUserRepository.GetRecoveryCodesAsync):
                         return Task.FromResult<IEnumerable<string>>(RecoveryCodes.ToList());
                     case nameof(IUserRepository.ReplaceRecoveryCodesAsync):

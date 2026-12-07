@@ -215,6 +215,18 @@ public class UserRepository(IDbConnectionFactory connectionFactory) : IUserRepos
             new { UserId = userId, Key = key });
     }
 
+    public async Task<bool> TryReplaceAuthenticatorKeyAsync(string userId, string expected, string replacement)
+    {
+        using var db = Connect();
+        var updated = await db.ExecuteAsync(@"
+            UPDATE asp_net_user_tokens
+            SET value = @Replacement
+            WHERE user_id = @UserId AND login_provider = '[AspNetUserStore]' AND name = 'AuthenticatorKey'
+              AND value = @Expected",
+            new { UserId = userId, Expected = expected, Replacement = replacement });
+        return updated == 1;
+    }
+
     public async Task<IList<string>> GetRolesAsync(string userId)
     {
         using var db = Connect();

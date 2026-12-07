@@ -1,12 +1,15 @@
 using System.Security.Claims;
+using System.Security.Cryptography;
 using GeekOAuth.Abstractions.Models;
 using GeekOAuth.Abstractions.Repositories;
 using GeekOAuth.Abstractions.Security;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GeekOAuth.Infrastructure.Repositories;
 
-public class DapperUserStore(IUserRepository repo, ITwoFactorSecretProtector protector) :
+public class DapperUserStore(IUserRepository repo, ITwoFactorSecretProtector protector, ILogger<DapperUserStore>? logger = null) :
     IUserStore<ApplicationUser>,
     IUserPasswordStore<ApplicationUser>,
     IUserSecurityStampStore<ApplicationUser>,
@@ -218,12 +221,36 @@ public class DapperUserStore(IUserRepository repo, ITwoFactorSecretProtector pro
         var stored = await repo.GetAuthenticatorKeyAsync(user.Id);
         if (string.IsNullOrEmpty(stored)) return stored;
 
-        // A value that fails to decrypt (tampered, another user's, wrong key) throws; it is never read as plaintext.
-        if (protector.IsProtectedKey(stored)) return protector.UnprotectKey(user.Id, stored);
+        string key;
+        if (protector.IsProtectedKey(stored))
+        {
+            try
+            {
+                key = protector.UnprotectKey(user.Id, stored);
+            }
+            catch (CryptographicException ex)
+            {
+                // Tampered, another user's, or written with a key that is no longer configured. It is never read as plaintext, and
+                // with no key no code verifies, so the account fails closed: sign-in says the code is wrong instead of failing with
+                // a 500. The log says why, so the person can be helped.
+                (logger ?? NullLogger<DapperUserStore>.Instance).LogError(
+                    "The authenticator key of user {UserId} cannot be decrypted with the configured two-factor keys: {Reason}",
+                    user.Id, ex.Message);
+                return null;
+            }
 
-        // A row written before encryption existed carries no prefix: encrypt it in place on first read.
-        await repo.SetAuthenticatorKeyAsync(user.Id, protector.ProtectKey(user.Id, stored));
-        return stored;
+            if (protector.IsUnderCurrentKey(stored)) return key;
+        }
+        else
+        {
+            // A row written before encryption existed carries no prefix.
+            key = stored;
+        }
+
+        // Re-encrypted under the configured key, only if the row is unchanged: a key removed or replaced meanwhile (two-factor
+        // turned off at the same moment) is never written back.
+        await repo.TryReplaceAuthenticatorKeyAsync(user.Id, stored, protector.ProtectKey(user.Id, key));
+        return key;
     }
 
     // ── IUserTwoFactorRecoveryCodeStore ───────────────────────────────────────

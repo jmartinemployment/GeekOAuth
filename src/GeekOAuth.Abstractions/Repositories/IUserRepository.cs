@@ -35,6 +35,9 @@ public interface IUserRepository
     Task<string?> GetAuthenticatorKeyAsync(string userId);
     Task SetAuthenticatorKeyAsync(string userId, string? key);
 
+    /// <summary>Replaces the stored authenticator key only if it is still <paramref name="expected"/>; false when it changed meanwhile.</summary>
+    Task<bool> TryReplaceAuthenticatorKeyAsync(string userId, string expected, string replacement);
+
     Task<IList<string>> GetRolesAsync(string userId);
     Task AddToRoleAsync(string userId, string normalizedRoleName);
     Task RemoveFromRoleAsync(string userId, string normalizedRoleName);

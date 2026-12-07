@@ -36,7 +36,7 @@ Set **Root Directory** to repo root. **Start command:**
 dotnet run --project src/GeekOAuth.Server --configuration Release
 ```
 
-Required variables: `DATABASE_URL`, `ISSUER_URL`, `SIGNING_CERT_BASE64`, `CORS_ORIGINS`, `CLIENT_SECRET_GEEKAPI`, `CLIENT_SECRET_GEEKWEBSITE`, `DATA_PROTECTION_PURPOSE`, `TWO_FACTOR_ENCRYPTION_KEY` (32 random bytes, base64: `openssl rand -base64 32`; the app will not start without it, and changing it invalidates every enrolled authenticator and recovery code).
+Required variables: `DATABASE_URL`, `ISSUER_URL`, `SIGNING_CERT_BASE64`, `CORS_ORIGINS`, `CLIENT_SECRET_GEEKAPI`, `CLIENT_SECRET_GEEKWEBSITE`, `DATA_PROTECTION_PURPOSE`, `TWO_FACTOR_ENCRYPTION_KEY` (32 random bytes, base64: `openssl rand -base64 32`; the app will not start without it, and to change it, move the old value to `TWO_FACTOR_ENCRYPTION_KEY_PREVIOUS` first, so enrolled authenticators and recovery codes keep working; a stored value under neither key fails closed: no code verifies for that account, and the log names the account).
 
 Optional Twilio (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`, `TWILIO_ALERT_SENDER`; all four or none): lets users confirm a phone number and get text alerts for password changes, 2FA turned off, recovery-code use and phone changes. The phone is never a sign-in or recovery factor. With none set the phone pages say they are unavailable.
 

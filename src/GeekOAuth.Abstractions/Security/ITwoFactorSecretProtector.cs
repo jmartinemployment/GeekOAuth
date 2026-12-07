@@ -9,6 +9,9 @@ public interface ITwoFactorSecretProtector
     /// <summary>True when <paramref name="stored"/> carries the encryption prefix; anything else is a legacy plaintext key.</summary>
     bool IsProtectedKey(string stored);
 
+    /// <summary>True when <paramref name="stored"/> was encrypted with the configured key; anything else is re-encrypted when read.</summary>
+    bool IsUnderCurrentKey(string stored);
+
     /// <summary>Encrypts <paramref name="key"/>, binding the ciphertext to <paramref name="userId"/> so it cannot be moved to another account.</summary>
     string ProtectKey(string userId, string key);
 
