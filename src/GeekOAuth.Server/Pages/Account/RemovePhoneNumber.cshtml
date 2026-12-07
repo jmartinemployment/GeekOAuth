@@ -1,0 +1,33 @@
+@page
+@model GeekOAuth.Pages.Account.RemovePhoneNumberModel
+@{
+    ViewData["Title"] = "Remove phone number";
+}
+
+<div class="auth-card">
+    <h1 class="auth-title">Remove phone number</h1>
+    <p class="auth-hint" id="remove-hint">Remove <span class="auth-mono">@Model.MaskedNumber</span> from your account. You will stop getting security alerts by text.</p>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="auth-error" role="alert">@Model.ErrorMessage</div>
+    }
+
+    <form method="post">
+        <div class="auth-field">
+            <label asp-for="Input.Password">Password</label>
+            <input asp-for="Input.Password" type="password" autocomplete="current-password" aria-describedby="remove-hint password-validation" autofocus />
+            <span asp-validation-for="Input.Password" id="password-validation" class="auth-validation"></span>
+        </div>
+        @if (Model.RequiresCode)
+        {
+            <div class="auth-field">
+                <label asp-for="Input.Code">Authenticator or recovery code</label>
+                <input asp-for="Input.Code" type="text" autocomplete="one-time-code" aria-describedby="code-validation" />
+                <span asp-validation-for="Input.Code" id="code-validation" class="auth-validation"></span>
+            </div>
+        }
+        <button type="submit" class="auth-button">Remove number</button>
+    </form>
+    <p class="auth-footer"><a href="/Account/PhoneNumber">Cancel</a></p>
+</div>

@@ -38,6 +38,8 @@ dotnet run --project src/GeekOAuth.Server --configuration Release
 
 Required variables: `DATABASE_URL`, `ISSUER_URL`, `SIGNING_CERT_BASE64`, `CORS_ORIGINS`, `CLIENT_SECRET_GEEKAPI`, `CLIENT_SECRET_GEEKWEBSITE`, `DATA_PROTECTION_PURPOSE`, `TWO_FACTOR_ENCRYPTION_KEY` (32 random bytes, base64: `openssl rand -base64 32`; the app will not start without it, and changing it invalidates every enrolled authenticator and recovery code).
 
+Optional Twilio (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`, `TWILIO_ALERT_SENDER`; all four or none): lets users confirm a phone number and get text alerts for password changes, 2FA turned off, recovery-code use and phone changes. The phone is never a sign-in or recovery factor. With none set the phone pages say they are unavailable.
+
 Optional SMTP: `SMTP_HOST`, `SMTP_SUBMISSION_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`. Without `SMTP_HOST` outside Development, new accounts are auto-confirmed and password reset is refused with an error (links are never written to the logs). In Development the links are logged instead of mailed.
 
 After first deploy:

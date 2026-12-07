@@ -1,0 +1,25 @@
+@page
+@model GeekOAuth.Pages.Account.ConfirmPhoneNumberModel
+@{
+    ViewData["Title"] = "Confirm phone number";
+}
+
+<div class="auth-card">
+    <h1 class="auth-title">Confirm phone number</h1>
+    <p class="auth-hint" id="confirm-hint">We texted a code to <span class="auth-mono">@Model.MaskedPendingNumber</span>.</p>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="auth-error" role="alert">@Model.ErrorMessage</div>
+    }
+
+    <form method="post">
+        <div class="auth-field">
+            <label asp-for="Input.Code">Code from the text</label>
+            <input asp-for="Input.Code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="confirm-hint code-validation" autofocus />
+            <span asp-validation-for="Input.Code" id="code-validation" class="auth-validation"></span>
+        </div>
+        <button type="submit" class="auth-button">Confirm</button>
+    </form>
+    <p class="auth-footer"><a href="/Account/PhoneNumber">Use a different number or request a new code</a></p>
+</div>

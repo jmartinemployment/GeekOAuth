@@ -1,0 +1,55 @@
+@page
+@model GeekOAuth.Pages.Account.PhoneNumberModel
+@{
+    ViewData["Title"] = "Phone number";
+}
+
+<div class="auth-card">
+    <h1 class="auth-title">Phone number</h1>
+
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="auth-success" role="status">@Model.StatusMessage</div>
+    }
+
+    @if (Model.MaskedCurrentNumber is not null)
+    {
+        <p class="auth-hint">Confirmed number: <span class="auth-mono">@Model.MaskedCurrentNumber</span></p>
+    }
+    <p class="auth-hint" id="phone-hint">We text this number when your password changes, two-factor authentication is turned off, or a recovery code is used. It is not a way to sign in or to recover your account.</p>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="auth-error" role="alert">@Model.ErrorMessage</div>
+    }
+
+    @if (Model.Available)
+    {
+        <form method="post">
+            <div class="auth-field">
+                <label asp-for="Input.Phone">@(Model.MaskedCurrentNumber is null ? "Phone number" : "New phone number")</label>
+                <input asp-for="Input.Phone" type="tel" autocomplete="tel" placeholder="+1 555 010 9999" aria-describedby="phone-hint phone-validation" autofocus />
+                <span asp-validation-for="Input.Phone" id="phone-validation" class="auth-validation"></span>
+            </div>
+            <div class="auth-field">
+                <label asp-for="Input.Password">Password</label>
+                <input asp-for="Input.Password" type="password" autocomplete="current-password" aria-describedby="password-validation" />
+                <span asp-validation-for="Input.Password" id="password-validation" class="auth-validation"></span>
+            </div>
+            @if (Model.RequiresCode)
+            {
+                <div class="auth-field">
+                    <label asp-for="Input.Code">Authenticator or recovery code</label>
+                    <input asp-for="Input.Code" type="text" autocomplete="one-time-code" aria-describedby="code-validation" />
+                    <span asp-validation-for="Input.Code" id="code-validation" class="auth-validation"></span>
+                </div>
+            }
+            <button type="submit" class="auth-button">Text me a code</button>
+        </form>
+        @if (Model.MaskedCurrentNumber is not null)
+        {
+            <p class="auth-footer"><a href="/Account/RemovePhoneNumber">Remove this number</a></p>
+        }
+    }
+    <p class="auth-footer"><a href="/Account/TwoFactorSettings">Back</a></p>
+</div>

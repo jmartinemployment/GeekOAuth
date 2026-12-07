@@ -15,6 +15,8 @@ public static class ApplicationServiceCollectionExtensions
         services.AddScoped<IUserAccountService, UserAccountService>();
         services.AddSingleton<IAuthEmailService, AuthEmailService>();
         services.AddSingleton<IAuditLogger, AuditLogger>();
+        services.AddScoped<ISecurityAlertService, SecurityAlertService>();
+        services.AddSingleton(new PhoneVerificationThrottle(TimeProvider.System));
 
         return services;
     }

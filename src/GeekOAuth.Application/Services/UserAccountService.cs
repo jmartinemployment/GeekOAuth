@@ -12,6 +12,7 @@ namespace GeekOAuth.Application.Services;
 public sealed class UserAccountService(
     UserManager<ApplicationUser> userManager,
     IAuthEmailService emailService,
+    ISecurityAlertService securityAlerts,
     IConfiguration config) : IUserAccountService
 {
     public async Task<AccountOperationResult> RegisterAsync(string email, string password, string? returnUrl = null, CancellationToken cancellationToken = default)
@@ -106,9 +107,11 @@ public sealed class UserAccountService(
         }
 
         var result = await userManager.ResetPasswordAsync(user, code, newPassword);
-        return result.Succeeded
-            ? new AccountOperationResult(true, UserId: user.Id)
-            : new AccountOperationResult(false, string.Join("; ", result.Errors.Select(e => e.Description)));
+        if (!result.Succeeded)
+            return new AccountOperationResult(false, string.Join("; ", result.Errors.Select(e => e.Description)));
+
+        await securityAlerts.NotifyAsync(user, SecurityAlertKind.PasswordChanged, cancellationToken);
+        return new AccountOperationResult(true, UserId: user.Id);
     }
 
     private string BuildLink(string page, string idParam, string idValue, string codeParam, string codeValue, string? returnUrl = null)

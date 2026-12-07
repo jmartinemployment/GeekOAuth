@@ -13,6 +13,8 @@ namespace GeekOAuth.Pages.Account;
 [EnableRateLimiting("login-page")]
 public class DisableAuthenticatorModel(
     UserManager<ApplicationUser> userManager,
+    StrongConfirmation confirmation,
+    ISecurityAlertService alerts,
     IAuditLogger audit) : PageModel
 {
     // Where Identity keeps the authenticator key; see DapperUserStore.
@@ -39,25 +41,16 @@ public class DisableAuthenticatorModel(
 
         if (!ModelState.IsValid) return Page();
 
-        if (await userManager.IsLockedOutAsync(user))
+        switch (await confirmation.ConfirmAsync(user, Input.Password, Input.Code))
         {
-            ErrorMessage = "Account locked. Try again later.";
-            return Page();
+            case StrongConfirmationResult.LockedOut:
+                ErrorMessage = "Account locked. Try again later.";
+                return Page();
+            case StrongConfirmationResult.Rejected:
+                ErrorMessage = "Invalid password or code.";
+                return Page();
         }
 
-        // The code is only checked once the password is right, so a wrong password never spends a recovery code.
-        var confirmed = await userManager.CheckPasswordAsync(user, Input.Password)
-                        && await CodeIsValidAsync(user, Input.Code);
-
-        if (!confirmed)
-        {
-            // Counts toward the same lockout as a failed sign-in: a hijacked session must not become a guessing oracle.
-            await userManager.AccessFailedAsync(user);
-            ErrorMessage = "Invalid password or code.";
-            return Page();
-        }
-
-        await userManager.ResetAccessFailedCountAsync(user);
         await userManager.SetTwoFactorEnabledAsync(user, false);
         await userManager.RemoveAuthenticationTokenAsync(user, AuthenticatorKeyProvider, AuthenticatorKeyName);
         await userManager.GenerateNewTwoFactorRecoveryCodesAsync(user, 0);
@@ -65,17 +58,9 @@ public class DisableAuthenticatorModel(
         await userManager.UpdateSecurityStampAsync(user);
 
         audit.TwoFactorDisabled(user.Id, HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown");
+        await alerts.NotifyAsync(user, SecurityAlertKind.TwoFactorDisabled);
         TempData[TwoFactorSettingsModel.StatusTempDataKey] = "Two-factor authentication is now off.";
         return RedirectToPage("TwoFactorSettings");
-    }
-
-    private async Task<bool> CodeIsValidAsync(ApplicationUser user, string rawCode)
-    {
-        var code = TwoFactorCode.Parse(rawCode);
-        if (code.IsAuthenticatorCode)
-            return await userManager.VerifyTwoFactorTokenAsync(user, TokenOptions.DefaultAuthenticatorProvider, code.Digits);
-
-        return (await userManager.RedeemTwoFactorRecoveryCodeAsync(user, code.Spaceless)).Succeeded;
     }
 
     public class InputModel

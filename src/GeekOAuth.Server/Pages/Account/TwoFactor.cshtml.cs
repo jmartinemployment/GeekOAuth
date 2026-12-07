@@ -11,6 +11,7 @@ namespace GeekOAuth.Pages.Account;
 [EnableRateLimiting("login-page")]
 public class TwoFactorModel(
     SignInManager<ApplicationUser> signInManager,
+    ISecurityAlertService alerts,
     IAuditLogger audit) : PageModel
 {
     [BindProperty] public InputModel Input { get; set; } = new();
@@ -48,6 +49,8 @@ public class TwoFactorModel(
         if (result.Succeeded)
         {
             audit.TwoFactorSuccess(user.Id, ip);
+            if (!code.IsAuthenticatorCode)
+                await alerts.NotifyAsync(user, SecurityAlertKind.RecoveryCodeUsed);
             return LocalRedirect(ReturnUrl ?? Url.Content("~/"));
         }
 

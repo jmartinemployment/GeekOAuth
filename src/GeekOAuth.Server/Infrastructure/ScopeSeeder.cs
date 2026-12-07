@@ -16,6 +16,7 @@ public class ScopeSeeder(
             new OpenIddictScopeDescriptor { Name = "openid",          DisplayName = "OpenID" },
             new OpenIddictScopeDescriptor { Name = "profile",         DisplayName = "Profile" },
             new OpenIddictScopeDescriptor { Name = "email",           DisplayName = "Email address" },
+            new OpenIddictScopeDescriptor { Name = "phone",           DisplayName = "Phone number" },
             new OpenIddictScopeDescriptor { Name = "offline_access",  DisplayName = "Offline access (refresh tokens)" },
             new OpenIddictScopeDescriptor { Name = "roles",           DisplayName = "Roles" },
             new OpenIddictScopeDescriptor { Name = "internal.api",    DisplayName = "Platform internal API" },

@@ -1,6 +1,8 @@
 using GeekOAuth.Abstractions.Security;
 using GeekOAuth.Application.DependencyInjection;
 using GeekOAuth.Infrastructure.DependencyInjection;
+using GeekOAuth.Infrastructure.Sms;
+using GeekOAuth.Pages.Account;
 using GeekOAuth.Server.Data;
 using GeekOAuth.Server.Extensions;
 using GeekOAuth.Server.Infrastructure;
@@ -37,6 +39,7 @@ try
 
     builder.Services.AddGeekOAuthInfrastructure(dataSource);
     builder.Services.AddGeekOAuthApplication();
+    builder.Services.AddScoped<StrongConfirmation>();
     builder.Services.AddGeekIdentity(builder.Environment);
     builder.Services.AddGeekOpenIddict(builder.Configuration, builder.Environment);
 
@@ -108,6 +111,10 @@ try
     // Resolve at boot so a missing or malformed TWO_FACTOR_ENCRYPTION_KEY stops the host here,
     // not on the first user who touches two-factor.
     _ = app.Services.GetRequiredService<ITwoFactorSecretProtector>();
+
+    // Same for Twilio: all four values or none. None leaves the phone feature off, and the phone pages say so.
+    var twilio = app.Services.GetRequiredService<TwilioSettings>();
+    Log.Information("Phone verification and SMS alerts are {State}", twilio.IsConfigured ? "enabled" : "disabled (Twilio is not configured)");
 
     using (var scope = app.Services.CreateScope())
     {

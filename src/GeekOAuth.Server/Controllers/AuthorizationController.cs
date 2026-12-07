@@ -205,6 +205,13 @@ public class AuthorizationController(
             [Claims.Name] = await userManager.GetUserNameAsync(user),
         };
 
+        // OIDC "phone" scope. phone_number_verified is only ever true for a number confirmed by a texted code.
+        if (claimsPrincipal.HasScope(Scopes.Phone) && !string.IsNullOrEmpty(user.PhoneNumber))
+        {
+            claims[Claims.PhoneNumber] = user.PhoneNumber;
+            claims[Claims.PhoneNumberVerified] = user.PhoneNumberConfirmed;
+        }
+
         if (!string.IsNullOrEmpty(user.DisplayName))
             claims["display_name"] = user.DisplayName;
 
