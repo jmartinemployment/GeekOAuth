@@ -12,7 +12,8 @@ internal sealed class InMemoryUsers :
     IUserAuthenticatorKeyStore<ApplicationUser>,
     IUserTwoFactorRecoveryCodeStore<ApplicationUser>,
     IUserLockoutStore<ApplicationUser>,
-    IUserAuthenticationTokenStore<ApplicationUser>
+    IUserAuthenticationTokenStore<ApplicationUser>,
+    IUserPhoneNumberStore<ApplicationUser>
 {
     private readonly List<ApplicationUser> _users = [];
     private readonly Dictionary<string, string?> _keys = [];
@@ -82,6 +83,11 @@ internal sealed class InMemoryUsers :
         Task.FromResult(IsAuthenticatorKey(loginProvider, name) ? _keys.GetValueOrDefault(user.Id) : _tokens.GetValueOrDefault((user.Id, loginProvider, name)));
 
     private static bool IsAuthenticatorKey(string loginProvider, string name) => loginProvider == "[AspNetUserStore]" && name == "AuthenticatorKey";
+
+    public Task SetPhoneNumberAsync(ApplicationUser user, string? phoneNumber, CancellationToken ct) { user.PhoneNumber = phoneNumber; return Task.CompletedTask; }
+    public Task<string?> GetPhoneNumberAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(user.PhoneNumber);
+    public Task<bool> GetPhoneNumberConfirmedAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(user.PhoneNumberConfirmed);
+    public Task SetPhoneNumberConfirmedAsync(ApplicationUser user, bool confirmed, CancellationToken ct) { user.PhoneNumberConfirmed = confirmed; return Task.CompletedTask; }
 
     public void Dispose() { }
 

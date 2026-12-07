@@ -14,6 +14,7 @@ public class DapperUserStore(IUserRepository repo, ITwoFactorSecretProtector pro
     IUserPasswordStore<ApplicationUser>,
     IUserSecurityStampStore<ApplicationUser>,
     IUserEmailStore<ApplicationUser>,
+    IUserPhoneNumberStore<ApplicationUser>,
     IUserLockoutStore<ApplicationUser>,
     IUserTwoFactorStore<ApplicationUser>,
     IUserClaimStore<ApplicationUser>,
@@ -210,6 +211,27 @@ public class DapperUserStore(IUserRepository repo, ITwoFactorSecretProtector pro
 
     public async Task<IList<ApplicationUser>> GetUsersInRoleAsync(string roleName, CancellationToken ct) =>
         await repo.GetUsersInRoleAsync(roleName);
+
+    // ── IUserPhoneNumberStore ─────────────────────────────────────────────────
+    // Identity asks every two-factor provider whether it applies at each password sign-in of an account with two-factor on,
+    // and the phone provider reads the phone number through this store. Without it every such sign-in threw (7 Dec 2026).
+    // The values are the user row's own columns, loaded with the user and written by UpdateAsync.
+
+    public Task SetPhoneNumberAsync(ApplicationUser user, string? phoneNumber, CancellationToken ct)
+    {
+        user.PhoneNumber = phoneNumber;
+        return Task.CompletedTask;
+    }
+
+    public Task<string?> GetPhoneNumberAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(user.PhoneNumber);
+
+    public Task<bool> GetPhoneNumberConfirmedAsync(ApplicationUser user, CancellationToken ct) => Task.FromResult(user.PhoneNumberConfirmed);
+
+    public Task SetPhoneNumberConfirmedAsync(ApplicationUser user, bool confirmed, CancellationToken ct)
+    {
+        user.PhoneNumberConfirmed = confirmed;
+        return Task.CompletedTask;
+    }
 
     // ── IUserAuthenticatorKeyStore ────────────────────────────────────────────
 
