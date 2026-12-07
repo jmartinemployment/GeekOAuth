@@ -26,7 +26,10 @@
 
         <div class="auth-field">
             <label asp-for="Input.Password">Password</label>
-            <input asp-for="Input.Password" type="password" autocomplete="current-password" aria-describedby="password-validation" />
+            <div class="auth-password">
+                <input asp-for="Input.Password" type="password" autocomplete="current-password" aria-describedby="password-validation" />
+                <partial name="_PasswordToggle" model="@("Input_Password")" />
+            </div>
             <span asp-validation-for="Input.Password" id="password-validation" class="auth-validation"></span>
         </div>
 
