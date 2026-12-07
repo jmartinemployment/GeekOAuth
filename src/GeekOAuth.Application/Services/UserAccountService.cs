@@ -25,8 +25,6 @@ public sealed class UserAccountService(
             TwoFactorEnabled = true,
             FirstName = profile?.FirstName.Trim(),
             LastName = profile?.LastName.Trim(),
-            Company = string.IsNullOrWhiteSpace(profile?.Company) ? null : profile.Company.Trim(),
-            PhoneNumber = profile?.PhoneE164,
             DisplayName = profile is null ? null : $"{profile.FirstName.Trim()} {profile.LastName.Trim()}",
             EmailConfirmed = false,
         };

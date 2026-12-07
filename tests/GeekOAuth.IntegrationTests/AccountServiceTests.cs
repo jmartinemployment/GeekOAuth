@@ -12,16 +12,15 @@ public sealed class AccountServiceTests
     private const string Authorize = "/connect/authorize?client_id=geek-social&state=abc";
 
     [Fact]
-    public async Task Registering_stores_the_name_company_and_phone_and_turns_two_factor_on()
+    public async Task Registering_stores_the_name_and_turns_two_factor_on()
     {
         var accounts = new TestAccounts();
 
-        await accounts.Service.RegisterAsync("person@test.local", TestAccounts.Password, null, new("  Jane ", "Doe", "+15550109999", "  "));
+        await accounts.Service.RegisterAsync("person@test.local", TestAccounts.Password, null, new("  Jane ", "Doe"));
 
         var user = (await accounts.Users.FindByEmailAsync("person@test.local"))!;
-        Assert.Equal(("Jane", "Doe", "Jane Doe", "+15550109999"), (user.FirstName, user.LastName, user.DisplayName, user.PhoneNumber));
-        Assert.Null(user.Company);
-        Assert.False(user.PhoneNumberConfirmed);
+        Assert.Equal(("Jane", "Doe", "Jane Doe"), (user.FirstName, user.LastName, user.DisplayName));
+        Assert.Null(user.PhoneNumber);
         Assert.True(user.TwoFactorEnabled);
     }
 

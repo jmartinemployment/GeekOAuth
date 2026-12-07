@@ -47,20 +47,10 @@
                 <span asp-validation-for="Input.Email" id="email-validation" class="auth-validation"></span>
             </div>
             <div class="auth-field">
-                <label asp-for="Input.Phone">Telephone</label>
-                <input asp-for="Input.Phone" type="tel" autocomplete="tel" placeholder="555 010 9999" aria-describedby="phone-validation" />
-                <span asp-validation-for="Input.Phone" id="phone-validation" class="auth-validation"></span>
-            </div>
-            <div class="auth-field">
-                <label asp-for="Input.Company">Company <span class="auth-optional">(optional)</span></label>
-                <input asp-for="Input.Company" type="text" autocomplete="organization" aria-describedby="company-validation" />
-                <span asp-validation-for="Input.Company" id="company-validation" class="auth-validation"></span>
-            </div>
-            <div class="auth-field">
                 <label asp-for="Input.Password">Password</label>
                 <div class="auth-password">
                     <input asp-for="Input.Password" type="password" autocomplete="new-password" aria-describedby="password-validation" />
-                    <button type="button" class="auth-show-password" data-toggle-password="Input_Password" aria-controls="Input_Password" aria-pressed="false" aria-label="Show password">Show</button>
+                    <partial name="_PasswordToggle" model="@("Input_Password")" />
                 </div>
                 <span asp-validation-for="Input.Password" id="password-validation" class="auth-validation"></span>
             </div>
@@ -68,7 +58,7 @@
                 <label asp-for="Input.ConfirmPassword">Confirm password</label>
                 <div class="auth-password">
                     <input asp-for="Input.ConfirmPassword" type="password" autocomplete="new-password" aria-describedby="confirm-password-validation" />
-                    <button type="button" class="auth-show-password" data-toggle-password="Input_ConfirmPassword" aria-controls="Input_ConfirmPassword" aria-pressed="false" aria-label="Show password">Show</button>
+                    <partial name="_PasswordToggle" model="@("Input_ConfirmPassword")" />
                 </div>
                 <span asp-validation-for="Input.ConfirmPassword" id="confirm-password-validation" class="auth-validation"></span>
             </div>

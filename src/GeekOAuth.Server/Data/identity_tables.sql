@@ -19,8 +19,7 @@ CREATE TABLE IF NOT EXISTS asp_net_users (
     display_name          TEXT,
     tenant                TEXT,
     first_name            TEXT,
-    last_name             TEXT,
-    company               TEXT
+    last_name             TEXT
 );
 
 CREATE TABLE IF NOT EXISTS asp_net_roles (
@@ -66,10 +65,9 @@ CREATE TABLE IF NOT EXISTS asp_net_user_tokens (
     PRIMARY KEY (user_id, login_provider, name)
 );
 
--- Added 7 Dec 2026 with the sign-up form's name and company; GeekOAuth also adds them at start (EnsureProfileColumnsAsync).
+-- Added 7 Dec 2026 with the sign-up form's names; GeekOAuth also adds them at start (EnsureProfileColumnsAsync).
 ALTER TABLE asp_net_users ADD COLUMN IF NOT EXISTS first_name TEXT;
 ALTER TABLE asp_net_users ADD COLUMN IF NOT EXISTS last_name  TEXT;
-ALTER TABLE asp_net_users ADD COLUMN IF NOT EXISTS company    TEXT;
 
 CREATE INDEX IF NOT EXISTS idx_asp_net_users_normalized_email ON asp_net_users(normalized_email);
 CREATE INDEX IF NOT EXISTS idx_asp_net_user_claims_user_id ON asp_net_user_claims(user_id);

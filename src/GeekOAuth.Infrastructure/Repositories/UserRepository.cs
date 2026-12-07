@@ -41,13 +41,13 @@ public class UserRepository(IDbConnectionFactory connectionFactory) : IUserRepos
                 email_confirmed, password_hash, security_stamp, concurrency_stamp,
                 phone_number, phone_number_confirmed, two_factor_enabled,
                 lockout_end, lockout_enabled, access_failed_count,
-                display_name, tenant, first_name, last_name, company
+                display_name, tenant, first_name, last_name
             ) VALUES (
                 @Id, @UserName, @NormalizedUserName, @Email, @NormalizedEmail,
                 @EmailConfirmed, @PasswordHash, @SecurityStamp, @ConcurrencyStamp,
                 @PhoneNumber, @PhoneNumberConfirmed, @TwoFactorEnabled,
                 @LockoutEnd, @LockoutEnabled, @AccessFailedCount,
-                @DisplayName, @Tenant, @FirstName, @LastName, @Company
+                @DisplayName, @Tenant, @FirstName, @LastName
             )", user);
     }
 
@@ -73,8 +73,7 @@ public class UserRepository(IDbConnectionFactory connectionFactory) : IUserRepos
                 display_name = @DisplayName,
                 tenant = @Tenant,
                 first_name = @FirstName,
-                last_name = @LastName,
-                company = @Company
+                last_name = @LastName
             WHERE id = @Id", user);
     }
 
@@ -196,8 +195,7 @@ public class UserRepository(IDbConnectionFactory connectionFactory) : IUserRepos
         using var db = Connect();
         await db.ExecuteAsync(@"
             ALTER TABLE asp_net_users ADD COLUMN IF NOT EXISTS first_name TEXT;
-            ALTER TABLE asp_net_users ADD COLUMN IF NOT EXISTS last_name  TEXT;
-            ALTER TABLE asp_net_users ADD COLUMN IF NOT EXISTS company    TEXT;");
+            ALTER TABLE asp_net_users ADD COLUMN IF NOT EXISTS last_name  TEXT;");
     }
 
     public async Task<int> EnableTwoFactorForEveryoneAsync()

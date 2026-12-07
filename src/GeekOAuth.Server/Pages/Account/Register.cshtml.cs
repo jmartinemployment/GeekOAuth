@@ -27,14 +27,7 @@ public class RegisterModel(IUserAccountService accounts) : PageModel
         KeepOnlyAuthorizeReturnUrl();
         if (!ModelState.IsValid) return Page();
 
-        // A number without "+" is read as US/Canada; one with "+" keeps its own country code.
-        if (!PhoneNumberFormat.TryNormalize(Input.Phone, "1", out var phone))
-        {
-            ModelState.AddModelError("Input.Phone", "Enter a phone number like 555 010 9999, or with its country code, like +44 20 7946 0958.");
-            return Page();
-        }
-
-        var profile = new RegistrationProfile(Input.FirstName, Input.LastName, phone, Input.Company);
+        var profile = new RegistrationProfile(Input.FirstName, Input.LastName);
         var result = await accounts.RegisterAsync(Input.Email, Input.Password, ReturnUrl, profile);
         if (!result.Succeeded)
         {
@@ -61,12 +54,6 @@ public class RegisterModel(IUserAccountService accounts) : PageModel
 
         [Required(ErrorMessage = "Enter your last name."), StringLength(100)]
         public string LastName { get; set; } = string.Empty;
-
-        [Required(ErrorMessage = "Enter your phone number."), StringLength(32)]
-        public string Phone { get; set; } = string.Empty;
-
-        [StringLength(200)]
-        public string? Company { get; set; }
 
         [Required, EmailAddress]
         public string Email { get; set; } = string.Empty;

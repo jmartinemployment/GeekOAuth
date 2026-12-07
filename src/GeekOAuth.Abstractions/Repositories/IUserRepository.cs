@@ -35,7 +35,7 @@ public interface IUserRepository
     /// <summary>Turns two-factor on for every account that has it off, and answers how many it changed.</summary>
     Task<int> EnableTwoFactorForEveryoneAsync();
 
-    /// <summary>Adds the first_name, last_name and company columns where the table was made before them. Safe to run on every start.</summary>
+    /// <summary>Adds the first_name and last_name columns where the table was made before them. Safe to run on every start.</summary>
     Task EnsureProfileColumnsAsync();
 
     Task<string?> GetAuthenticatorKeyAsync(string userId);

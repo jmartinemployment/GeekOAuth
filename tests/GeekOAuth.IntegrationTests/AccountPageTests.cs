@@ -47,49 +47,13 @@ public sealed class AccountPageTests
 
         Assert.True(page.RegistrationSent);
         Assert.Equal(autoConfirmed, page.AutoConfirmed);
-        Assert.Equal($"RegisterAsync(person@test.local, a, null, {new RegistrationProfile("Jane", "Doe", "+15550109999", null)})", Assert.Single(calls.Calls));
-    }
-
-    [Theory]
-    [InlineData("555 010 9999", "+15550109999")]
-    [InlineData("1 (555) 010-9999", "+15550109999")]
-    [InlineData("+44 20 7946 0958", "+442079460958")]
-    public async Task Register_passes_the_name_company_and_phone_as_one_number(string typed, string stored)
-    {
-        var (service, calls) = Accounts(new(true));
-        var input = Filled();
-        input.Phone = typed;
-        input.Company = "Acme";
-        var page = new RegisterModel(service) { Input = input };
-
-        await page.OnPostAsync();
-
-        Assert.Equal($"RegisterAsync(person@test.local, a, null, {new RegistrationProfile("Jane", "Doe", stored, "Acme")})", Assert.Single(calls.Calls));
-    }
-
-    [Theory]
-    [InlineData("")]
-    [InlineData("555 0109")]
-    [InlineData("call me")]
-    public async Task Register_refuses_a_phone_it_cannot_read_and_asks_nothing(string typed)
-    {
-        var (service, calls) = Accounts(new(true));
-        var input = Filled();
-        input.Phone = typed;
-        var page = new RegisterModel(service) { Input = input };
-
-        Assert.IsType<PageResult>(await page.OnPostAsync());
-
-        Assert.Empty(calls.Calls);
-        Assert.False(page.RegistrationSent);
-        Assert.True(page.ModelState.ContainsKey("Input.Phone"));
+        Assert.Equal($"RegisterAsync(person@test.local, a, null, {new RegistrationProfile("Jane", "Doe")})", Assert.Single(calls.Calls));
     }
 
     private static RegisterModel.InputModel Filled() => new()
     {
         FirstName = "Jane",
         LastName = "Doe",
-        Phone = "555 010 9999",
         Email = "person@test.local",
         Password = "a",
         ConfirmPassword = "a",

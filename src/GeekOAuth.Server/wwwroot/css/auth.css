@@ -91,26 +91,29 @@ body {
 
 .auth-field input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(200, 56, 3, .3); }
 
-/* A password field with "Show" inside its right edge. */
+/* A password field with an eye inside its right edge: open eye to show, crossed eye to hide again. */
 .auth-password { position: relative; }
-.auth-password input { padding-right: 4.25rem; }
+.auth-password input { padding-right: 2.75rem; }
 .auth-show-password {
     position: absolute;
     top: 50%;
-    right: .4rem;
+    right: .35rem;
     transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
     background: none;
     border: 0;
-    color: var(--soft);
-    font: inherit;
-    font-size: .85rem;
-    font-weight: 700;
-    padding: .25rem .5rem;
     border-radius: 4px;
+    color: var(--soft);
     cursor: pointer;
 }
-.auth-show-password:hover { color: var(--ink); }
+.auth-show-password:hover { color: var(--ink); background: rgba(255, 255, 255, .08); }
 .auth-show-password:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+.auth-show-password .auth-eye-closed { display: none; }
+.auth-show-password[aria-pressed="true"] .auth-eye-open { display: none; }
+.auth-show-password[aria-pressed="true"] .auth-eye-closed { display: block; }
 
 .auth-checkbox { flex-direction: row; align-items: center; gap: .5rem; }
 .auth-checkbox input { accent-color: var(--orange); }
