@@ -141,6 +141,20 @@ internal static class OidcPublicClientSeeds
             OwnScopes = CateringScopes,
         };
 
+    /// <summary>
+    /// The Geek-POS console (Track P3): a confidential Next.js server. pos.admin addresses its tokens to Geek-POS; roles name the
+    /// Geek-POS administrators (geek-pos.admin), who register calling applications.
+    /// </summary>
+    private static readonly OidcClient GeekPosWeb =
+        new("geek-pos-web", "Geek-POS",
+            "https://geek-pos.geekatyourspot.com",
+            "http://localhost:3010")
+        {
+            CallbackPath = "/api/auth/callback",
+            SignedOutPath = "/signed-out",
+            OwnScopes = ["pos.admin", Scopes.Roles],
+        };
+
     public static async Task SeedPublicClientsAsync(IServiceProvider services, CancellationToken ct = default)
     {
         await using var scope = services.CreateAsyncScope();
@@ -150,6 +164,7 @@ internal static class OidcPublicClientSeeds
         var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
         await SeedGeekSocialClient(appManager, config, ct);
         await SeedConfidentialClient(appManager, OrderStackCatering, config["ORDERSTACK_CATERING_CLIENT_SECRET"], ct);
+        await SeedConfidentialClient(appManager, GeekPosWeb, config["GEEK_POS_CLIENT_SECRET"], ct, "GEEK_POS_CLIENT_SECRET");
         await RemoveGeekReceptionistClient(appManager, ct);
     }
 
@@ -180,7 +195,7 @@ internal static class OidcPublicClientSeeds
     /// the secret does not sign anyone out; the error log is the signal that the change has not been applied.
     /// </summary>
     private static Task SeedGeekSocialClient(IOpenIddictApplicationManager appManager, IConfiguration config, CancellationToken ct) =>
-        SeedConfidentialClient(appManager, GeekSocial, config["GEEK_SOCIAL_CLIENT_SECRET"], ct);
+        SeedConfidentialClient(appManager, GeekSocial, config["GEEK_SOCIAL_CLIENT_SECRET"], ct, "GEEK_SOCIAL_CLIENT_SECRET");
 
     /// <summary>
     /// A confidential client: its Next.js server holds the secret, exchanges the code, refreshes the tokens and never hands them
@@ -188,13 +203,14 @@ internal static class OidcPublicClientSeeds
     /// anyone out; the error log is the signal that the change has not been applied.
     /// </summary>
     private static async Task SeedConfidentialClient(
-        IOpenIddictApplicationManager appManager, OidcClient client, string? secret, CancellationToken ct)
+        IOpenIddictApplicationManager appManager, OidcClient client, string? secret, CancellationToken ct,
+        string secretName = "ORDERSTACK_CATERING_CLIENT_SECRET")
     {
         if (string.IsNullOrWhiteSpace(secret))
         {
             Log.Error(
                 "{SecretName} is not set: OpenIddict client {ClientId} was left unchanged, so it is not confidential and its callback is not {Callback}",
-                client.ClientId == GeekSocial.ClientId ? "GEEK_SOCIAL_CLIENT_SECRET" : "ORDERSTACK_CATERING_CLIENT_SECRET",
+                secretName,
                 client.ClientId,
                 client.CallbackPath);
             return;

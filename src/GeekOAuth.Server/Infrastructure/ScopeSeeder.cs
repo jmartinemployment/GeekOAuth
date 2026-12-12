@@ -60,6 +60,21 @@ public class ScopeSeeder(
                 DisplayName = "Reach the Geek-Accounting workspaces a business was granted",
                 Resources = { "geek-accounting" },
             },
+            // Geek-POS (Track P3), the payments service. Tokens for either scope are addressed to Geek-POS (aud "geek-pos").
+            // pos.charge: a Geek application taking payments by client credentials; Geek-POS still answers 403 for a merchant
+            // that did not approve that application. pos.admin: a person using the Geek-POS console.
+            new OpenIddictScopeDescriptor
+            {
+                Name = "pos.charge",
+                DisplayName = "Take payments for the merchants that approved this application",
+                Resources = { "geek-pos" },
+            },
+            new OpenIddictScopeDescriptor
+            {
+                Name = "pos.admin",
+                DisplayName = "Use the Geek-POS console",
+                Resources = { "geek-pos" },
+            },
         };
 
         foreach (var descriptor in scopes)

@@ -71,7 +71,8 @@ public class ClientSeeder(
             return;
         }
 
-        await SeedM2mClient(appManager, "geek-cater", "Geek-Cater (M2M)", secret, ct, "accounting.integration");
+        // pos.charge (Track P3): Geek-Cater takes payments through Geek-POS for the businesses whose merchants approved it.
+        await SeedM2mClient(appManager, "geek-cater", "Geek-Cater (M2M)", secret, ct, "accounting.integration", "pos.charge");
     }
 
     private static async Task SeedM2mClient(
@@ -80,9 +81,22 @@ public class ClientSeeder(
         string displayName,
         string secret,
         CancellationToken ct,
-        string scope = "internal.api")
+        params string[] scopes)
     {
-        if (await appManager.FindByClientIdAsync(clientId, ct) is not null) return;
+        if (scopes.Length == 0) scopes = ["internal.api"];
+        var existing = await appManager.FindByClientIdAsync(clientId, ct);
+        if (existing is not null)
+        {
+            // An existing client keeps its secret and everything it has; a scope added here since it was created is granted.
+            var current = new OpenIddictApplicationDescriptor();
+            await appManager.PopulateAsync(current, existing, ct);
+            var missing = scopes.Select(s => Permissions.Prefixes.Scope + s).Where(p => !current.Permissions.Contains(p)).ToList();
+            if (missing.Count == 0) return;
+            foreach (var permission in missing) current.Permissions.Add(permission);
+            await appManager.UpdateAsync(existing, current, ct);
+            Log.Information("OpenIddict client {ClientId} granted {Scopes}", clientId, string.Join(' ', missing));
+            return;
+        }
 
         await appManager.CreateAsync(new OpenIddictApplicationDescriptor
         {
@@ -94,13 +108,20 @@ public class ClientSeeder(
             {
                 Permissions.Endpoints.Token,
                 Permissions.GrantTypes.ClientCredentials,
-                Permissions.Prefixes.Scope + scope,
             },
             Settings =
             {
                 [Settings.TokenLifetimes.AccessToken] = M2mAccessTokenLifetime,
             },
-        }, ct);
+        }.WithScopes(scopes), ct);
     }
+}
 
+internal static class M2mDescriptorExtensions
+{
+    public static OpenIddictApplicationDescriptor WithScopes(this OpenIddictApplicationDescriptor descriptor, IEnumerable<string> scopes)
+    {
+        foreach (var scope in scopes) descriptor.Permissions.Add(Permissions.Prefixes.Scope + scope);
+        return descriptor;
+    }
 }
