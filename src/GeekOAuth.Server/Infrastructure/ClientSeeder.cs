@@ -25,6 +25,7 @@ public class ClientSeeder(
             await SeedWebsiteClient(appManager, ct);
             await SeedGeekGtmClient(appManager, ct);
             await SeedGeekCaterClient(appManager, ct);
+            await SeedGeekPosClient(appManager, ct);
         }
         catch (Exception ex)
         {
@@ -73,6 +74,22 @@ public class ClientSeeder(
 
         // pos.charge (Track P3): Geek-Cater takes payments through Geek-POS for the businesses whose merchants approved it.
         await SeedM2mClient(appManager, "geek-cater", "Geek-Cater (M2M)", secret, ct, "accounting.integration", "pos.charge");
+    }
+
+    /// <summary>
+    /// Geek-POS's machine client (Track P3.5): client credentials with only accounting.integration, so Geek-POS posts payment settlements to
+    /// the Geek-Accounting workspaces each merchant's owner connected. Skipped when CLIENT_SECRET_GEEKPOS is unset.
+    /// </summary>
+    private async Task SeedGeekPosClient(IOpenIddictApplicationManager appManager, CancellationToken ct)
+    {
+        var secret = config["CLIENT_SECRET_GEEKPOS"];
+        if (string.IsNullOrWhiteSpace(secret))
+        {
+            Log.Information("CLIENT_SECRET_GEEKPOS not set — skipping geek-pos M2M client seed");
+            return;
+        }
+
+        await SeedM2mClient(appManager, "geek-pos", "Geek-POS (M2M)", secret, ct, "accounting.integration");
     }
 
     private static async Task SeedM2mClient(
