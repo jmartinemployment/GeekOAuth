@@ -164,14 +164,34 @@ public class BusinessMembershipRepository(IDbConnectionFactory connectionFactory
         return distinct;
     }
 
-    private sealed record MemberRow(string UserId, Guid BusinessId, string? Email, string[] Scopes, string Status, DateTime JoinedAt, string? InvitedByUserId)
+    // Npgsql reports TEXT[] column FieldType as System.Array rather than string[], so positional record constructors
+    // without a parameterless constructor fail Dapper deserializer binding at runtime. Keep parameterless DTOs.
+    internal sealed class MemberRow
     {
+        public string UserId { get; set; } = string.Empty;
+        public Guid BusinessId { get; set; }
+        public string? Email { get; set; }
+        public string[] Scopes { get; set; } = [];
+        public string Status { get; set; } = string.Empty;
+        public DateTime JoinedAt { get; set; }
+        public string? InvitedByUserId { get; set; }
+
         public BusinessMember ToModel() => new(UserId, BusinessId, Email, Scopes, Status, JoinedAt, InvitedByUserId);
     }
 
-    private sealed record InvitationRow(Guid Id, Guid BusinessId, string Email, string[] Scopes, DateTime ExpiresAt, DateTime CreatedAt,
-        string InvitedByUserId, DateTime? AcceptedAt, string? AcceptedByUserId, DateTime? RevokedAt)
+    internal sealed class InvitationRow
     {
+        public Guid Id { get; set; }
+        public Guid BusinessId { get; set; }
+        public string Email { get; set; } = string.Empty;
+        public string[] Scopes { get; set; } = [];
+        public DateTime ExpiresAt { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public string InvitedByUserId { get; set; } = string.Empty;
+        public DateTime? AcceptedAt { get; set; }
+        public string? AcceptedByUserId { get; set; }
+        public DateTime? RevokedAt { get; set; }
+
         public BusinessInvitation ToModel() => new(Id, BusinessId, Email, Scopes, ExpiresAt, CreatedAt, InvitedByUserId, AcceptedAt, AcceptedByUserId, RevokedAt);
     }
 }
