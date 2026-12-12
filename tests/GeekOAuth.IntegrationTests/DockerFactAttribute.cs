@@ -15,7 +15,7 @@ public sealed class DockerFactAttribute : FactAttribute
     {
         try
         {
-            using var client = new DockerClientConfiguration().CreateClient();
+            using var client = new DockerClientBuilder().Build();
             client.System.PingAsync().GetAwaiter().GetResult();
             return true;
         }

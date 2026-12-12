@@ -125,20 +125,20 @@ internal static class OidcPublicClientSeeds
         };
 
     /// <summary>
-    /// OrderStack Catering's staff app. GeekAPI requires catering.manage on every api/catering route.
+    /// Geek-Cater's staff app. GeekAPI requires one of the catering.* role scopes on every api/catering route.
     /// The live host is geek-cater.geekatyourspot.com. staff.localhost is the development host so the
     /// restaurant host on localhost never receives this callback.
     /// </summary>
-    private const string CateringManageScope = "catering.manage";
+    private static readonly string[] CateringScopes = ["catering.admin", "catering.sales", "catering.kitchen", "catering.driver"];
 
     private static readonly OidcClient OrderStackCatering =
-        new("orderstack-catering", "OrderStack Catering",
+        new("orderstack-catering", "Geek-Cater",
             "https://geek-cater.geekatyourspot.com",
             "http://staff.localhost:3000")
         {
             CallbackPath = "/api/auth/callback",
             SignedOutPath = "/signed-out",
-            OwnScopes = [CateringManageScope],
+            OwnScopes = CateringScopes,
         };
 
     public static async Task SeedPublicClientsAsync(IServiceProvider services, CancellationToken ct = default)

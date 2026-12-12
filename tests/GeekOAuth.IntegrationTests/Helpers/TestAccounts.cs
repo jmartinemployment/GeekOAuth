@@ -59,6 +59,7 @@ internal sealed class TestAccounts
         services.AddSingleton<InMemoryUsers>();
         services.AddSingleton<IUserStore<ApplicationUser>>(sp => sp.GetRequiredService<InMemoryUsers>());
         services.AddSingleton(sp => InMemoryUserRepository.Over(sp.GetRequiredService<InMemoryUsers>()));
+        services.AddSingleton<GeekOAuth.Abstractions.Repositories.IBusinessMembershipRepository, InMemoryBusinessMemberships>();
         services.AddIdentityCore<ApplicationUser>().AddDefaultTokenProviders().AddSignInManager<ScriptedSignInManager>();
         _services = services.BuildServiceProvider();
     }

@@ -13,4 +13,7 @@ public interface IAuthEmailService
 
     /// <summary>The two-factor code for signing in or confirming a security change. It is valid for a few minutes.</summary>
     Task SendTwoFactorCodeAsync(string email, string code, CancellationToken cancellationToken = default);
+
+    /// <summary>An invitation to join a Geek-Cater business. The link carries a one-time token that expires in 7 days.</summary>
+    Task SendBusinessInvitationAsync(string email, string acceptLink, CancellationToken cancellationToken = default);
 }

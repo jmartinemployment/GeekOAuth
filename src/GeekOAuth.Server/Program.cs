@@ -144,6 +144,8 @@ try
         await users.EnsureProfileColumnsAsync();
         // The roles the code checks by name; who holds them is decided on /Admin/Users.
         await users.EnsureRolesAsync(GeekRoles.Names);
+        // Geek-Cater's memberships and invitations: who belongs to which business, with which catering.* scopes.
+        await scope.ServiceProvider.GetRequiredService<GeekOAuth.Abstractions.Repositories.IBusinessMembershipRepository>().EnsureSchemaAsync();
         await OidcClientBootstrap.SeedPublicClientsAsync(scope.ServiceProvider);
     }
 

@@ -47,12 +47,11 @@ public class ScopeSeeder(
                 Name = "geekcrm.manage",
                 DisplayName = "Manage Geek-CRM leads, deals and customers",
             },
-            // OrderStack Catering's menu, jobs and proposals. GeekAPI returns 403 without it.
-            new OpenIddictScopeDescriptor
-            {
-                Name = "catering.manage",
-                DisplayName = "Manage OrderStack Catering menus and jobs",
-            },
+            // Geek-Cater's four roles. Each business grants them per person; GeekAPI returns 403 without the one a route needs.
+            new OpenIddictScopeDescriptor { Name = "catering.admin", DisplayName = "Administer a Geek-Cater business, including settings and people" },
+            new OpenIddictScopeDescriptor { Name = "catering.sales", DisplayName = "Work Geek-Cater quotes, jobs, and accounts" },
+            new OpenIddictScopeDescriptor { Name = "catering.kitchen", DisplayName = "Use the Geek-Cater kitchen screens" },
+            new OpenIddictScopeDescriptor { Name = "catering.driver", DisplayName = "Use the Geek-Cater drive screen and record delivery proof" },
         };
 
         foreach (var descriptor in scopes)

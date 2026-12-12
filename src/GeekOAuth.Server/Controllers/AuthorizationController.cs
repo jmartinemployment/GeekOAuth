@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using GeekOAuth.Abstractions.Models;
+using GeekOAuth.Abstractions.Repositories;
 using GeekOAuth.Abstractions.Services;
 using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.RateLimiting;
@@ -23,8 +24,15 @@ public class AuthorizationController(
     IOpenIddictScopeManager scopeManager,
     SignInManager<ApplicationUser> signInManager,
     UserManager<ApplicationUser> userManager,
+    IBusinessMembershipRepository memberships,
     IAuditLogger audit) : ControllerBase
 {
+    /// <summary>
+    /// One claim per (business, scope) the person holds in an active Geek-Cater membership, as <c>{businessId:D}:{scope}</c>. Access token only.
+    /// Suspended or removed memberships are left out, so a change reaches GeekAPI at the next token renewal, as roles do.
+    /// </summary>
+    public const string CateringMembershipClaim = "catering_membership";
+
     [EnableRateLimiting("authorize-endpoint")]
     [HttpGet("~/connect/authorize")]
     [HttpPost("~/connect/authorize")]
@@ -94,6 +102,8 @@ public class AuthorizationController(
         if (!string.IsNullOrEmpty(user.Tenant))
             identity.SetClaim("tenant", user.Tenant);
 
+        identity.SetClaims(CateringMembershipClaim, await CateringMembershipsAsync(user.Id));
+
         identity.SetScopes(request.GetScopes());
         identity.SetResources(await scopeManager.ListResourcesAsync(identity.GetScopes()).ToListAsync());
 
@@ -151,6 +161,9 @@ public class AuthorizationController(
 
             if (!string.IsNullOrEmpty(user.Tenant))
                 identity.SetClaim("tenant", user.Tenant);
+
+            // Replaces whatever the code or refresh token carried, so each renewal reflects memberships as they are now.
+            identity.SetClaims(CateringMembershipClaim, await CateringMembershipsAsync(user.Id));
 
             identity.SetDestinations(GetDestinations);
 
@@ -238,10 +251,16 @@ public class AuthorizationController(
             properties: new AuthenticationProperties { RedirectUri = redirectUri });
     }
 
+    private async Task<System.Collections.Immutable.ImmutableArray<string>> CateringMembershipsAsync(string userId) =>
+        [.. (await memberships.ListForUserAsync(userId))
+            .Where(m => m.Status == BusinessMemberStatus.Active)
+            .SelectMany(m => m.Scopes.Select(scope => $"{m.BusinessId:D}:{scope}"))];
+
     private static IEnumerable<string> GetDestinations(Claim claim)
     {
         return claim.Type switch
         {
+            CateringMembershipClaim => [Destinations.AccessToken],
             Claims.Name or Claims.Subject => [Destinations.AccessToken, Destinations.IdentityToken],
             Claims.Email => claim.Subject?.HasScope(Scopes.Email) == true
                 ? [Destinations.AccessToken, Destinations.IdentityToken]

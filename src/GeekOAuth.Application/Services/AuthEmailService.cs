@@ -27,6 +27,13 @@ public sealed class AuthEmailService(IConfiguration config, IHostEnvironment env
             $"Your code is {code}. It works for a few minutes.\n\nIf you did not just sign in or change a security setting, change your password now.",
             cancellationToken);
 
+    public Task SendBusinessInvitationAsync(string email, string acceptLink, CancellationToken cancellationToken = default) =>
+        SendAsync(
+            email,
+            "You're invited to a Geek-Cater business",
+            $"You've been invited to join a business on Geek-Cater. Sign in with this email address and accept:\n\n{acceptLink}\n\nThe invitation works once and expires in 7 days.",
+            cancellationToken);
+
     private async Task SendAsync(string to, string subject, string body, CancellationToken cancellationToken)
     {
         // The body carries a live confirmation or reset token, or a two-factor code, so it is only ever written to the log in Development.

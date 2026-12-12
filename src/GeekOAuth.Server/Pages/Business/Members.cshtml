@@ -1,0 +1,112 @@
+@page "/Business/{BusinessId:guid}/Members"
+@model GeekOAuth.Pages.Business.MembersModel
+@{
+    ViewData["Title"] = Model.Refused ? "Business admins only" : "People";
+}
+
+@if (Model.Refused)
+{
+    <div class="auth-card">
+        <h1 class="auth-title">Business admins only</h1>
+        <div class="auth-error" role="alert">Only an admin of this business can open this page.</div>
+    </div>
+}
+else
+{
+    <div class="auth-card auth-card-wide">
+        <h1 class="auth-title">People</h1>
+        <p class="auth-hint">Who can use this Geek-Cater business, and what each person may do. A change reaches Geek-Cater at the person's next sign-in or token renewal, within 15 minutes.</p>
+
+        @if (!string.IsNullOrEmpty(Model.StatusMessage))
+        {
+            <div class="auth-success" role="status">@Model.StatusMessage</div>
+        }
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="auth-error" role="alert">@Model.ErrorMessage</div>
+        }
+
+        <h2>Invite someone</h2>
+        <form method="post" asp-page-handler="Invite" class="admin-account-form">
+            <label>Email <input type="email" name="Email" required maxlength="254" /></label>
+            <div class="admin-ticks">
+                @foreach (var scope in Model.Scopes)
+                {
+                    <label class="auth-checkbox"><input type="checkbox" name="Ticked" value="@scope" /> @scope</label>
+                }
+            </div>
+            <button type="submit" class="auth-button">Send invitation</button>
+        </form>
+
+        @if (Model.IsPlatformAdmin)
+        {
+            <h2>Add an existing account</h2>
+            <p class="auth-hint">As a GeekOAuth admin you can add someone who already has an account, without an invitation. Use it to give a business an admin again.</p>
+            <form method="post" asp-page-handler="Add" class="admin-account-form">
+                <label>Email <input type="email" name="Email" required maxlength="254" /></label>
+                <div class="admin-ticks">
+                    @foreach (var scope in Model.Scopes)
+                    {
+                        <label class="auth-checkbox"><input type="checkbox" name="Ticked" value="@scope" /> @scope</label>
+                    }
+                </div>
+                <button type="submit" class="auth-button">Add</button>
+            </form>
+        }
+
+        @if (Model.Pending.Count > 0)
+        {
+            <h2>Waiting to accept</h2>
+            <ul class="admin-accounts">
+                @foreach (var invitation in Model.Pending)
+                {
+                    <li class="admin-account">
+                        <form method="post" asp-page-handler="Revoke" class="admin-account-form">
+                            <input type="hidden" name="InvitationId" value="@invitation.Id" />
+                            <span class="admin-email">@invitation.Email</span>
+                            <span class="admin-detail">@string.Join(", ", invitation.Scopes) · expires @invitation.ExpiresAt.ToString("yyyy-MM-dd")</span>
+                            <button type="submit" class="auth-button admin-save">Withdraw</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+        }
+
+        <h2>Members</h2>
+        <ul class="admin-accounts">
+            @foreach (var member in Model.Members)
+            {
+                var you = member.UserId == Model.CurrentUserId;
+                var suspended = member.Status == GeekOAuth.Abstractions.Models.BusinessMemberStatus.Suspended;
+                <li class="admin-account">
+                    <form method="post" asp-page-handler="Save" class="admin-account-form">
+                        <input type="hidden" name="UserId" value="@member.UserId" />
+                        <span class="admin-email">@(member.Email ?? member.UserId)@(you ? " (you)" : "")</span>
+                        @if (suspended)
+                        {
+                            <span class="admin-detail">Suspended</span>
+                        }
+                        <div class="admin-ticks">
+                            @foreach (var scope in Model.Scopes)
+                            {
+                                <label class="auth-checkbox"><input type="checkbox" name="Ticked" value="@scope" checked="@member.Scopes.Contains(scope)" /> @scope</label>
+                            }
+                        </div>
+                        <button type="submit" class="auth-button admin-save">Save</button>
+                    </form>
+                    @if (!you || Model.IsPlatformAdmin)
+                    {
+                        <form method="post" asp-page-handler="@(suspended ? "Restore" : "Suspend")">
+                            <input type="hidden" name="UserId" value="@member.UserId" />
+                            <button type="submit" class="auth-button admin-save">@(suspended ? "Restore" : "Suspend")</button>
+                        </form>
+                        <form method="post" asp-page-handler="Remove">
+                            <input type="hidden" name="UserId" value="@member.UserId" />
+                            <button type="submit" class="auth-button admin-save">Remove</button>
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+    </div>
+}

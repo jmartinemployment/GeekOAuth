@@ -1,0 +1,25 @@
+@page "/Business/Invite"
+@model GeekOAuth.Pages.Business.InviteModel
+@{
+    ViewData["Title"] = "Invitation";
+}
+
+<div class="auth-card">
+    <h1 class="auth-title">Join a Geek-Cater business</h1>
+    @if (Model.Accepted)
+    {
+        <div class="auth-success" role="status">You've joined. Open Geek-Cater; the business appears there the next time it signs you in or renews your sign-in.</div>
+    }
+    else if (Model.Problem is not null)
+    {
+        <div class="auth-error" role="alert">@Model.Problem</div>
+    }
+    else
+    {
+        <p class="auth-hint">You were invited as @Model.InvitedEmail.</p>
+        <form method="post">
+            <input type="hidden" name="Token" value="@Model.Token" />
+            <button type="submit" class="auth-button">Accept invitation</button>
+        </form>
+    }
+</div>

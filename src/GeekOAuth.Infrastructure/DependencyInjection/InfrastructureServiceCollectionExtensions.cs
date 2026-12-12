@@ -31,6 +31,7 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddTransient<IPhoneVerificationService>(sp => sp.GetRequiredService<TwilioClient>());
         services.AddTransient<ISmsSender>(sp => sp.GetRequiredService<TwilioClient>());
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<GeekOAuth.Abstractions.Repositories.IBusinessMembershipRepository, BusinessMembershipRepository>();
         services.AddScoped<IUserStore<ApplicationUser>, DapperUserStore>();
         services.AddScoped<IRoleStore<IdentityRole>, NoOpRoleStore>();
 
