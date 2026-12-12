@@ -52,6 +52,14 @@ public class ScopeSeeder(
             new OpenIddictScopeDescriptor { Name = "catering.sales", DisplayName = "Work Geek-Cater quotes, jobs, and accounts" },
             new OpenIddictScopeDescriptor { Name = "catering.kitchen", DisplayName = "Use the Geek-Cater kitchen screens" },
             new OpenIddictScopeDescriptor { Name = "catering.driver", DisplayName = "Use the Geek-Cater drive screen and record delivery proof" },
+            // Geek-Cater reaching Geek-Accounting as a machine (P2.1). Its tokens are addressed to Geek-Accounting (aud
+            // "geek-accounting"), and Geek-Accounting still answers 403 unless a workspace admin granted the business that workspace.
+            new OpenIddictScopeDescriptor
+            {
+                Name = "accounting.integration",
+                DisplayName = "Reach the Geek-Accounting workspaces a business was granted",
+                Resources = { "geek-accounting" },
+            },
         };
 
         foreach (var descriptor in scopes)

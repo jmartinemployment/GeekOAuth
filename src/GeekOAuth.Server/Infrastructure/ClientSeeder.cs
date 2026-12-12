@@ -24,6 +24,7 @@ public class ClientSeeder(
             await SeedGeekApiClient(appManager, ct);
             await SeedWebsiteClient(appManager, ct);
             await SeedGeekGtmClient(appManager, ct);
+            await SeedGeekCaterClient(appManager, ct);
         }
         catch (Exception ex)
         {
@@ -57,12 +58,29 @@ public class ClientSeeder(
         await SeedM2mClient(appManager, "geekgtm", "Geek GTM MCP", secret, ct);
     }
 
+    /// <summary>
+    /// Geek-Cater's machine client (P2.1): client credentials with only the accounting.integration scope, so GeekAPI reaches the
+    /// Geek-Accounting workspaces each business was granted. It holds no internal.api. Skipped when CLIENT_SECRET_GEEKCATER is unset.
+    /// </summary>
+    private async Task SeedGeekCaterClient(IOpenIddictApplicationManager appManager, CancellationToken ct)
+    {
+        var secret = config["CLIENT_SECRET_GEEKCATER"];
+        if (string.IsNullOrWhiteSpace(secret))
+        {
+            Log.Information("CLIENT_SECRET_GEEKCATER not set — skipping geek-cater M2M client seed");
+            return;
+        }
+
+        await SeedM2mClient(appManager, "geek-cater", "Geek-Cater (M2M)", secret, ct, "accounting.integration");
+    }
+
     private static async Task SeedM2mClient(
         IOpenIddictApplicationManager appManager,
         string clientId,
         string displayName,
         string secret,
-        CancellationToken ct)
+        CancellationToken ct,
+        string scope = "internal.api")
     {
         if (await appManager.FindByClientIdAsync(clientId, ct) is not null) return;
 
@@ -76,7 +94,7 @@ public class ClientSeeder(
             {
                 Permissions.Endpoints.Token,
                 Permissions.GrantTypes.ClientCredentials,
-                Permissions.Prefixes.Scope + "internal.api",
+                Permissions.Prefixes.Scope + scope,
             },
             Settings =
             {
