@@ -104,6 +104,12 @@ internal static class ExpectedClients
           out  http://localhost:3008/signed-out
           out  https://geek-social.geekatyourspot.com/signed-out
           may  ept:authorization ept:end_session ept:revocation ept:token gt:authorization_code gt:refresh_token rst:code scp:email scp:geek-social-v2.manage scp:offline_access scp:openid scp:profile scp:roles
+        geek-video | Geek-Video | public | implicit | ft:pkce
+          back http://localhost:3009/api/auth/callback
+          back https://geek-video.geekatyourspot.com/api/auth/callback
+          out  http://localhost:3009/
+          out  https://geek-video.geekatyourspot.com/
+          may  ept:authorization ept:end_session ept:revocation ept:token gt:authorization_code gt:refresh_token rst:code scp:email scp:geek-video.manage scp:offline_access scp:openid scp:profile scp:roles
         geekcrm | Geek-CRM | public | implicit | ft:pkce
           back http://localhost:3007/auth/callback
           back https://geek-crm.geekatyourspot.com/auth/callback

@@ -41,6 +41,12 @@ public class ScopeSeeder(
                 Name = "geek-social-v2.manage",
                 DisplayName = "Manage Geek-Social-v2 runs and drafts",
             },
+            // Geek-Video's projects, brand kits, storyboards, Shorts, and render jobs. GeekAPI returns 403 without it.
+            new OpenIddictScopeDescriptor
+            {
+                Name = "geek-video.manage",
+                DisplayName = "Manage Geek-Video projects, brand kits, storyboards, and render jobs",
+            },
             // Geek-CRM's leads, deals, catalog and customers. GeekAPI returns 403 without it.
             new OpenIddictScopeDescriptor
             {

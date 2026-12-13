@@ -22,6 +22,12 @@ internal static class OidcPublicClientSeeds
     /// </summary>
     private const string GeekSocialV2ManageScope = "geek-social-v2.manage";
 
+    /// <summary>
+    /// Geek-Video's projects, brand kits, storyboards, Shorts, and render jobs. GeekAPI requires it (or Geek-Social-v2 /
+    /// Content Creator scope) on every api/geek-video route and answers 403 without it.
+    /// </summary>
+    private const string GeekVideoManageScope = "geek-video.manage";
+
     private static readonly OidcClient[] PublicClients =
     [
         new("geek-seo-electron", "Geek SEO Electron", "http://127.0.0.1")
@@ -112,6 +118,17 @@ internal static class OidcPublicClientSeeds
         {
             CallbackPath = "/api/auth/callback",
             SignedOutPath = "/signed-out",
+        },
+        // Standalone multi-tenant white-labeled Geek-Video studio, centralized callback on geek-video.geekatyourspot.com
+        // (and localhost:3009 for development) with signed one-time handoff to custom tenant domains.
+        new("geek-video", "Geek-Video",
+            "https://geek-video.geekatyourspot.com",
+            "http://localhost:3009")
+        {
+            CallbackPath = "/api/auth/callback",
+            SignedOutPath = "/",
+            Revokes = true,
+            OwnScopes = [GeekVideoManageScope, Scopes.Roles],
         },
     ];
 
