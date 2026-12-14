@@ -36,7 +36,7 @@ public class MembersModel(
 
     [FromRoute] public Guid BusinessId { get; set; }
 
-    public IReadOnlyList<string> Scopes => CateringScopes.All;
+    public IReadOnlyList<string> Scopes => CateringScopes.Staff;
     public IReadOnlyList<BusinessMember> Members { get; private set; } = [];
     public IReadOnlyList<BusinessInvitation> Pending { get; private set; } = [];
     public string? CurrentUserId { get; private set; }
@@ -60,7 +60,8 @@ public class MembersModel(
         ErrorMessage = TempData[ErrorKey] as string;
         CurrentUserId = actor.User.Id;
         IsPlatformAdmin = actor.Platform;
-        Members = await memberships.ListForBusinessAsync(BusinessId);
+        // Staff only: clients are granted, approved and removed in Geek-Cater, which links each to their account.
+        Members = (await memberships.ListForBusinessAsync(BusinessId)).Where(m => m.Scopes.Any(CateringScopes.IsStaff)).ToList();
         Pending = await memberships.ListPendingInvitationsAsync(BusinessId, clock.GetUtcNow().UtcDateTime);
         return Page();
     }
@@ -80,7 +81,8 @@ public class MembersModel(
                 return Done(error: "You can't take catering.admin away from yourself. Another admin can. Nothing was changed.");
             if (await IsLastActiveAdminAsync(member)) return Done(error: LastAdmin);
         }
-        await memberships.UpsertAsync(member.UserId, BusinessId, scopes, member.InvitedByUserId);
+        // A person who is also a client of the business keeps that; this page sets staff roles only.
+        await memberships.UpsertAsync(member.UserId, BusinessId, [.. scopes, .. member.Scopes.Where(s => !CateringScopes.IsStaff(s))], member.InvitedByUserId);
         Record("scopes set", actor, member.UserId, scopes);
         return Done(status: $"{member.Email ?? member.UserId} now has {string.Join(", ", scopes)}.");
     }
@@ -96,7 +98,9 @@ public class MembersModel(
             if (member.UserId == actor.User.Id) return Done(error: "You can't remove yourself. Another admin can.");
             if (await IsLastActiveAdminAsync(member)) return Done(error: LastAdmin);
         }
-        if (!await memberships.RemoveAsync(member.UserId, BusinessId)) return Done(error: "That person is no longer in this business.");
+        var client = member.Scopes.Where(s => !CateringScopes.IsStaff(s)).ToList();
+        if (client.Count > 0) await memberships.UpsertAsync(member.UserId, BusinessId, client, member.InvitedByUserId);
+        else if (!await memberships.RemoveAsync(member.UserId, BusinessId)) return Done(error: "That person is no longer in this business.");
         Record("removed", actor, member.UserId, member.Scopes);
         return Done(status: $"{member.Email ?? member.UserId} was removed.");
     }
@@ -138,7 +142,8 @@ public class MembersModel(
         if (scopes.Count == 0) return Done(error: "Tick at least one scope for the person you add.");
         var account = string.IsNullOrWhiteSpace(Email) ? null : await userManager.FindByEmailAsync(Email.Trim());
         if (account is null) return Done(error: "No GeekOAuth account has that email address. Invite them instead.");
-        await memberships.UpsertAsync(account.Id, BusinessId, scopes, actor.User.Id);
+        var existing = await memberships.FindAsync(account.Id, BusinessId);
+        await memberships.UpsertAsync(account.Id, BusinessId, [.. scopes, .. (existing?.Scopes ?? []).Where(s => !CateringScopes.IsStaff(s))], actor.User.Id);
         await memberships.SetStatusAsync(account.Id, BusinessId, BusinessMemberStatus.Active);
         Record("added", actor, account.Id, scopes);
         return Done(status: $"{account.Email} now has {string.Join(", ", scopes)}.");
@@ -178,7 +183,7 @@ public class MembersModel(
     /// <summary>SHA-256 of the emailed token; only the hash is stored.</summary>
     public static string Hash(string token) => Convert.ToBase64String(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
 
-    private List<string> Picked() => Ticked.Where(CateringScopes.IsKnown).Distinct(StringComparer.Ordinal).ToList();
+    private List<string> Picked() => Ticked.Where(CateringScopes.IsStaff).Distinct(StringComparer.Ordinal).ToList();
 
     /// <summary>True when <paramref name="member"/> is the business's only active catering.admin.</summary>
     private async Task<bool> IsLastActiveAdminAsync(BusinessMember member)

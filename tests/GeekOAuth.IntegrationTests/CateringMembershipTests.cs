@@ -103,4 +103,47 @@ public sealed class CateringMembershipTests(GeekOAuthWebApplicationFactory facto
         var store = scope.ServiceProvider.GetRequiredService<IBusinessMembershipRepository>();
         Assert.Equal([CateringScopes.Admin], (await store.FindAsync(user.Id, business))!.Scopes);
     }
+
+    [DockerFact]
+    public async Task The_client_role_is_added_and_taken_away_without_touching_staff_roles()
+    {
+        using var scope = await ReadyAsync();
+        var user = await AccountAsync(scope, NewEmail());
+        var business = Guid.NewGuid();
+        var store = scope.ServiceProvider.GetRequiredService<IBusinessMembershipRepository>();
+        await store.UpsertAsync(user.Id, business, [CateringScopes.Kitchen], null);
+        var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        var path = $"/api/internal/catering/businesses/{business:D}/members/{Uri.EscapeDataString(user.Id)}/client";
+
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PutAsync(path, null)).StatusCode);
+
+        var tokenResponse = await client.PostAsync("/connect/token", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["grant_type"] = "client_credentials",
+            ["client_id"] = "geekapi",
+            ["client_secret"] = "integration-test-geekapi-secret-32chars!",
+            ["scope"] = "internal.api",
+        }));
+        tokenResponse.EnsureSuccessStatusCode();
+        using var tokenJson = JsonDocument.Parse(await tokenResponse.Content.ReadAsStringAsync());
+        var bearer = new AuthenticationHeaderValue("Bearer", tokenJson.RootElement.GetProperty("access_token").GetString());
+
+        async Task<HttpStatusCode> Send(HttpMethod method)
+        {
+            using var request = new HttpRequestMessage(method, path);
+            request.Headers.Authorization = bearer;
+            return (await client.SendAsync(request)).StatusCode;
+        }
+
+        Assert.Equal(HttpStatusCode.OK, await Send(HttpMethod.Put));
+        Assert.Equal(HttpStatusCode.OK, await Send(HttpMethod.Put));
+        Assert.Equal([CateringScopes.Kitchen, CateringScopes.Client], (await store.FindAsync(user.Id, business))!.Scopes);
+
+        Assert.Equal(HttpStatusCode.NoContent, await Send(HttpMethod.Delete));
+        Assert.Equal([CateringScopes.Kitchen], (await store.FindAsync(user.Id, business))!.Scopes);
+
+        await store.UpsertAsync(user.Id, business, [CateringScopes.Client], null);
+        Assert.Equal(HttpStatusCode.NoContent, await Send(HttpMethod.Delete));
+        Assert.Null(await store.FindAsync(user.Id, business));
+    }
 }
