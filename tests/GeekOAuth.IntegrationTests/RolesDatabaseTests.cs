@@ -69,7 +69,8 @@ public sealed class RolesDatabaseTests(GeekOAuthWebApplicationFactory factory)
         Assert.Contains(new UserRoleRow(later.Id, "operator"), roles);
         Assert.DoesNotContain(roles, row => row.UserId == earlier.Id);
         Assert.True(await repository.RoleExistsAsync("OPERATOR"));
-        Assert.False(await repository.RoleExistsAsync("SUPERUSER"));
+        Assert.True(await repository.RoleExistsAsync("SUPERUSER"));
+        Assert.False(await repository.RoleExistsAsync("NONEXISTENT_ROLE"));
     }
 
     [DockerFact]
@@ -79,7 +80,7 @@ public sealed class RolesDatabaseTests(GeekOAuthWebApplicationFactory factory)
         var account = await AccountAsync(scope, $"user-{Guid.NewGuid():N}@integration.test");
         var repository = scope.ServiceProvider.GetRequiredService<IUserRepository>();
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => repository.AddToRoleAsync(account.Id, "SUPERUSER"));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => repository.AddToRoleAsync(account.Id, "NONEXISTENT_ROLE"));
         Assert.Empty(await repository.GetRolesAsync(account.Id));
     }
 
@@ -95,14 +96,14 @@ public sealed class RolesDatabaseTests(GeekOAuthWebApplicationFactory factory)
         Assert.Equal(0, await GrantRoleCommand.RunAsync(["grant-role", email.ToUpperInvariant(), "operator"], configuration, output));
         Assert.Equal(0, await GrantRoleCommand.RunAsync(["grant-role", email, "operator"], configuration, output));
         Assert.Equal(1, await GrantRoleCommand.RunAsync(["grant-role", "nobody@integration.test", "operator"], configuration, output));
-        Assert.Equal(1, await GrantRoleCommand.RunAsync(["grant-role", email, "superuser"], configuration, output));
+        Assert.Equal(1, await GrantRoleCommand.RunAsync(["grant-role", email, "nonexistent-role"], configuration, output));
 
         Assert.Equal(
         [
             $"Granted: {email.ToUpperInvariant()} now has operator.",
             $"Already had it: {email} has operator.",
             "No account with that email: nobody@integration.test. Nothing was changed.",
-            "No such role: superuser. The roles are admin, operator. Nothing was changed.",
+            "No such role: nonexistent-role. The roles are admin, superuser, operator, geek-pos.admin. Nothing was changed.",
         ], output.ToString().Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries));
         Assert.Equal([GeekRoles.Operator], await scope.ServiceProvider.GetRequiredService<IUserRepository>().GetRolesAsync(account.Id));
     }
