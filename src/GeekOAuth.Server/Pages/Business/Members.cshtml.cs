@@ -35,6 +35,10 @@ public class MembersModel(
     private static readonly Serilog.ILogger Audit = Log.ForContext<MembersModel>();
 
     [FromRoute] public Guid BusinessId { get; set; }
+    [FromQuery] public string? BusinessName { get; set; }
+
+    public string DisplayBusinessName =>
+        string.IsNullOrWhiteSpace(BusinessName) ? "Geek-Cater Portal" : BusinessName.Trim()[..Math.Min(120, BusinessName.Trim().Length)];
 
     public IReadOnlyList<string> Scopes => CateringScopes.Staff;
     public IReadOnlyList<BusinessMember> Members { get; private set; } = [];
@@ -199,7 +203,8 @@ public class MembersModel(
     {
         var user = await userManager.GetUserAsync(User);
         if (user is null || BusinessId == Guid.Empty) return null;
-        if (await userManager.IsInRoleAsync(user, GeekRoles.Admin)) return new Actor(user, Platform: true);
+        if (await userManager.IsInRoleAsync(user, GeekRoles.Admin) || await userManager.IsInRoleAsync(user, GeekRoles.SuperUser))
+            return new Actor(user, Platform: true);
         var member = await memberships.FindAsync(user.Id, BusinessId);
         return member is { Status: BusinessMemberStatus.Active } && member.Scopes.Contains(CateringScopes.Admin) ? new Actor(user, Platform: false) : null;
     }
@@ -212,7 +217,7 @@ public class MembersModel(
     {
         if (status is not null) TempData[StatusKey] = status;
         if (error is not null) TempData[ErrorKey] = error;
-        return RedirectToPage(new { BusinessId });
+        return RedirectToPage(new { BusinessId, BusinessName = string.IsNullOrWhiteSpace(BusinessName) ? null : BusinessName.Trim() });
     }
 
     private PageResult Refuse()

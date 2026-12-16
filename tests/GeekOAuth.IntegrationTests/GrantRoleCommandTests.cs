@@ -61,10 +61,10 @@ public sealed class GrantRoleCommandTests
         var accounts = new TestAccounts();
         var jeff = await accounts.AddUserAsync("jeff@test.local");
 
-        var (code, line) = await RunAsync(accounts, "grant-role", "jeff@test.local", "superuser");
+        var (code, line) = await RunAsync(accounts, "grant-role", "jeff@test.local", "nonexistent-role");
 
         Assert.Equal(1, code);
-        Assert.Equal("No such role: superuser. The roles are admin, operator. Nothing was changed.", line);
+        Assert.Equal("No such role: nonexistent-role. The roles are admin, superuser, operator, geek-pos.admin. Nothing was changed.", line);
         Assert.Empty(await accounts.Users.GetRolesAsync(jeff));
     }
 
@@ -94,7 +94,7 @@ public sealed class GrantRoleCommandTests
         var (code, line) = await RunAsync(accounts, args);
 
         Assert.Equal(1, code);
-        Assert.Equal("Usage: grant-role <email> <role>   (roles: admin, operator)", line);
+        Assert.Equal("Usage: grant-role <email> <role>   (roles: admin, superuser, operator, geek-pos.admin)", line);
         Assert.False(await accounts.Repository.RoleExistsAsync("ADMIN"));
     }
 

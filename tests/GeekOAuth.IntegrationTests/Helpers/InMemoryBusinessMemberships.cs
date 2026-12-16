@@ -84,7 +84,10 @@ internal sealed class InMemoryBusinessMemberships(InMemoryUsers users) : IBusine
         var i = _invitations.FindIndex(x => Hashes[x.Id] == tokenHash && x.AcceptedAt is null && x.RevokedAt is null && x.ExpiresAt > now);
         if (i < 0) return false;
         _invitations[i] = _invitations[i] with { AcceptedAt = now, AcceptedByUserId = userId };
-        await UpsertAsync(userId, _invitations[i].BusinessId, _invitations[i].Scopes.ToList(), _invitations[i].InvitedByUserId);
+        var existing = await FindAsync(userId, _invitations[i].BusinessId);
+        var preservedNonStaff = (existing?.Scopes ?? []).Where(s => !CateringScopes.IsStaff(s));
+        await UpsertAsync(userId, _invitations[i].BusinessId, [.. _invitations[i].Scopes, .. preservedNonStaff], _invitations[i].InvitedByUserId);
+        await SetStatusAsync(userId, _invitations[i].BusinessId, BusinessMemberStatus.Active);
         return true;
     }
 }

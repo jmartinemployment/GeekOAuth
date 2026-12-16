@@ -187,7 +187,7 @@ public sealed class AdminUsersPageTests
         var (accounts, admin) = await WithAdminAsync();
         var jeff = await accounts.AddUserAsync("jeff@test.local");
 
-        await Saving(accounts, admin, jeff, "superuser", GeekRoles.Operator).OnPostAsync();
+        await Saving(accounts, admin, jeff, "nonexistent-role", GeekRoles.Operator).OnPostAsync();
 
         Assert.Equal([GeekRoles.Operator], await RolesOf(accounts, jeff));
     }
@@ -206,10 +206,10 @@ public sealed class AdminUsersPageTests
     }
 
     [Fact]
-    public void The_two_roles_are_admin_and_operator_each_with_a_line_saying_what_it_does()
+    public void The_defined_roles_each_have_a_line_saying_what_they_do()
     {
-        // GeekAPI reads "operator" from the token's role claim: renaming a role here breaks it.
-        Assert.Equal(["admin", "operator"], GeekRoles.Names);
+        // GeekAPI reads "operator" and "superuser", and Geek-POS reads "geek-pos.admin" from the token's role claim.
+        Assert.Equal(["admin", "superuser", "operator", "geek-pos.admin"], GeekRoles.Names);
         Assert.All(GeekRoles.All, role => Assert.False(string.IsNullOrWhiteSpace(role.Description)));
     }
 }

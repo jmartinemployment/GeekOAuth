@@ -102,10 +102,11 @@ public class AuthorizationController(
         if (!string.IsNullOrEmpty(user.Tenant))
             identity.SetClaim("tenant", user.Tenant);
 
-        identity.SetClaims(CateringMembershipClaim, await CateringMembershipsAsync(user.Id));
-
         identity.SetScopes(request.GetScopes());
         identity.SetResources(await scopeManager.ListResourcesAsync(identity.GetScopes()).ToListAsync());
+
+        if (HasCateringScope(identity.GetScopes()))
+            identity.SetClaims(CateringMembershipClaim, await CateringMembershipsAsync(user.Id));
 
         var authorization = authorizations.LastOrDefault();
         var clientId = await appManager.GetIdAsync(application)
@@ -159,11 +160,16 @@ public class AuthorizationController(
                 .SetClaim(Claims.Name, await userManager.GetUserNameAsync(user))
                 .SetClaims(Claims.Role, [.. await userManager.GetRolesAsync(user)]);
 
+            identity.SetClaim("display_name", string.IsNullOrEmpty(user.DisplayName) ? null : user.DisplayName);
+
             if (!string.IsNullOrEmpty(user.Tenant))
                 identity.SetClaim("tenant", user.Tenant);
 
-            // Replaces whatever the code or refresh token carried, so each renewal reflects memberships as they are now.
-            identity.SetClaims(CateringMembershipClaim, await CateringMembershipsAsync(user.Id));
+            // Replaces whatever the code or refresh token carried, so each renewal reflects memberships as they are now
+            // and never leaks catering business memberships into non-catering tokens.
+            identity.SetClaims(
+                CateringMembershipClaim,
+                HasCateringScope(identity.GetScopes()) ? await CateringMembershipsAsync(user.Id) : []);
 
             identity.SetDestinations(GetDestinations);
 
@@ -251,6 +257,10 @@ public class AuthorizationController(
             properties: new AuthenticationProperties { RedirectUri = redirectUri });
     }
 
+    /// <summary>True when a token requests at least one Geek-Cater scope, gating emission of catering_membership claims.</summary>
+    public static bool HasCateringScope(IEnumerable<string> scopes) =>
+        scopes.Any(s => s.StartsWith("catering.", StringComparison.Ordinal));
+
     private async Task<System.Collections.Immutable.ImmutableArray<string>> CateringMembershipsAsync(string userId) =>
         [.. (await memberships.ListForUserAsync(userId))
             .Where(m => m.Status == BusinessMemberStatus.Active)
@@ -260,7 +270,9 @@ public class AuthorizationController(
     {
         return claim.Type switch
         {
-            CateringMembershipClaim => [Destinations.AccessToken],
+            CateringMembershipClaim => claim.Subject is not null && HasCateringScope(claim.Subject.GetScopes())
+                ? [Destinations.AccessToken]
+                : [],
             Claims.Name or Claims.Subject => [Destinations.AccessToken, Destinations.IdentityToken],
             Claims.Email => claim.Subject?.HasScope(Scopes.Email) == true
                 ? [Destinations.AccessToken, Destinations.IdentityToken]

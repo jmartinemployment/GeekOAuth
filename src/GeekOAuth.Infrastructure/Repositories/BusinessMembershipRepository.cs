@@ -137,11 +137,19 @@ public class BusinessMembershipRepository(IDbConnectionFactory connectionFactory
             new { tokenHash, now }, tx);
         if (invitation is null) return false;
         await db.ExecuteAsync("UPDATE business_invitations SET accepted_at = @now, accepted_by_user_id = @userId WHERE id = @id", new { now, userId, id = invitation.Id }, tx);
+        // Merge invited scopes with any existing non-staff scopes (such as catering.client) and restore active status.
         await db.ExecuteAsync("""
-            INSERT INTO business_members (user_id, business_id, scopes, invited_by_user_id)
-            VALUES (@userId, @businessId, @scopes, @invitedBy)
-            ON CONFLICT (business_id, user_id) DO UPDATE SET scopes = EXCLUDED.scopes
-            """, new { userId, businessId = invitation.BusinessId, scopes = invitation.Scopes, invitedBy = invitation.InvitedByUserId }, tx);
+            INSERT INTO business_members (user_id, business_id, scopes, status, invited_by_user_id)
+            VALUES (@userId, @businessId, @scopes, 'active', @invitedBy)
+            ON CONFLICT (business_id, user_id) DO UPDATE SET
+                scopes = ARRAY(
+                    SELECT DISTINCT s
+                    FROM unnest(business_members.scopes || EXCLUDED.scopes) AS s
+                    WHERE s = ANY(EXCLUDED.scopes)
+                       OR NOT (s = ANY(@staffScopes))
+                ),
+                status = 'active'
+            """, new { userId, businessId = invitation.BusinessId, scopes = invitation.Scopes, invitedBy = invitation.InvitedByUserId, staffScopes = CateringScopes.Staff.ToArray() }, tx);
         tx.Commit();
         return true;
     }

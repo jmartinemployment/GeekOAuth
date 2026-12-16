@@ -42,7 +42,7 @@ public class UsersModel(UserManager<ApplicationUser> userManager, IUserRepositor
     {
         var admin = await userManager.GetUserAsync(User);
         if (admin is null) return RedirectToPage("/Account/Login");
-        if (!await userManager.IsInRoleAsync(admin, GeekRoles.Admin)) return Refuse();
+        if (!await IsPlatformAdminAsync(admin)) return Refuse();
 
         StatusMessage = TempData[StatusTempDataKey] as string;
         ErrorMessage = TempData[ErrorTempDataKey] as string;
@@ -54,7 +54,7 @@ public class UsersModel(UserManager<ApplicationUser> userManager, IUserRepositor
     {
         var admin = await userManager.GetUserAsync(User);
         if (admin is null) return RedirectToPage("/Account/Login");
-        if (!await userManager.IsInRoleAsync(admin, GeekRoles.Admin)) return Refuse();
+        if (!await IsPlatformAdminAsync(admin)) return Refuse();
 
         var account = string.IsNullOrEmpty(UserId) ? null : await users.FindByIdAsync(UserId);
         if (account is null)
@@ -72,6 +72,11 @@ public class UsersModel(UserManager<ApplicationUser> userManager, IUserRepositor
         if (account.Id == admin.Id && takeAway.Contains(GeekRoles.Admin))
         {
             TempData[ErrorTempDataKey] = "You can't take admin away from yourself. Another admin can. Nothing was changed.";
+            return RedirectToPage();
+        }
+        if (account.Id == admin.Id && takeAway.Contains(GeekRoles.SuperUser))
+        {
+            TempData[ErrorTempDataKey] = "You can't take superuser away from yourself. Another admin can. Nothing was changed.";
             return RedirectToPage();
         }
 
@@ -98,6 +103,10 @@ public class UsersModel(UserManager<ApplicationUser> userManager, IUserRepositor
         };
         return RedirectToPage();
     }
+
+    private async Task<bool> IsPlatformAdminAsync(ApplicationUser user) =>
+        await userManager.IsInRoleAsync(user, GeekRoles.Admin)
+        || await userManager.IsInRoleAsync(user, GeekRoles.SuperUser);
 
     private PageResult Refuse()
     {

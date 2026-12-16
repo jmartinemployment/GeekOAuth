@@ -17,11 +17,36 @@ public static class CateringScopes
     /// </summary>
     public const string Client = "catering.client";
 
+    /// <summary>Predefined sandboxed Demonstration role scoped strictly to the Demo caterer portal.</summary>
+    public const string Demo = "catering.demo";
+
     public static IReadOnlyList<string> Staff { get; } = [Admin, Sales, Kitchen, Driver];
 
-    public static IReadOnlyList<string> All { get; } = [Admin, Sales, Kitchen, Driver, Client];
+    public static IReadOnlyList<string> All { get; } = [Admin, Sales, Kitchen, Driver, Client, Demo];
 
     public static bool IsStaff(string scope) => Staff.Contains(scope, StringComparer.Ordinal);
 
     public static bool IsKnown(string scope) => All.Contains(scope, StringComparer.Ordinal);
+
+    public static string Label(string scope) => scope switch
+    {
+        Admin => "Portal Admin",
+        Sales => "Sales",
+        Kitchen => "Kitchen",
+        Driver => "Driver",
+        Client => "Client User",
+        Demo => "Demonstration",
+        _ => scope,
+    };
+
+    public static string Describe(string scope) => scope switch
+    {
+        Admin => "Full control over this caterer portal, branding, staff, settings, suppliers, and billing.",
+        Sales => "Manage quotes, jobs, customer accounts, and client sign-ins.",
+        Kitchen => "Use kitchen production boards, recipes, HACCP logs, and read-only jobs.",
+        Driver => "View delivery stops and record delivery proof and temperatures.",
+        Client => "Order online and review company orders and proposals.",
+        Demo => "Explore the sandboxed demonstration portal.",
+        _ => scope,
+    };
 }

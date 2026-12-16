@@ -146,7 +146,7 @@ internal static class OidcPublicClientSeeds
     /// The live host is geek-cater.geekatyourspot.com. staff.localhost is the development host so the
     /// restaurant host on localhost never receives this callback.
     /// </summary>
-    private static readonly string[] CateringScopes = ["catering.admin", "catering.sales", "catering.kitchen", "catering.driver", "catering.client"];
+    private static readonly string[] CateringScopes = ["catering.admin", "catering.sales", "catering.kitchen", "catering.driver", "catering.client", "catering.demo", Scopes.Roles];
 
     private static readonly OidcClient OrderStackCatering =
         new("orderstack-catering", "Geek-Cater",
@@ -155,6 +155,7 @@ internal static class OidcPublicClientSeeds
         {
             CallbackPath = "/api/auth/callback",
             SignedOutPath = "/signed-out",
+            Revokes = true,
             OwnScopes = CateringScopes,
         };
 
@@ -169,6 +170,7 @@ internal static class OidcPublicClientSeeds
         {
             CallbackPath = "/api/auth/callback",
             SignedOutPath = "/signed-out",
+            Revokes = true,
             OwnScopes = ["pos.admin", Scopes.Roles],
         };
 

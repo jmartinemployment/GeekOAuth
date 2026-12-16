@@ -1,21 +1,28 @@
 @page "/Business/{BusinessId:guid}/Members"
+@using GeekOAuth.Abstractions.Security
 @model GeekOAuth.Pages.Business.MembersModel
 @{
-    ViewData["Title"] = Model.Refused ? "Business admins only" : "People";
+    ViewData["Title"] = Model.Refused ? "Portal admins only" : $"People — {Model.DisplayBusinessName}";
 }
 
 @if (Model.Refused)
 {
     <div class="auth-card">
-        <h1 class="auth-title">Business admins only</h1>
-        <div class="auth-error" role="alert">Only an admin of this business can open this page.</div>
+        <h1 class="auth-title">Portal admins only</h1>
+        <div class="auth-error" role="alert">Only an admin of this caterer portal or a platform superuser can open this page.</div>
+        <p class="auth-footer"><a href="https://geek-cater.geekatyourspot.com/dashboard">Back to Geek-Cater</a></p>
     </div>
 }
 else
 {
     <div class="auth-card auth-card-wide">
-        <h1 class="auth-title">People</h1>
-        <p class="auth-hint">Who can use this Geek-Cater business, and what each person may do. A change reaches Geek-Cater at the person's next sign-in or token renewal, within 15 minutes.</p>
+        <div class="members-header">
+            <div>
+                <h1 class="auth-title">@Model.DisplayBusinessName</h1>
+                <p class="auth-hint">Manage staff roles for this Geek-Cater portal. Changes take effect at the person's next sign-in or token renewal, within 15 minutes.</p>
+            </div>
+            <a class="auth-back-link" href="https://geek-cater.geekatyourspot.com/dashboard">Back to Geek-Cater</a>
+        </div>
 
         @if (!string.IsNullOrEmpty(Model.StatusMessage))
         {
@@ -26,31 +33,49 @@ else
             <div class="auth-error" role="alert">@Model.ErrorMessage</div>
         }
 
+        <dl class="admin-roles">
+            @foreach (var scope in Model.Scopes)
+            {
+                <dt>@CateringScopes.Label(scope)</dt>
+                <dd>@CateringScopes.Describe(scope)</dd>
+            }
+        </dl>
+
         <h2>Invite someone</h2>
-        <form method="post" asp-page-handler="Invite" class="admin-account-form">
-            <label>Email <input type="email" name="Email" required maxlength="254" /></label>
+        <form method="post" asp-page-handler="Invite" class="members-form">
+            <div class="auth-field">
+                <label for="invite-email">Email</label>
+                <input id="invite-email" type="email" name="Email" required maxlength="254" autocomplete="email" />
+            </div>
             <div class="admin-ticks">
                 @foreach (var scope in Model.Scopes)
                 {
-                    <label class="auth-checkbox"><input type="checkbox" name="Ticked" value="@scope" /> @scope</label>
+                    <label class="auth-checkbox" title="@CateringScopes.Describe(scope)">
+                        <input type="checkbox" name="Ticked" value="@scope" /> @CateringScopes.Label(scope)
+                    </label>
                 }
             </div>
-            <button type="submit" class="auth-button">Send invitation</button>
+            <button type="submit" class="auth-button admin-save">Send invitation</button>
         </form>
 
         @if (Model.IsPlatformAdmin)
         {
             <h2>Add an existing account</h2>
-            <p class="auth-hint">As a GeekOAuth admin you can add someone who already has an account, without an invitation. Use it to give a business an admin again.</p>
-            <form method="post" asp-page-handler="Add" class="admin-account-form">
-                <label>Email <input type="email" name="Email" required maxlength="254" /></label>
+            <p class="auth-hint">As a platform administrator you can add someone who already has a Geek account without an invitation.</p>
+            <form method="post" asp-page-handler="Add" class="members-form">
+                <div class="auth-field">
+                    <label for="add-email">Email</label>
+                    <input id="add-email" type="email" name="Email" required maxlength="254" autocomplete="email" />
+                </div>
                 <div class="admin-ticks">
                     @foreach (var scope in Model.Scopes)
                     {
-                        <label class="auth-checkbox"><input type="checkbox" name="Ticked" value="@scope" /> @scope</label>
+                        <label class="auth-checkbox" title="@CateringScopes.Describe(scope)">
+                            <input type="checkbox" name="Ticked" value="@scope" /> @CateringScopes.Label(scope)
+                        </label>
                     }
                 </div>
-                <button type="submit" class="auth-button">Add</button>
+                <button type="submit" class="auth-button admin-save">Add</button>
             </form>
         }
 
@@ -63,8 +88,10 @@ else
                     <li class="admin-account">
                         <form method="post" asp-page-handler="Revoke" class="admin-account-form">
                             <input type="hidden" name="InvitationId" value="@invitation.Id" />
-                            <span class="admin-email">@invitation.Email</span>
-                            <span class="admin-detail">@string.Join(", ", invitation.Scopes) · expires @invitation.ExpiresAt.ToString("yyyy-MM-dd")</span>
+                            <div class="admin-who">
+                                <span class="admin-email">@invitation.Email</span>
+                                <span class="admin-detail">@string.Join(", ", invitation.Scopes.Select(CateringScopes.Label)) · expires @invitation.ExpiresAt.ToString("yyyy-MM-dd")</span>
+                            </div>
                             <button type="submit" class="auth-button admin-save">Withdraw</button>
                         </form>
                     </li>
@@ -81,29 +108,35 @@ else
                 <li class="admin-account">
                     <form method="post" asp-page-handler="Save" class="admin-account-form">
                         <input type="hidden" name="UserId" value="@member.UserId" />
-                        <span class="admin-email">@(member.Email ?? member.UserId)@(you ? " (you)" : "")</span>
-                        @if (suspended)
-                        {
-                            <span class="admin-detail">Suspended</span>
-                        }
+                        <div class="admin-who">
+                            <span class="admin-email">@(member.Email ?? member.UserId)@(you ? " (you)" : "")</span>
+                            @if (suspended)
+                            {
+                                <span class="admin-detail">Suspended</span>
+                            }
+                        </div>
                         <div class="admin-ticks">
                             @foreach (var scope in Model.Scopes)
                             {
-                                <label class="auth-checkbox"><input type="checkbox" name="Ticked" value="@scope" checked="@member.Scopes.Contains(scope)" /> @scope</label>
+                                <label class="auth-checkbox" title="@CateringScopes.Describe(scope)">
+                                    <input type="checkbox" name="Ticked" value="@scope" checked="@member.Scopes.Contains(scope)" /> @CateringScopes.Label(scope)
+                                </label>
                             }
                         </div>
                         <button type="submit" class="auth-button admin-save">Save</button>
                     </form>
                     @if (!you || Model.IsPlatformAdmin)
                     {
-                        <form method="post" asp-page-handler="@(suspended ? "Restore" : "Suspend")">
-                            <input type="hidden" name="UserId" value="@member.UserId" />
-                            <button type="submit" class="auth-button admin-save">@(suspended ? "Restore" : "Suspend")</button>
-                        </form>
-                        <form method="post" asp-page-handler="Remove">
-                            <input type="hidden" name="UserId" value="@member.UserId" />
-                            <button type="submit" class="auth-button admin-save">Remove</button>
-                        </form>
+                        <div class="member-actions">
+                            <form method="post" asp-page-handler="@(suspended ? "Restore" : "Suspend")">
+                                <input type="hidden" name="UserId" value="@member.UserId" />
+                                <button type="submit" class="auth-button auth-button-secondary admin-save">@(suspended ? "Restore" : "Suspend")</button>
+                            </form>
+                            <form method="post" asp-page-handler="Remove">
+                                <input type="hidden" name="UserId" value="@member.UserId" />
+                                <button type="submit" class="auth-button auth-button-secondary admin-save">Remove</button>
+                            </form>
+                        </div>
                     }
                 </li>
             }

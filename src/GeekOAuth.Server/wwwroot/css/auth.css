@@ -205,6 +205,17 @@ a:hover { text-decoration: underline; }
 .admin-ticks { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 .admin-ticks .auth-checkbox { display: flex; gap: .4rem; align-items: center; font-size: .95rem; }
 .auth-button.admin-save { width: auto; margin-top: 0; padding: .45rem 1.1rem; }
+.auth-button-secondary { background: #132340; color: #fff; }
+.auth-button-secondary:hover { background: #024059; }
+.members-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.auth-back-link { white-space: nowrap; font-size: .9rem; }
+.members-form { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1.5rem; }
+.member-actions { display: flex; gap: .5rem; margin-top: .5rem; }
+.auth-topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1.5rem; background: #132340; border-bottom: 1px solid rgba(255,255,255,.14); color: #fff; font-size: .9rem; }
+.auth-topbar-brand { font-family: var(--display); font-weight: 800; }
+.auth-topbar-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+.auth-topbar-links a { color: #fff; font-weight: 600; }
+.auth-topbar-links a:hover { color: var(--orange); }
 @media (max-width: 560px) {
     .admin-account-form { grid-template-columns: 1fr; }
     .admin-roles { grid-template-columns: 1fr; }

@@ -1,5 +1,7 @@
+using System.Security.Cryptography;
 using GeekOAuth.Abstractions.Repositories;
 using GeekOAuth.Abstractions.Security;
+using GeekOAuth.Pages.Business;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OpenIddict.Abstractions;
@@ -15,12 +17,13 @@ namespace GeekOAuth.Controllers;
 [ApiController]
 [Route("api/internal/catering/businesses/{businessId:guid}/members/{userId}")]
 [Authorize(AuthenticationSchemes = OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme)]
-public class CateringMembershipsController(IBusinessMembershipRepository memberships, IUserRepository users) : ControllerBase
+public class CateringMembershipsController(IBusinessMembershipRepository memberships, IUserRepository users, TimeProvider? clock = null) : ControllerBase
 {
     public const string CallerClientId = "geekapi";
     public const string RequiredScope = "internal.api";
 
     public sealed record GrantRequest(IReadOnlyList<string>? Scopes);
+    public sealed record CreateInvitationRequest(string? Email, IReadOnlyList<string>? Scopes, string? InvitedByUserId = null);
 
     /// <summary>Idempotent: the same call twice leaves one membership with these scopes. 404 when the person does not exist.</summary>
     [HttpPut]
@@ -65,6 +68,39 @@ public class CateringMembershipsController(IBusinessMembershipRepository members
         if (rest.Count == 0) await memberships.RemoveAsync(userId, businessId);
         else await memberships.UpsertAsync(userId, businessId, rest, existing.InvitedByUserId);
         return NoContent();
+    }
+
+    /// <summary>
+    /// Internal: creates a single-use 7-day staff invitation (for scripted SaaS provisioning or SuperUser onboarding).
+    /// Returns the raw token once so GeekAPI can include the accept URL in its onboarding email; only its SHA-256 hash is stored.
+    /// </summary>
+    [HttpPost("/api/internal/catering/businesses/{businessId:guid}/invitations")]
+    public async Task<IActionResult> CreateInvitation(Guid businessId, [FromBody] CreateInvitationRequest? body)
+    {
+        if (!IsGeekApi()) return Forbid(OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme);
+        if (businessId == Guid.Empty) return BadRequest("A business is required.");
+        var email = (body?.Email ?? string.Empty).Trim();
+        if (email.Length is 0 or > 254 || !email.Contains('@', StringComparison.Ordinal))
+            return BadRequest("A valid email address is required.");
+        var scopes = (body?.Scopes ?? []).Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s.Trim()).Distinct(StringComparer.Ordinal).ToList();
+        if (scopes.Count == 0 || scopes.Any(s => !CateringScopes.IsStaff(s)))
+            return BadRequest($"Scopes must be one or more staff roles: {string.Join(", ", CateringScopes.Staff)}.");
+
+        var token = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+        var now = (clock ?? TimeProvider.System).GetUtcNow().UtcDateTime;
+        var expiresAt = now + MembersModel.InvitationLifetime;
+        var invitedBy = string.IsNullOrWhiteSpace(body?.InvitedByUserId) ? "system:saas" : body.InvitedByUserId.Trim();
+        var invitation = await memberships.CreateInvitationAsync(
+            businessId,
+            email.ToUpperInvariant(),
+            scopes,
+            MembersModel.Hash(token),
+            expiresAt,
+            invitedBy);
+
+        return Created(
+            $"/Business/Invite?token={Uri.EscapeDataString(token)}",
+            new { invitation.Id, invitation.BusinessId, Email = email, invitation.Scopes, Token = token, invitation.ExpiresAt });
     }
 
     private bool IsGeekApi() =>

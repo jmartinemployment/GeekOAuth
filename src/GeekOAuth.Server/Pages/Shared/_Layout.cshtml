@@ -13,6 +13,21 @@
     <script src="~/js/password-match.js" asp-append-version="true" defer></script>
 </head>
 <body>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <nav class="auth-topbar" aria-label="Account navigation">
+            <span class="auth-topbar-brand">Geek Auth</span>
+            <div class="auth-topbar-links">
+                <a href="/Account/EnableAuthenticator">Security</a>
+                <a href="/Account/PhoneNumber">Phone Alerts</a>
+                @if (User.IsInRole(GeekOAuth.Abstractions.Security.GeekRoles.Admin) || User.IsInRole(GeekOAuth.Abstractions.Security.GeekRoles.SuperUser))
+                {
+                    <a href="/Admin/Users">Users</a>
+                }
+                <a href="/Account/Logout">Sign out</a>
+            </div>
+        </nav>
+    }
     <main class="auth-container">
         @RenderBody()
     </main>
