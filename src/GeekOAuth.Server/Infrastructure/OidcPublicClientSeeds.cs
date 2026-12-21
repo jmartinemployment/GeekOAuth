@@ -174,6 +174,18 @@ internal static class OidcPublicClientSeeds
             OwnScopes = ["pos.admin", Scopes.Roles],
         };
 
+    /// <summary>
+    /// Geek Accounting: confidential client using Authorization Code + PKCE via /api/auth/geek/callback.
+    /// </summary>
+    private static readonly OidcClient GeekAccountingWeb =
+        new("geek-accounting-web", "Geek Accounting",
+            "https://geek-accounting.geekatyourspot.com",
+            "http://localhost:5173")
+        {
+            CallbackPath = "/api/auth/geek/callback",
+            SignedOutPath = "/login",
+        };
+
     public static async Task SeedPublicClientsAsync(IServiceProvider services, CancellationToken ct = default)
     {
         await using var scope = services.CreateAsyncScope();
@@ -184,6 +196,7 @@ internal static class OidcPublicClientSeeds
         await SeedGeekSocialClient(appManager, config, ct);
         await SeedConfidentialClient(appManager, OrderStackCatering, config["ORDERSTACK_CATERING_CLIENT_SECRET"], ct);
         await SeedConfidentialClient(appManager, GeekPosWeb, config["GEEK_POS_CLIENT_SECRET"], ct, "GEEK_POS_CLIENT_SECRET");
+        await SeedConfidentialClient(appManager, GeekAccountingWeb, config["GEEK_ACCOUNTING_CLIENT_SECRET"], ct, "GEEK_ACCOUNTING_CLIENT_SECRET");
         await RemoveGeekReceptionistClient(appManager, ct);
     }
 
