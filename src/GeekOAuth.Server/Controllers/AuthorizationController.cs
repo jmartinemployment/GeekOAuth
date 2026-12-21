@@ -99,6 +99,12 @@ public class AuthorizationController(
         if (!string.IsNullOrEmpty(user.DisplayName))
             identity.SetClaim("display_name", user.DisplayName);
 
+        if (!string.IsNullOrWhiteSpace(user.FirstName))
+            identity.SetClaim(Claims.GivenName, user.FirstName.Trim());
+
+        if (!string.IsNullOrWhiteSpace(user.LastName))
+            identity.SetClaim(Claims.FamilyName, user.LastName.Trim());
+
         if (!string.IsNullOrEmpty(user.Tenant))
             identity.SetClaim("tenant", user.Tenant);
 
@@ -161,6 +167,8 @@ public class AuthorizationController(
                 .SetClaims(Claims.Role, [.. await userManager.GetRolesAsync(user)]);
 
             identity.SetClaim("display_name", string.IsNullOrEmpty(user.DisplayName) ? null : user.DisplayName);
+            identity.SetClaim(Claims.GivenName, string.IsNullOrWhiteSpace(user.FirstName) ? null : user.FirstName.Trim());
+            identity.SetClaim(Claims.FamilyName, string.IsNullOrWhiteSpace(user.LastName) ? null : user.LastName.Trim());
 
             if (!string.IsNullOrEmpty(user.Tenant))
                 identity.SetClaim("tenant", user.Tenant);
@@ -234,6 +242,12 @@ public class AuthorizationController(
         if (!string.IsNullOrEmpty(user.DisplayName))
             claims["display_name"] = user.DisplayName;
 
+        if (!string.IsNullOrWhiteSpace(user.FirstName))
+            claims[Claims.GivenName] = user.FirstName.Trim();
+
+        if (!string.IsNullOrWhiteSpace(user.LastName))
+            claims[Claims.FamilyName] = user.LastName.Trim();
+
         if (!string.IsNullOrEmpty(user.Tenant))
             claims["tenant"] = user.Tenant;
 
@@ -278,6 +292,9 @@ public class AuthorizationController(
                 ? [Destinations.AccessToken, Destinations.IdentityToken]
                 : [],
             Claims.Role => claim.Subject?.HasScope(Scopes.Roles) == true
+                ? [Destinations.AccessToken, Destinations.IdentityToken]
+                : [],
+            Claims.GivenName or Claims.FamilyName => claim.Subject?.HasScope(Scopes.Profile) == true
                 ? [Destinations.AccessToken, Destinations.IdentityToken]
                 : [],
             "tenant" or "display_name" => [Destinations.AccessToken, Destinations.IdentityToken],
