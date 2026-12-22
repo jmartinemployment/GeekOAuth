@@ -130,6 +130,15 @@ internal static class OidcPublicClientSeeds
             Revokes = true,
             OwnScopes = [GeekVideoManageScope, Scopes.Roles],
         },
+        // AI Employees HQ (geek-hq) native loopback client: uploads approved marketing PNGs and drafts into Geek-Social-v2.
+        new("geek-hq", "Geek-HQ (AI Employees)", "http://127.0.0.1")
+        {
+            CallbackPath = "/callback",
+            SignedOutPath = null,
+            Native = true,
+            Revokes = true,
+            OwnScopes = [GeekSocialV2ManageScope, Scopes.Roles],
+        },
     ];
 
     // GeekSocial's first web app is being retired; its address, geek-social.geekatyourspot.com, is Geek-Social-v2's (Jeff, 3 Dec 2026).

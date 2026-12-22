@@ -73,6 +73,9 @@ internal static class ExpectedClients
           out  https://geek-image-generator.geekatyourspot.com/
           out  https://image-generator.geekatyourspot.com/
           may  ept:authorization ept:end_session ept:token gt:authorization_code gt:refresh_token rst:code scp:email scp:offline_access scp:openid scp:profile
+        geek-hq | Geek-HQ (AI Employees) | public | implicit | ft:pkce | native
+          back http://127.0.0.1/callback
+          may  ept:authorization ept:end_session ept:revocation ept:token gt:authorization_code gt:refresh_token rst:code scp:email scp:geek-social-v2.manage scp:offline_access scp:openid scp:profile scp:roles
         geek-news-aggregator | Geek-News-Aggregator | public | implicit | ft:pkce
           back http://localhost:3012/api/auth/callback
           back https://geek-news.geekatyourspot.com/api/auth/callback
